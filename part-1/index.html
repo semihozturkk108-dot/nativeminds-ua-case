@@ -1127,6 +1127,9 @@ dialog.adlb{border:1px solid var(--line);border-radius:14px;background:#0f1828;c
 .vfg.altg,.vfg.notg{padding:0 18px 10px}.vfg.altg>div small,.vfg.notg>div small{line-height:1.45}.vfg.altg .bk{color:var(--text2);font-weight:700}
 .vfg.altg .fi .flag,.vfg.notg .fi .flag{display:inline-flex}
 @media(max-width:600px){.vfg.altg,.vfg.notg{grid-template-columns:1fr}}
+/* RPD is not LTV note (Q2 tab 3): same tag component, red = --bad token, no box */
+.rpdn{display:flex;gap:10px;align-items:baseline;margin:10px 18px 0;padding:0 12px;font-size:13px;line-height:1.5}.rpdn .tag{margin-left:0;flex:none}.rpdn b{color:var(--bad)}
+@media (max-width:560px){.rpdn{flex-direction:column;gap:4px}}
 </style>
 
 <div id="prog" aria-hidden="true"></div>
@@ -1976,8 +1979,9 @@ function renderMkt(){const ST=[["s1","1 · 72 markets → shortlist"],["s2","2 �
   const rows=MKS.map(m=>{const r=MR[m.tr],on=MSEL===m.code;
    return`<tr class="mrow" aria-selected="${on}"><th class="l sticky"><button class="rx3" data-mk="${m.code}" aria-pressed="${on}">${flag(m.code)}<span>${m.c}</span></button></th><td class="l cc" style="--cc:${COLR.rev}"><b>${usdM(r.rev)}</b>${cbar(r.rev,mR,COLR.rev)}</td><td class="l cc" style="--cc:${COLR.ios}"><b>${pcx(r.ios_sh)}</b>${cbar(r.ios_sh,1,COLR.ios)}</td><td class="l cc" style="--cc:${COLR.rpd}"><b>$${r.ios_rpd.toFixed(2)}</b><small class="nd"> vs $${r.and_rpd.toFixed(2)} Android</small>${cbar(r.ios_rpd,mP,COLR.rpd)}</td><td class="l">${WHYS[m.code]}</td></tr>`}).join("");
   body=`<div class="scroll swap"><table class="mpt mkt2"><thead><tr><th class="l sticky">Market</th>${hd("AI-tutor revenue","per month · Oct 2026",COLR.rev)}${hd("iOS share","of that revenue",COLR.ios)}${hd("iOS revenue per download","dollars · vs Android",COLR.rpd)}${hd("Test market type","select a row")}</tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="rpdn"><span class="tag t-unk">NOT LTV</span><span><b>Revenue per download is not LTV: it is one month of in-store revenue divided by that month's downloads, so renewals from older subscribers, upfront annual payments and missing web sales all distort it.</b> We use it only as a direction signal and re-pull it every month; a falling RPD in a test market is our earliest warning that the market is getting more expensive, weeks before our own cohorts mature.</span></p>
   ${mCard(MSEL)}
-  <p class="iosl">${IC.target}<span><b>Why iOS first:</b> iOS takes ${pcx(Math.min(...MKS.map(m=>MR[m.tr].ios_sh)))}–${pcx(Math.max(...MKS.map(m=>MR[m.tr].ios_sh)))} of AI-tutor revenue and earns more per download in all four markets. Android gets its own test in Validate &amp; expand (US and Germany, $18K).</span></p>
+  <p class="iosl">${IC.target}<span><b>Why iOS first:</b> iOS takes ${pcx(Math.min(...MKS.map(m=>MR[m.tr].ios_sh)))}–${pcx(Math.max(...MKS.map(m=>MR[m.tr].ios_sh)))} of AI-tutor revenue and earns more per download in all four markets. Android gets its own test in Validate &amp; expand (US and Germany, $18K). Comparing the same apps on both stores, Android earns $4.42 per download in the US and $3.46 in Germany, but only $1.80 in France and $0.85 in Mexico, so Android waits there.</span></p>
   <p class="note" style="padding:4px 18px 0">${TAG.J} The 30 / 25 / 20 / 25% budget split is a learning priority tied to each market's test question, not derived from revenue share.</p>`}
  $("#mkt").innerHTML=tabs+body+`<div class="cav">${CAV.map(c=>`<span>${IC.info}${c}</span>`).join("")}</div>`}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-mt]");if(t){MTAB=t.dataset.mt;renderMkt();$(`#mkt [role=tab][data-mt="${MTAB}"]`).focus();return}
