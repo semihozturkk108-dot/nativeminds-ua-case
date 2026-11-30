@@ -1130,6 +1130,21 @@ dialog.adlb{border:1px solid var(--line);border-radius:14px;background:#0f1828;c
 /* RPD is not LTV note (Q2 tab 3): same tag component, red = --bad token, no box */
 .rpdn{display:flex;gap:10px;align-items:baseline;margin:10px 18px 0;padding:0 12px;font-size:13px;line-height:1.5}.rpdn .tag{margin-left:0;flex:none}.rpdn b{color:var(--bad)}
 @media (max-width:560px){.rpdn{flex-direction:column;gap:4px}}
+/* how the money moves (hero flow) */
+.mflow{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(21,34,59,.72),rgba(17,28,51,.72));padding:16px 18px 14px}
+.mfh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:8px}.mfh h3{margin:0;font:800 16px var(--font)}.mfh span{font-size:12.5px;color:var(--muted)}
+.mfq,.mfr{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0}.mfq b,.mfr b{color:var(--text)}
+.mflow .dk{display:inline-block;flex:none;width:9px;height:9px;background:#ffd166;transform:rotate(45deg);border-radius:2px;margin:0 8px 1px 2px}
+.mfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.mfc{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line2);border-top:3px solid var(--pc);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}
+.mft{display:flex;align-items:center;gap:3px;height:12px}.mft .sp{height:10px;border-radius:4px;background:var(--pc)}.mft .wt{height:8px;border-radius:3px;background:repeating-linear-gradient(135deg,rgba(255,209,102,.6) 0 3px,transparent 3px 6px)}.mft .dk{margin:0 0 0 3px}
+.mfd{display:flex;justify-content:space-between;gap:8px;font:600 11px var(--font);color:var(--dim);margin:5px 0 8px}
+.mfc h4{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font:800 15px var(--font)}.mfc h4 em{font-style:normal;color:var(--pc);font-variant-numeric:tabular-nums}
+.mfc dl{display:grid;gap:4px;margin:0 0 10px}.mfc dt{font:800 10px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:4px}.mfc dd{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.mfgate{margin-top:auto;border:1px solid rgba(255,209,102,.4);background:rgba(255,209,102,.05);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.45}
+.mfgate b{display:block;font:800 12px var(--font);color:#ffd166;margin-bottom:3px}.mfgate p{position:relative;margin:2px 0;padding-left:16px;color:var(--text)}
+.mfgate p::before{position:absolute;left:0;font-weight:800}.mfgate .ok::before{content:"✓";color:var(--ok)}.mfgate .no::before{content:"✕";color:var(--bad)}
+@media (max-width:900px){.mfg{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <div id="prog" aria-hidden="true"></div>
@@ -1146,6 +1161,7 @@ dialog.adlb{border:1px solid var(--line);border-radius:14px;background:#0f1828;c
   <h1 class="ptitle" data-rv>Fluenta UA Test Plan</h1>
   <div class="bigbar" id="bigbar" data-rv></div>
   <div class="bleg" id="bleg" role="group" aria-label="Phases"></div>
+  <div class="mflow" id="flow3" data-rv></div>
   <p class="hnote" data-rv><span class="tag t-asm">ASSUMPTION</span> Production and measurement tooling (MMP, subscription analytics, creative production) are funded outside the $200,000 media plan.</p>
 </section>
 
@@ -1168,7 +1184,6 @@ dialog.adlb{border:1px solid var(--line);border-radius:14px;background:#0f1828;c
   <div class="kick" data-rv>Task 1 · Q1 <em>· media plan by phase</em></div>
   <h2 data-rv>Media plan by phase</h2>
   <div class="card" data-rv><div id="phx"></div></div>
-  <div class="card tlcard" data-rv style="margin-top:14px"><h3 class="sm">Calendar · spend → wait for trials to mature → decide</h3><div id="jwrap"></div><div id="gcard" aria-live="polite"></div></div>
   <div class="card" data-rv style="margin-top:14px">
     <details class="more xd" id="measD"><summary>Measurement · where each number comes from</summary><div id="measx"></div></details>
     <details class="more xd" id="funD"><summary>Funnel · where to look when a step is weak</summary><div id="funx"></div></details>
@@ -1597,26 +1612,31 @@ function renderHero(){const first=!HERO_DONE;HERO_DONE=true;
 function syncPhase(){$$("#bigbar [data-ph],#bleg [data-ph]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ph===PSEL))}
 document.addEventListener("click",e=>{const b=e.target.closest("#bigbar [data-ph],#bleg [data-ph]");if(!b)return;PSEL=+b.dataset.ph;SPOP=null;BX=null;renderPanel();setTimeout(()=>goTo("plan"),RM?0:520)});
 
-/* ================= calendar · every block, gate and tooltip reads CAL() ================= */
-let GATES=[];
-function buildGates(){const C=CAL();GATES=[
- {d:0,n:"Launch QA",l:"All 8 rows",m:"Install or first open, trial start, first payment, cancellation and refund fire in the ad networks, the MMP and the subscription records, with one definition each",t:"A sandbox acquisition and purchase seen end to end",a:"Launch the rows whose product flow and measurement are ready. A row that is not ready waits; its money is not moved elsewhere"},
- {d:C.i1Read,n:"Initial test read (~day 30)",l:"All 8 rows",m:"Paid CAC of matured cohorts per row, against the decision threshold set before launch",t:`Last trial start + ${TRIAL}-day trial + ${LAG}-day reporting lag`,a:"Each row gets one status: extend, improve, validate or stop. Period 2 opens only for rows that meet their condition"},
- {d:C.p2Read,n:"Validation read (~day 60)",l:"Rows opened in period 2",m:"Economics repeated on a new cohort",t:"Still inside the decision threshold on enough mature data",a:"Validated rows become scale candidates"},
- {d:C.p3Read,n:"Scale read (~day 90)",l:"Scale tests",m:"The new spend step's matured cohort against the last validated step",t:"Paid CAC and net contribution hold as daily spend rises",a:"Keep the step, or go back to the last validated daily spend"}]}
-let GSEL=1;
-function renderJourney(){buildGates();const C=CAL(),D1=Math.max(92,C.p3Read+2),X=d=>(Math.max(0,d)/D1*100).toFixed(2)+"%",W=(a,b)=>(Math.max(0,b-a)/D1*100).toFixed(2)+"%";
- const L=[{n:"Initial test",s:`${$f(launchTotals().launch)} launch scope · ${$f(launchTotals().pilot)} conditional`,col:"var(--c-app)",a:0,b:C.i1End,r:C.i1Read,g:1},
-  {n:"Validate & expand",s:`up to ${$f(PHX.deep.usd)} · only if opened`,col:"var(--c-val)",a:C.p2Start-1,b:C.p2End,r:C.p2Read,g:2,cond:1},
-  {n:"Scale test",s:`up to ${$f(PHX.scale.usd)} · only if opened`,col:"var(--c-sca)",a:C.p3Start-1,b:C.p3End,r:C.p3Read,g:3,cond:1}];
- const ticks=[];for(let d=0;d<=D1-2;d+=10)ticks.push(d);
- $("#jwrap").innerHTML=`<div class="tllg"><span><i style="background:var(--c-app)"></i>Spend</span><span><i class="w"></i>Wait for trials to mature (7-day trial + ${LAG}-day lag)</span><span><i class="d"></i>Decide · select a diamond</span></div>
- <div class="tl"><div class="tlax">${ticks.map(d=>`<span${d%30?' class="minor"':""} style="left:${X(d)}">${d?"Day "+d:"Launch"}</span>`).join("")}</div>
- ${L.map(l=>`<div class="tlr"><div class="tll"><b>${l.n}</b><small>${l.s}</small></div><div class="tlt">${l.g===1?`<button class="dm" data-g="0" aria-pressed="${GSEL===0}" style="left:0" aria-label="Day 0: ${GATES[0].n}"></button>`:""}<i class="sp${l.cond?" cond":""}" style="left:${X(l.a)};width:${W(l.a,l.b)};background:${l.col}"></i><i class="wt" style="left:${X(l.b)};width:${W(l.b,l.r)}"></i><button class="dm" data-g="${l.g}" aria-pressed="${GSEL===l.g}" style="left:${X(l.r)}" aria-label="Day ${l.r}: ${GATES[l.g].n}"></button></div></div>`).join("")}</div>
- <div class="tlg" role="group" aria-label="Decision points">${GATES.map((g,k)=>`<button data-g="${k}" aria-pressed="${GSEL===k}">Day ${g.d} · ${g.n.replace(/ \(~day \d+\)/,"")}</button>`).join("")}</div>`;renderGate(false)}
-function renderGate(anim){const g=GATES[GSEL];$("#gcard").innerHTML=`<div class="gcard2${anim?" swap":""}"><h4>Day ${g.d} · ${g.n}</h4><div class="g4"><div><b>Rows</b>${g.l}</div><div><b>Checks</b>${g.m}</div><div><b>Timing</b>${g.t}</div><div><b>Then</b>${g.a}</div></div></div>`;
- $$("#jwrap [data-g]").forEach(el=>el.setAttribute("aria-pressed",+el.dataset.g===GSEL))}
-$("#jwrap").addEventListener("click",e=>{const g=e.target.closest("[data-g]");if(!g)return;GSEL=+g.dataset.g;renderGate(true)});
+/* ================= how the money moves · hero flow; every number reads CAL(), fcPhase(), FC, P2T, P3 ================= */
+function renderFlow(){const C=CAL(),s=fcPhase(),cpt=s.cpt,rows=CELLS1.map(x=>FC[x.id]),T=rows.map(r=>r.T),
+ wk=CELLS1.filter(x=>x.c.k==="meta").map(x=>FC[x.id].T/FC[x.id].days*7),mat=C.i1Read-C.i1End,
+ p2T=P2T.reduce((a,b)=>a+b,0),p2D=p2T*cpt,p3=P3.map(r=>r.cap),nMk=new Set(CELLS1.map(x=>x.m.code)).size;
+ const cols=[
+  {n:"Initial test",usd:PHX.entry.usd,col:"var(--c-app)",a:1,b:C.i1End,r:C.i1Read,
+   amt:`${nI(s.T)} trials × ${$2(cpt)} planning cost per trial. That buys ${Math.min(...T)}–${Math.max(...T)} trials in each of the ${CELLS1.length} rows (${nMk} markets × Meta, Apple Ads): enough to reach ${MIN_MAT} matured trials and ${MIN_PAY} payments per row. ${TAG.C}`,
+   len:`~${$f(s.dailyMax)} a day for ${C.i1End} days: about three weeks of weekdays and weekends. Each Meta row buys ~${Math.round(Math.min(...wk))}–${Math.round(Math.max(...wk))} trials a week, close to the ~50 events a week an ad set needs to leave learning. ${TAG.J}`,
+   gt:"go to Validate & expand",ok:`A row's matured paid CAC is at or below the threshold written before launch. Up to 2 markets per channel move on.`,no:`No row passes: stop. The other ${$f(COND)} is not spent.`},
+  {n:"Validate & expand",usd:PHX.deep.usd,col:"var(--c-val)",a:C.p2Start,b:C.p2End,r:C.p2Read,
+   amt:`Draft ${$f(p2D)} = ${nI(p2T)} trials × ${$2(cpt)}: Meta ${P2T[0]}, Apple Ads ${P2T[1]}, TikTok ${P2T[2]}, Android (US, DE) ${P2T[3]}. The other ${$f(PHX.deep.usd-p2D)} opens only for a new question. ${TAG.J}`,
+   len:`A new cohort, read the same way: ${C.p2End-C.p2Start+1} days of spend + ${C.p2Read-C.p2End} to mature. Each channel against its own target; nothing is copied from iOS.`,
+   gt:"go to Scale",ok:"The economics repeat on the new cohort, still inside the threshold on enough matured data.",no:"Not repeated: the row stays at its validated level or stops. No scale."},
+  {n:"Scale test",usd:PHX.scale.usd,col:"var(--c-sca)",a:C.p3Start,b:C.p3End,r:C.p3Read,
+   amt:`Ceilings for validated rows only: Meta ${$f(p3[0])}, Apple Ads ${$f(p3[1])}, TikTok or Google (Android) ${$f(p3[2])}. ${TAG.J}`,
+   len:`Start at the last validated daily spend, +25% for one cohort: ${C.p3End-C.p3Start+1} days + ${C.p3Read-C.p3End} to mature.`,
+   gt:"keep the step",ok:"Paid CAC and net contribution hold at the higher daily spend.",no:"They do not: go back to the last validated daily spend."}];
+ $("#flow3").innerHTML=`<div class="mfh"><h3>How the money moves</h3><span>Each phase: ${C.i1End} days of spend, then ${mat} days for trials to mature (${TRIAL}-day trial + ${LAG}-day reporting lag), then a decision. A phase opens only if the one before passes.</span></div>
+ <p class="mfq"><i class="dk"></i><b>Day 0 · Launch QA.</b> Install, trial, payment, cancellation and refund events fire end to end in the networks, the MMP and the subscription records. A row that is not ready waits; its money is not moved.</p>
+ <div class="mfg">${cols.map(c=>`<article class="mfc" style="--pc:${c.col}"><div class="mft" aria-hidden="true"><i class="sp" style="flex:${c.b-c.a+1}"></i><i class="wt" style="flex:${c.r-c.b}"></i><i class="dk"></i></div>
+  <div class="mfd"><span>Days ${c.a}–${c.b} spend</span><span>Read day ${c.r}</span></div>
+  <h4>${c.n}<em>${$f(c.usd)}</em></h4>
+  <dl><dt>Why this amount</dt><dd>${c.amt}</dd><dt>Why this long</dt><dd>${c.len}</dd></dl>
+  <div class="mfgate"><b><i class="dk"></i>Day ${c.r} · ${c.gt}</b><p class="ok">${c.ok}</p><p class="no">${c.no}</p></div></article>`).join("")}</div>
+ <p class="mfr"><b>Reserve ${$f(PHX.res.usd)}:</b> what is left after the three ceilings (${$f(TOTAL)} − ${money(PHX.entry.usd)} − ${money(PHX.deep.usd)} − ${money(PHX.scale.usd)}). Never automatic: each draw logs its purpose, cap and decision.</p>`}
 
 /* ================= media plan by period ================= */
 const ICO=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -1877,7 +1897,7 @@ function renderAsm(){const D=$("#adrawer"),def=FCDEF(),chg=x=>AF.filter(a=>FC[x.
  <p class="nd" style="margin:8px 0 0;font-size:12.5px">Allocation 0 stops a row (its money is held). Delivery limit = what the row can actually spend, e.g. Apple Search Ads search volume. Highlighted cells differ from the recommended plan.</p></div>`}
 function openAsm(){ALAST=document.activeElement;renderAsm();const D=$("#adrawer");D.classList.add("on");D.setAttribute("aria-hidden","false");$("#scrim").classList.add("on");setTimeout(()=>D.querySelector(".x").focus(),60)}
 function closeAsm(){const D=$("#adrawer");D.classList.remove("on");D.setAttribute("aria-hidden","true");$("#scrim").classList.remove("on");if(ALAST)ALAST.focus()}
-function fcChanged(ids){store.set("fluenta.p1.fc.v3",FC);ids.forEach(i=>FLASH.add(i));renderPhases();renderPayback();renderBullets();renderLtvSame();renderDataPlan();renderHero();renderJourney();renderCreative();renderMkt();renderChSpend()}
+function fcChanged(ids){store.set("fluenta.p1.fc.v3",FC);ids.forEach(i=>FLASH.add(i));renderPhases();renderPayback();renderBullets();renderLtvSame();renderDataPlan();renderHero();renderFlow();renderCreative();renderMkt();renderChSpend()}
 $("#adrawer").addEventListener("click",e=>{if(e.target.closest(".x")){closeAsm();return}
  if(e.target.closest("[data-applyref]")){CELLS1.forEach(x=>{FC[x.id].cpi=REF.cpi;FC[x.id].itr=REF.itr;FC[x.id].tp=REF.tp});fcChanged(ALLIDS());renderAsm();return}
  if(e.target.closest("[data-resetfc]")){REF.cpi=5;REF.itr=.10;REF.tp=.30;FC=FCDEF();fcChanged(ALLIDS());renderAsm()}});
@@ -2225,7 +2245,7 @@ $("#qsearch").oninput=e=>{QS=e.target.value.trim().toLowerCase();renderHeat()};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(a){e.preventDefault();goTo(a.dataset.jump)}});
 $("#drtoggle").addEventListener("click",()=>{const b=$("#drtoggle"),o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);b.textContent=o?"Hide sources and calculations":"Show sources and calculations";$("#drbody").hidden=!o;if(o){placeInd();renderPayback()}});
 function renderScenario(){renderPlanAll();renderDataInputs()}
-renderHero();renderPhases();renderJourney();renderSetup();renderMkt();renderChSpend();renderChannels();renderLtv();renderCreative();renderT2();renderDataMkt();renderHeat();renderTabs();renderScenario();setThumb();
+renderHero();renderPhases();renderFlow();renderSetup();renderMkt();renderChSpend();renderChannels();renderLtv();renderCreative();renderT2();renderDataMkt();renderHeat();renderTabs();renderScenario();setThumb();
 observe();onScroll();setTimeout(onScroll,60);
 addEventListener("resize",()=>{setThumb();placeInd()});
 
