@@ -469,6 +469,10 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 0;border-top:1px solid v
 .lgd{font-size:11.5px;padding:2px 8px;border-radius:6px}.lgd.lgm{background:rgba(255,209,102,.12)}.lgd.lgl{color:var(--warn)}.why1 .rt{display:block;margin-top:4px;color:var(--muted);font-size:11.5px;white-space:normal}
 .movers{margin-bottom:14px}.mvh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.mvh .na{font-size:12px}.mv{display:flex;gap:8px;align-items:stretch;margin-bottom:6px}.mvb{flex:1;display:grid;grid-template-columns:minmax(160px,1fr) 2fr auto;gap:10px;align-items:center;text-align:left;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--text);padding:8px 12px;cursor:pointer;font:inherit;font-size:13px}.mv.on .mvb{border-color:var(--accent)}.mvb .ml{color:var(--text2)}.mvb .mt{white-space:nowrap;font-size:12.5px}@media(max-width:800px){.mvb{grid-template-columns:1fr}.mvb .mt{white-space:normal}}
 .sc.lbl{outline:1px dashed rgba(255,209,102,.6);border-radius:8px}.chgc{background:rgba(255,154,107,.08)}
+.projd>summary,.sensd>summary{cursor:pointer;list-style:none;font-weight:700;font-size:13.5px;color:var(--text2);padding:4px 0}.projd>summary::-webkit-details-marker,.sensd>summary::-webkit-details-marker{display:none}
+.projd[open]>summary,.sensd[open]>summary{color:var(--text)}.sensd{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
+.rzc{margin:0 0 10px;font-size:13px;color:var(--text2)}.rzc b{color:var(--text)}
+.whyt{display:inline-block;font-size:12px;font-weight:600;color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:2px 9px;white-space:nowrap;cursor:help}
 </style>
 </head>
 <body>
@@ -492,8 +496,8 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 0;border-top:1px solid v
  <div class="card-t" style="margin:16px 0 8px">Three budget decisions <small>select one for its evidence</small></div>
  <div class="dcards" id="decide"></div>
  <div id="topWarn"></div>
- <div class="kpi-row k3" id="kpi3" style="margin-top:14px"></div>
- <div class="qrow sec" id="moves" role="group" aria-label="Filter the budget plan"></div>
+ <div class="kpi-row k3" id="kpi3" style="margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+ <div class="qrow sec" id="moves" role="group" aria-label="Filter the budget plan" hidden></div>
 </section>
 
 <div class="divider"></div>
@@ -523,14 +527,14 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 0;border-top:1px solid v
 
 <div class="divider"></div>
 <section class="chap" id="ch4">
- <div class="ch-h"><span class="num">3</span><div><div class="k">Findings</div><h2 id="c4h"></h2><p class="sw">One record per finding. Select a line for Observed, Interpretation, Action and Revisit.</p></div></div>
+ <div class="ch-h"><span class="num">3</span><div><div class="k">Findings</div><h2 id="c4h"></h2><p class="sw">Select a line for its evidence.</p></div></div>
  <div class="card"><div class="ifilter" id="ifilter"></div><div id="ins-list"></div><button class="lnk" id="insAll" style="margin-top:6px"></button></div>
 </section>
 
 <div class="divider"></div>
 <section class="chap" id="budget">
  <div class="ch-h"><span class="num">4</span><div><div class="k">Budget plan</div><h2 id="budH"></h2><p class="sw" id="budlead"></p></div></div>
- <div class="g23 mb">
+ <div class="mb">
   <div class="card">
    <div class="bud-h"><span style="font-size:15px;font-weight:700">Monthly budget <small class="na" style="font-weight:400">· a scenario, nothing is changed in the ad accounts</small></span><span id="budWrap"><button class="bud-v" id="bval">$50,000</button></span></div>
    <div class="bsl-w"><div class="bceil" id="bceil" hidden><span></span></div><input type="range" id="bslider" min="10000" max="150000" step="1000" value="50000" aria-label="Monthly budget" aria-describedby="bceilNote"></div>
@@ -538,14 +542,14 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 0;border-top:1px solid v
    <p class="bceil-n" id="bceilNote"></p>
    <div class="presets" id="presets"></div>
   </div>
-  <div class="card"><div class="proj" id="proj"></div></div>
  </div>
+ <details class="projd mb"><summary>Historical-rate scenario · what last quarter's rates would return ▸</summary><div class="card" style="margin-top:8px"><div class="proj" id="proj"></div></div></details>
  <div id="diff"></div>
  <div class="card">
   <div class="card-t"><div class="mtoggle" id="monthTabs" role="group" aria-label="Month"></div><span class="grow"></span><div class="mtoggle" id="bview" role="group" aria-label="Plan view"><button data-bv="table" aria-pressed="true">Table</button><button data-bv="bars" aria-pressed="false">Bars</button></div><button class="btn btn-s" id="dlPlan">⤓ Budget plan (CSV)</button></div>
   <div class="qrow mb" id="planF" role="group" aria-label="Filter lines"></div>
   <p class="na" id="monthNote" style="font-size:12px;margin:0 0 8px"></p>
-  <div class="tw" id="planWrap"><table id="planT"></table></div>
+  <div class="tw" id="planWrap" style="max-height:none"><table id="planT"></table></div>
   <div id="allocBars" class="cols2" hidden></div>
  </div>
 </section>
@@ -555,18 +559,19 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 0;border-top:1px solid v
  <div class="ch-h"><span class="num">5</span><div><div class="k">Sensitivity analysis</div><h2 id="c6h"></h2><p class="sw" id="c6s"></p></div></div>
  <div class="card">
   <div id="movers" class="movers"></div>
-  <div class="card-t">Which setting changes which line? <span class="grow"></span><div class="mtoggle" id="sensP" role="group" aria-label="Setting to vary"></div></div>
+  <details class="sensd"><summary>All settings · which setting changes which line ▸</summary>
+  <div class="card-t" style="margin-top:12px"><span class="grow"></span><div class="mtoggle" id="sensP" role="group" aria-label="Setting to vary"></div></div>
   <p id="sensS" style="color:var(--text2);font-size:13.5px;margin:0 0 12px;max-width:900px"></p>
   <div class="tw"><table id="sensT" class="sens"></table></div>
   <button class="lnk" id="sensAll" style="margin-top:8px"></button>
-  <div id="tiers" class="needs"></div>
+  <div id="tiers" class="needs"></div></details>
  </div>
 </section>
 
 <div class="divider"></div>
 <section class="chap" id="ch7">
  <div class="ch-h"><span class="num">6</span><div><div class="k">30 / 60 / 90-day review</div><h2>Checkpoints for funded lines, retest rules for the rest</h2><p class="sw">Future reads: thresholds to watch, not results. The same rules feed the campaign detail and the budget export.</p></div></div>
- <div class="card"><div class="card-t"><div class="mtoggle" id="cpTabs" role="group" aria-label="Checkpoint"><button data-cp="d30" aria-pressed="true">Day 30</button><button data-cp="d60" aria-pressed="false">Day 60</button><button data-cp="d90" aria-pressed="false">Day 90</button></div></div><div id="cpRule" class="cprule"></div><div class="tw"><table id="rpT"></table></div><div class="card-t" style="margin:16px 0 8px">Lines at $0 or stopped <small>the evidence that reopens each one, and the measurement to fix first</small></div><div class="tw"><table id="rzT"></table></div></div>
+ <div class="card"><div class="card-t"><div class="mtoggle" id="cpTabs" role="group" aria-label="Checkpoint"><button data-cp="d30" aria-pressed="true">Day 30</button><button data-cp="d60" aria-pressed="false">Day 60</button><button data-cp="d90" aria-pressed="false">Day 90</button></div></div><div id="cpRule" class="cprule"></div><div class="tw"><table id="rpT"></table></div><div class="card-t" style="margin:16px 0 8px">Lines at $0 or stopped <small>what reopens each one</small></div><p class="rzc" id="rzC"></p><div class="tw"><table id="rzT"></table></div></div>
 </section>
 
 <div class="divider"></div>
@@ -1120,9 +1125,9 @@ function renderTop(){const {D,A,P}=S,R=P.rows,t=S.cfg.targetD30Roas,tk=S.cfg.tar
  $("#pace").innerHTML=`<div class="pc"><span class="l">Last quarter's pace</span><span class="t"><i style="width:${(past/mx*100).toFixed(1)}%"></i></span><b>${usdK(past)}/mo</b></div><div class="pc nw"><span class="l">New budget</span><span class="t"><i style="width:${(P.B/mx*100).toFixed(1)}%"></i></span><b>${usdK(P.B)}/mo</b></div><p>${P.B<past?`${Math.round((1-P.B/past)*100)}% less than last quarter`:`${Math.round((P.B/past-1)*100)}% above last quarter`}: the plan decides what keeps money.</p>`;
  const K=keyDecisions(P);
  $("#decide").innerHTML=K.map(r=>{const c=r.c,fp=flipPoint(S.A,S.cfg,r.name),cv=caveats(c,true),alt=c.alt&&c.alt.roas30!=null?c.alt.roas30:null;
-  const extra=r.alloc>0&&r.cls==="prospect"&&["Maintain","Increase"].includes(r.action)?`${Math.round(r.alloc/P.B*100)}% of the new budget`:alt!=null?`${$2(alt)} with the suspected period left out; ${(alt<t)===(c.roas30<t)?`both ${c.roas30<t?"below":"above"} target`:"the views disagree"}`:r.ev.status==="Near target"?`near the ${$2(t)} ${tk}`:r.reason;
-  return`<button class="dcard ${decCls(r.action)}" data-go="open:${esc(r.name)}"><span class="dh">${chip(r.action)}<span class="dn">${esc(nice(r.name))}</span></span><span class="dv"><b>${usd(r.alloc)}/mo</b><small>past ${usd(r.hist)}/mo</small></span><span class="dm">D30 ROAS <b>${$2(c.roas30)}/$1</b> · ${esc(extra)}</span>${cv.length&&alt==null?`<span class="dc">⚠ ${esc(cv[0])}</span>`:""}<span class="df">${fp?`Flips at a ${$2(fp.target)} target → ${usd(fp.alloc)}`:"Stable for targets ±$0.40"} · details →</span></button>`}).join("");
- $("#kpi3").innerHTML=[["Spend analysed",usdK(A.all.spend),`after cleaning · ${usdK(D.bridge.raw)} in the raw file`],["Monthly plan",`${usdK(P.used)} <span class="na" style="font-size:15px">+ ${usdK(P.held)} held</span>`,`of ${usdK(P.B)} · ${S.cfg.months} months ≤ ${usdK(P.B*S.cfg.months)}`],["D30 ROAS",$2(A.all.roas30),`revenue in 30 days ÷ spend, as reported · ${tk} ${$2(t)}`]].map(k=>`<div class="kpi"><div class="lbl">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join("");
+  const extra=r.alloc>0&&r.cls==="prospect"&&["Maintain","Increase"].includes(r.action)?`${Math.round(r.alloc/P.B*100)}% of the new budget`:alt!=null?`${(alt<t)===(c.roas30<t)?`${c.roas30<t?"below":"above"} target with or without the suspected period`:"the two views disagree"}`:r.ev.status==="Near target"?`near the ${$2(t)} ${tk}`:r.reason;
+  return`<button class="dcard ${decCls(r.action)}" data-go="open:${esc(r.name)}"><span class="dh">${chip(r.action)}<span class="dn">${esc(nice(r.name))}</span></span><span class="dv"><b>${usd(r.alloc)}/mo</b><small>past ${usd(r.hist)}/mo</small></span><span class="dm">D30 ROAS <b>${$2(c.roas30)}/$1</b> · ${esc(extra)}</span>${cv.length&&alt==null?`<span class="dc">⚠ ${esc(cv[0])}</span>`:""}<span class="df">${fp?`Flips at a ${$2(fp.target)} target`:"Stable for targets ±$0.40"} · details →</span></button>`}).join("");
+ $("#kpi3").innerHTML=[["Monthly plan",`${usdK(P.used)}${P.held>0.5?` <span class="na" style="font-size:15px">+ ${usdK(P.held)} held</span>`:""}`,`of ${usdK(P.B)} · ${S.cfg.months} months ≤ ${usdK(P.B*S.cfg.months)}`],["D30 ROAS",$2(A.all.roas30),`revenue in 30 days ÷ spend, as reported · ${tk} ${$2(t)}`]].map(k=>`<div class="kpi"><div class="lbl">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join("");
  const W=[];R.filter(r=>r.ev.status==="Incomplete data").forEach(r=>W.push([`open:${r.name}`,`${nice(r.name)}: D30 reporting incomplete (${r.c.cov30.comp==null?"n/a":Math.round(r.c.cov30.comp*100)+"% of mature spend"})`]));
  R.filter(r=>r.c.wins.length>1).forEach(r=>W.push([`open:${r.name}`,`${nice(r.name)}: attribution window changed mid-quarter; no increase until comparable`]));
  D.suspects.forEach(s=>{const c=A.camps.find(x=>x.channel===s.ch&&x.campaign===s.c);W.push([`open:${c.name}`,`${nice(c.name)}: suspected measurement period, ${usdK(s.spend)}`])});
@@ -1149,7 +1154,7 @@ function trustRows(){const {D}=S,c=S.cfg,retN=D.log.filter(e=>e.rule==="retdef")
   ["Impressions, clicks, CPM",D.trafficOK?"Assumed":"Unavailable",D.trafficOK?"Reference only.":`Median CPM $${D.cpm!=null?D.cpm.toFixed(3):"–"}: scale or unit issue. Not used.`]]}
 function renderAudit(){const {D}=S,b=D.bridge,m=D.maturity;
  $("#kpis").innerHTML=[["Raw file",usd2(b.raw),`${nI(D.total.rowsRead)} rows`],["− duplicates",usd2(b.dup),`${nI((D.audit.find(a=>a.id==="dup")||{rows:0}).rows)} rows`],["+ sign correction",(b.sign>=0?"+":"")+usd2(b.sign),`policy ${S.cfg.signPolicy?"on":"off"}`],["− set aside",usd2(b.quarantined),"invalid or conflicting"],["= analysed",usd2(b.analysed),`${nI(D.total.rowsKept)} rows`]].map((k,i)=>`<div class="bs${i===4?" fin":""}"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("");
- $("#c1h").textContent=`Spend reconciles to ${usd2(b.analysed)}; ${D.audit.length} cleaning rules acted.`;
+ $("#c1h").textContent=`${usdK(b.analysed)} reconciled; ${D.audit.length} cleaning rules acted.`;
  $("#c1s").innerHTML=`${nI(m.d30Young)} rows too young for D30 · ${nI(m.d30Missing)} mature rows miss D30 · as-of ${dt(D.asOf,1)} (${D.asOfSource}) <button class="lnk" data-go="set:data">change</button>`;
  const T=trustRows();
  $("#trust").innerHTML=["Inv","Unavailable","Assumed","Usable"].map(k=>[k,T.filter(t=>t[1]===k)]).filter(g=>g[1].length).map(g=>`<div class="tl">${chip(g[0])}<span class="tls">${g[1].map(x=>`<button class="tk" data-why="${esc(x[2])}" data-n="${esc(x[0])}" aria-pressed="false">${esc(x[0])}</button>`).join("")}</span></div>`).join("");
@@ -1175,18 +1180,20 @@ const compTxt=c=>c.cov30.comp==null?'<span class="na">n/a</span>':`<span class="
 function renderPerf(){const {A}=S;
  const top=A.chans.filter(c=>c.roas30!=null).sort((a,b)=>b.roas30-a.roas30)[0],topP=A.chans.filter(c=>c.prospect.roas30!=null).sort((a,b)=>b.prospect.roas30-a.prospect.roas30)[0],flip=top&&topP&&top.name!==topP.name;
  $("#c2h").textContent=flip?`${top.name} leads on total ROAS only because of brand & retargeting; ${topP.name} leads on prospecting.`:"Channel results under each network's reported attribution.";
- $("#c2s").textContent=new Set(S.D.recs.map(x=>x.win)).size>1?"Cross-network ranking is a reported-attribution scenario: each network counts with its own window, so budgets are set per campaign.":"";
+ $("#c2s").textContent=new Set(S.D.recs.map(x=>x.win)).size>1?"Each network counts with its own attribution window, so channel ranking is directional.":"";
  const camp=S.openCamp&&A.camps.find(c=>c.name===S.openCamp&&(!S.ch||c.channel===S.ch));
  $("#crumb").innerHTML=`<button data-crumb="all"${!S.ch?' class="cur" aria-current="true"':""}>All channels</button>${S.ch?`<span class="sep">›</span><button data-crumb="ch"${camp?"":' class="cur" aria-current="true"'}>${esc(S.ch)}</button>`:""}${camp?`<span class="sep">›</span><span class="cur">${esc(nice(camp.name))} · adsets</span>`:""}`;
  $("#rankF").innerHTML=S.view==="rank"||S.view==="map"?`<label class="switch"><input type="checkbox" id="showDem" ${S.showDem?"checked":""}> Show brand &amp; retargeting</label>`:"";
  $("#pTable").hidden=S.view!=="table";$("#pChart").hidden=!(S.view==="rank"||S.view==="map");$("#pFunnel").hidden=S.view!=="funnel";$("#metric").hidden=S.view!=="rank";
  if(S.view==="table"){$("#chWrap").hidden=!!S.ch;$("#campWrap").hidden=!S.ch;if(!S.ch)renderChannels();else renderCamp()}
  else if(S.view==="rank")renderRank();else if(S.view==="map")renderMap();else renderFunnel();
- $("#perflead").innerHTML=`<span>${S.view==="table"?(S.ch?"Select a campaign to show its adsets; ↗ opens its full evidence.":"Select a channel to see its campaigns."):S.view==="funnel"?"Funnel stage = our reading of each campaign name within its channel (rules in Method). Bottom-funnel revenue is attributed, not incremental.":"Uses the scope above; select a campaign for its evidence."} D30 completeness = share of mature spend with usable D30 revenue.</span>`}
+ $("#perflead").innerHTML=`<span>${S.view==="table"?(S.ch?"Select a campaign to show its adsets; ↗ opens its full evidence.":"Select a channel to see its campaigns."):S.view==="funnel"?"Funnel stage = our reading of each campaign name within its channel (rules in Method). Bottom-funnel revenue is attributed, not incremental.":"Uses the scope above; select a campaign for its evidence."}${S.compAll?" D30 data is complete for every channel.":" D30 completeness = share of mature spend with usable D30 revenue."}</span>`}
 $("#crumb").addEventListener("click",e=>{const b=e.target.closest("[data-crumb]");if(!b)return;if(b.dataset.crumb==="all")S.ch=null;S.openCamp=null;renderPerf()});
 $("#rankF").addEventListener("change",e=>{if(e.target.id==="showDem"){S.showDem=e.target.checked;renderPerf()}});
-function renderChannels(){const {A}=S;
- $("#chT").innerHTML=`<thead><tr><th class="l">Channel</th><th>Spend</th><th>CPI</th><th>D7 ROAS</th><th>D30 ROAS</th><th title="Without brand and retargeting">D30 · prospecting</th><th title="Share of mature spend with usable D30 revenue">D30 completeness<br><small class="na">of mature spend</small></th><th>Plan / mo</th></tr></thead><tbody>${A.chans.slice().sort((a,b)=>b.spend-a.spend).map(c=>`<tr class="click" tabindex="0" data-ch="${esc(c.name)}"><td class="l nm">${cdot(c.name)}${esc(c.name)} <span class="na">›</span><br><span class="wtag">${esc(win(c.win))}</span></td><td>${usdK(c.spend)}</td><td>${r2(c.cpi)}</td><td>${r2(c.roas7)}</td><td>${r2(c.roas30)}</td><td>${mc30(c.prospect.roas30)}</td><td>${compTxt(c)}</td><td>${usdK(S.P.rows.filter(r=>r.channel===c.name).reduce((s,r)=>s+r.alloc,0))}</td></tr>`).join("")}</tbody>`}
+/* short "why" tag for the budget table; the full sentence stays in the title and the evidence drawer */
+function whyTag(t){const x=String(t||"").toLowerCase();return /risk policy|holdout/.test(x)?"Risk cap until a holdout":/past pace/.test(x)&&/kept|no increase/.test(x)?"Kept at past pace":/budget runs out|priority/.test(x)?"Budget priority":/near the/.test(x)?"Near target":/below the/.test(x)?"Below target":/incomplete|missing/.test(x)?"Incomplete data":/mature/.test(x)?"Not mature":t}
+function renderChannels(){const {A}=S,ct=A.chans.map(c=>compTxt(c)),sc=ct.some(x=>!/^100%/.test(String(x).replace(/<[^>]+>/g,"").trim()));S.compAll=!sc;
+ $("#chT").innerHTML=`<thead><tr><th class="l">Channel</th><th>Spend</th><th>CPI</th><th>D7 ROAS</th><th>D30 ROAS</th><th title="Without brand and retargeting">D30 · prospecting</th>${sc?`<th title="Share of mature spend with usable D30 revenue">D30 completeness<br><small class="na">of mature spend</small></th>`:""}<th>Plan / mo</th></tr></thead><tbody>${A.chans.slice().sort((a,b)=>b.spend-a.spend).map(c=>`<tr class="click" tabindex="0" data-ch="${esc(c.name)}"><td class="l nm">${cdot(c.name)}${esc(c.name)} <span class="na">›</span><br><span class="wtag">${esc(win(c.win))}</span></td><td>${usdK(c.spend)}</td><td>${r2(c.cpi)}</td><td>${r2(c.roas7)}</td><td>${r2(c.roas30)}</td><td>${mc30(c.prospect.roas30)}</td>${sc?`<td>${compTxt(c)}</td>`:""}<td>${usdK(S.P.rows.filter(r=>r.channel===c.name).reduce((s,r)=>s+r.alloc,0))}</td></tr>`).join("")}</tbody>`}
 $("#chT").addEventListener("click",e=>{const r=e.target.closest("[data-ch]");if(r){S.ch=r.dataset.ch;S.openCamp=null;renderPerf();const f=$("#campT tbody tr");if(f)f.focus()}});
 $("#chT").addEventListener("keydown",e=>{const r=e.target.closest("[data-ch]");if(r&&e.key==="Enter")r.click()});
 const CC=[["name","Campaign","l",c=>c.name],["spend","Spend","",c=>c.spend],["inst","Installs","",c=>c.inst],["cpi","CPI","",c=>c.cpi],["roas7","D7 ROAS","",c=>c.roas7],["roas30","D30 ROAS","",c=>c.roas30],["comp","D30 compl. · mature spend","",c=>c.cov30.comp],["status","Evidence","l",c=>S.PR[c.name].ev.status],["action","Budget","l",c=>S.PR[c.name].action]];
@@ -1254,13 +1261,13 @@ $("#budWrap").addEventListener("click",e=>{if(!e.target.closest("#bval"))return;
 function renderBudget(){const {P,A}=S,cfg=S.cfg,past=A.all.monthly;
  $("#bval").textContent=usd(P.B);
  $("#presets").innerHTML=[[30000,"$30K"],[50000,"$50K · brief"],[75000,"$75K"],[Math.round(past/1000)*1000,`Last quarter's pace · ${usdK(past)}`]].map(p=>`<button class="fpill" data-b="${p[0]}" aria-pressed="${Math.abs(P.B-p[0])<1}">${p[1]}</button>`).join("");
- $("#budH").textContent=`${usdK(P.used)} allocated and ${usdK(P.held)} held of ${usdK(P.B)} a month.`;
+ $("#budH").textContent=`${P.held>0.5?`${usdK(P.used)} of ${usdK(P.B)}`:`All ${usdK(P.B)}`} a month placed in ${P.rows.filter(r=>r.alloc>0).length} lines${P.held>0.5?`; ${usdK(P.held)} held`:""}.`;
  /* evidence ceiling: marker on the slider + one line saying why the table stops changing */
  const cl=P.ceiling,mk=$("#bceil"),cn=$("#bceilNote"),over=cl!=null&&P.B>cl+0.5;
  if(cl!=null&&cl>=10000&&cl<=150000){const f=(cl-10000)/140000;mk.hidden=false;mk.style.left=`calc(10px + ${f} * (100% - 20px))`;mk.classList.toggle("flip",f>0.7);mk.firstChild.textContent=`Evidence ceiling · ${usdK(cl)}`}else mk.hidden=true;
  cn.classList.toggle("over",over);
  cn.innerHTML=cl==null?"":over?`Above <b>${usd(cl)}</b> no line with enough evidence has room left, so the table stops changing. The extra <b>${usd(P.B-P.used)}</b> is held until a line earns more evidence.`:`Lines with enough evidence can take up to <b>${usd(cl)}</b> a month (each at its past pace); money above that is held.`;
- $("#budlead").textContent="Lines at or above the example target with complete, sufficient mature data are funded, best D30 ROAS first, each up to its past pace. Unused money is held. Select a line for its evidence.";
+ $("#budlead").textContent="Funded: complete, mature lines at or above the example target, best D30 ROAS first, each up to its past pace. Select a line for its evidence.";
  const fund=P.rows.filter(r=>r.alloc>0&&r.c.roas30!=null),pros=fund.filter(r=>r.cls==="prospect"),prRev=pros.reduce((s,r)=>s+r.alloc*r.c.roas30,0),prSp=pros.reduce((s,r)=>s+r.alloc,0);
  $("#proj").innerHTML=`<div><div class="l">Historical-rate scenario · prospecting</div><span class="v" style="color:var(--accent)">${usdK(prRev)}</span><div class="na" style="font-size:11.5px">attributed D30 revenue a month · downside −${Math.round(cfg.downside*100)}%: ${usdK(prRev*(1-cfg.downside))}</div></div><div class="nt">New prospecting spend × last quarter's D30 ROAS (${prSp?$2(prRev/prSp):"–"}). Reported, not added (incremental) revenue; brand &amp; retargeting left out.</div>`;
  renderDiff();
@@ -1270,7 +1277,7 @@ function renderBudget(){const {P,A}=S,cfg=S.cfg,past=A.all.monthly;
  const PF=P.rows.filter(Q[2]).sort((a,b)=>b.alloc-a.alloc||b.hist-a.hist);
  const dl=r=>{const d=r.delta;return`<span class="delta ${d>0.5?"up":d<-0.5?"dn":"z"}">${d>0.5?"+":d<-0.5?"−":""}${usd(Math.abs(d))}</span>`};
  $("#planWrap").hidden=S.bview!=="table";$("#allocBars").hidden=S.bview!=="bars";
- $("#planT").innerHTML=PF.length?`<thead><tr><th class="l">Campaign</th><th>Past pace / mo</th><th>Proposed / mo</th><th class="l">Budget action</th><th class="l">Evidence</th><th class="l">Why</th></tr></thead><tbody>${PF.map(r=>`<tr class="click" tabindex="0" data-n="${esc(r.name)}"><td class="l"><span class="nm" title="${esc(r.name)}">${cdot(r.channel)}${esc(nice(r.name))}</span></td><td>${usd(r.hist)}</td><td><b>${usd(r.alloc)}</b><br>${dl(r)}</td><td class="l">${chip(r.action)}</td><td class="l">${chip(r.ev.status)}</td><td class="l why1"><span class="cl2" title="${esc(r.reason+(r.alloc===0?" "+r.reopen.text:""))}">${esc(r.reason)}</span></td></tr>`).join("")}</tbody><tfoot><tr><td class="l">Total${S.planQ!=="all"?" · "+esc(Q[1]):""}</td><td>${usd(PF.reduce((s,r)=>s+r.hist,0))}</td><td>${usd(PF.reduce((s,r)=>s+r.alloc,0))}</td><td class="l" colspan="3" style="font-weight:400;color:var(--muted)">${S.planQ==="all"?`Allocated ${usd(P.used)} + held ${usd(P.held)} = ${usd(P.B)}`:""}</td></tr></tfoot>`:`<tbody><tr><td class="l na" style="padding:16px">No line matches “${esc(Q[1])}” in this plan. <button class="lnk" data-q="all">Clear filter</button></td></tr></tbody>`;
+ $("#planT").innerHTML=PF.length?`<thead><tr><th class="l">Campaign</th><th>Past pace / mo</th><th>Proposed / mo</th><th class="l">Budget action</th><th class="l">Evidence</th><th class="l">Why</th></tr></thead><tbody>${PF.map(r=>`<tr class="click" tabindex="0" data-n="${esc(r.name)}"><td class="l"><span class="nm" title="${esc(r.name)}">${cdot(r.channel)}${esc(nice(r.name))}</span></td><td>${usd(r.hist)}</td><td><b>${usd(r.alloc)}</b><br>${dl(r)}</td><td class="l">${chip(r.action)}</td><td class="l">${chip(r.ev.status)}</td><td class="l why1"><span class="whyt" title="${esc(r.reason+(r.alloc===0?" "+r.reopen.text:""))}">${esc(whyTag(r.reason))}</span></td></tr>`).join("")}</tbody><tfoot><tr><td class="l">Total${S.planQ!=="all"?" · "+esc(Q[1]):""}</td><td>${usd(PF.reduce((s,r)=>s+r.hist,0))}</td><td>${usd(PF.reduce((s,r)=>s+r.alloc,0))}</td><td class="l" colspan="3" style="font-weight:400;color:var(--muted)">${S.planQ==="all"?`Allocated ${usd(P.used)} + held ${usd(P.held)} = ${usd(P.B)}`:""}</td></tr></tfoot>`:`<tbody><tr><td class="l na" style="padding:16px">No line matches “${esc(Q[1])}” in this plan. <button class="lnk" data-q="all">Clear filter</button></td></tr></tbody>`;
  const mx=Math.max(...P.rows.map(r=>Math.max(r.hist,r.alloc)),1);
  $("#allocBars").innerHTML=PF.map(r=>`<div class="brow" tabindex="0" data-n="${esc(r.name)}"><span class="lb" style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.name)}">${cdot(r.channel)}${esc(nice(r.name))}</span><span class="btrk"><span class="t" style="height:12px;position:relative"><span class="f ghost" style="display:block;position:absolute;inset:0 auto 0 0;width:${(r.hist/mx*100).toFixed(1)}%;background:${chCol(r.channel)}"></span><span class="f" style="display:block;position:absolute;inset:0 auto 0 0;width:${(r.alloc/mx*100).toFixed(1)}%;background:${chCol(r.channel)}"></span></span></span><span class="v"><b>${r.alloc?usdK(r.alloc):"$0"}</b><br><span style="font-size:11px">${esc(r.action)}</span></span></div>`).join("")+`<div class="legend" style="grid-column:1/-1"><span>Faint bar = past pace · solid bar = proposed</span></div>`;
  clearTimeout(slow);slow=setTimeout(()=>{renderSens()},180)}
@@ -1316,7 +1323,7 @@ function renderSens(){const k=S.sensK,K=SENS[k],cur=curVal(k),vs=[...new Set([..
  const st=rows.map(r=>({r,usd:runs.every(x=>x.m[r.name]&&Math.abs(x.m[r.name].alloc-r.alloc)<=tol(r)),act:runs.every(x=>x.m[r.name]&&x.m[r.name].action===r.action)}));
  const moved=st.filter(s=>!s.usd||!s.act),show=S.sensAll?st:moved,M=movers(),chg=cfgDiff().length>0;
  $("#movers").innerHTML=`<div class="mvh"><b>What moves money</b><span class="na">nearest tested value of each setting that changes an allocation</span><span class="grow"></span>${chg?`<button class="btn btn-s" id="sensReset">↺ Back to the base plan</button>`:""}</div>`+(M.length?M.map(o=>`<div class="mv${o.k===k?" on":""}"><button class="mvb" data-mk="${o.k}"><span class="mk">${esc(SENS[o.k].l)} ${esc(SENS[o.k].f(curVal(o.k)))} → <b>${esc(SENS[o.k].f(o.v))}</b></span><span class="ml">${o.mv.slice(0,3).map(x=>`${esc(nice(x.n))} ${usdK(x.a)} → <b>${usdK(x.b)}</b>`).join(" · ")}${o.mv.length>3?` · +${o.mv.length-3} more`:""}</span><span class="mt">${usd(o.used)} allocated · <b>${usd(o.held)} held</b></span></button><button class="btn btn-s" data-apply="${o.k}" data-v="${esc(String(o.v))}">Apply</button></div>`).join(""):`<p class="na" style="font-size:12.5px">No tested setting moves money in this plan.</p>`)+`<p class="na" style="font-size:12px;margin:6px 0 0">Settings that move no money in the tested range: ${Object.keys(SENS).filter(x=>!M.some(o=>o.k===x)).map(x=>esc(SENS[x].l)).join(", ")||"none"}.</p>`;
- $("#c6h").textContent=M.length?`${esc(SENS[M[0].k].l)} at ${SENS[M[0].k].f(M[0].v)} is the nearest change that moves money; ${S.P.rows.length-moved.length} of ${S.P.rows.length} lines hold when the ${K.l.toLowerCase()} changes.`:`${S.P.rows.length-moved.length} of ${S.P.rows.length} lines keep their budget and action when the ${K.l.toLowerCase()} changes.`;
+ $("#c6h").textContent=M.length?`Nearest change that moves money: ${SENS[M[0].k].l.toLowerCase()} ${SENS[M[0].k].f(M[0].v)}.`:`${S.P.rows.length-moved.length} of ${S.P.rows.length} lines keep their budget and action when the ${K.l.toLowerCase()} changes.`;
  $("#c6s").textContent="A scenario check across chosen settings, not a statistical confidence interval; the tested settings do not cover every uncertainty.";
  $("#sensS").innerHTML=`Tested: ${vs.map(v=>esc(K.f(v))).join(" · ")}. ${moved.length?`<b>${moved.length}</b> line${moved.length===1?"":"s"} change.`:"No line changes in this range."} <span class="lgd lgm">money moves</span> <span class="lgd lgl">• label only</span>`;
  $("#sensT").innerHTML=show.length?`<thead><tr><th class="l">Campaign</th>${runs.map(x=>`<th class="${x.cur?"cur":""}">${esc(K.f(x.v))}${x.cur?"<br><span style='color:var(--accent)'>now</span>":x.p?`<br><button class="lnk" data-apply="${k}" data-v="${esc(String(x.v))}">apply</button>`:""}</th>`).join("")}</tr></thead><tbody>${show.map(s=>`<tr class="click" tabindex="0" data-n="${esc(s.r.name)}"><td class="l"><span class="nm">${cdot(s.r.channel)}${esc(nice(s.r.name))}</span></td>${runs.map(x=>{const q=x.m[s.r.name];if(!q)return`<td class="${x.cur?"cur":""}">–</td>`;const money=Math.abs(q.alloc-s.r.alloc)>tol(s.r),lab=!money&&(q.action!==s.r.action||q.ev.status!==s.r.ev.status);return`<td class="${x.cur?"cur":""}"><span class="sc${money?" chg":lab?" lbl":""}">${chip(q.action)}<span class="mono">${usdK(q.alloc)}</span></span></td>`}).join("")}</tr>`).join("")}</tbody><tfoot><tr><td class="l">Allocated · held</td>${runs.map(x=>`<td class="${x.cur?"cur":""}">${x.p?`${usdK(x.p.used)} · <b>${usdK(x.p.held)}</b>`:"–"}</td>`).join("")}</tr></tfoot>`:"";
@@ -1333,7 +1340,9 @@ const NEED={d30:"Completed D7 cohorts (installed 7+ days before the read) and CP
 function renderCP(){const P=S.P,RU=rules(S.cfg),k=S.cp,x=RU[k];$$("#cpTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cp===k));
  $("#cpRule").innerHTML=`<div><div class="l">Read</div>${esc(x.measure)}</div><div><div class="l">Threshold</div>${esc(x.trigger)}</div><div><div class="l">Then</div>${esc(x.action)}</div>`;
  const Z=P.rows.filter(r=>r.alloc===0).sort((a,b)=>b.hist-a.hist);
- $("#rzT").innerHTML=Z.length?`<thead><tr><th class="l">Line at $0</th><th class="l">Action</th><th class="l">Retest when</th><th class="l">Fix first</th></tr></thead><tbody>${Z.map(r=>`<tr class="click" tabindex="0" data-n="${esc(r.name)}"><td class="l"><span class="nm">${cdot(r.channel)}${esc(nice(r.name))}</span></td><td class="l">${chip(r.action)}</td><td class="l w">${esc(r.reopen.when)}</td><td class="l w">${r.reopen.fix.length?esc(r.reopen.fix.join("; ")):'<span class="na">none: a performance call</span>'}</td></tr>`).join("")}</tbody>`:"";
+ const cnt={};Z.forEach(r=>cnt[r.reopen.when]=(cnt[r.reopen.when]||0)+1);const com=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],anyFix=Z.some(r=>r.reopen.fix.length);
+ $("#rzC").innerHTML=Z.length&&com?`<b>Default retest rule:</b> ${esc(com)}`:"";
+ $("#rzT").innerHTML=Z.length?`<thead><tr><th class="l">Line at $0</th><th class="l">Action</th><th class="l">Retest when</th>${anyFix?'<th class="l">Fix first</th>':""}</tr></thead><tbody>${Z.map(r=>`<tr class="click" tabindex="0" data-n="${esc(r.name)}"><td class="l"><span class="nm">${cdot(r.channel)}${esc(nice(r.name))}</span></td><td class="l">${chip(r.action)}</td><td class="l w">${r.reopen.when===com?'<span class="na">default rule</span>':esc(r.reopen.when)}</td>${anyFix?`<td class="l w">${r.reopen.fix.length?esc(r.reopen.fix.join("; ")):""}</td>`:""}</tr>`).join("")}</tbody>`:"";
  const head=k==="d30"?"<th>Base D7 ROAS</th><th>Investigate below</th><th>Base CPI</th><th>Investigate above</th><th>Reduce step if confirmed</th>":k==="d60"?"<th>Base D30 ROAS</th><th>Warn below</th>":"<th class=\"l\">Readable at day 90</th><th class=\"l\">Not readable yet</th>";
  const cell=cp=>k==="d30"?`<td>${r2(cp.d30.base7)}</td><td><b>${r2(cp.d30.roas7Min)}</b></td><td>${r2(cp.d30.baseCpi)}</td><td><b>${r2(cp.d30.cpiMax)}</b></td><td>${usd(cp.d30.cut)}</td>`:k==="d60"?(cp.d60.roas30Min!=null?`<td>${r2(cp.d60.base30)}</td><td><b>${r2(cp.d60.roas30Min)}</b></td>`:`<td colspan="2" class="na">Holdout decides (brand &amp; retargeting)</td>`):`<td class="l">${esc(cp.d90.read)}</td><td class="l">${esc(cp.d90.notYet)}</td>`;
  $("#rpT").innerHTML=P.cps.length?`<thead><tr><th class="l">Funded line</th><th>Proposed / mo</th>${head}</tr></thead><tbody>${P.cps.map(cp=>{const r=S.PR[cp.name];return`<tr class="click" tabindex="0" data-n="${esc(cp.name)}"><td class="l"><span class="nm">${cdot(r.channel)}${esc(nice(cp.name))}</span></td><td>${usd(r.alloc)}</td>${cell(cp)}</tr>`}).join("")}</tbody>`:`<tbody><tr><td class="na" style="padding:14px">No funded lines in this plan, so there is nothing to check.</td></tr></tbody>`}
