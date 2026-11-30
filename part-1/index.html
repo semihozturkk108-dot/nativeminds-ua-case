@@ -1157,6 +1157,11 @@ dialog.adlb{border:1px solid var(--line);border-radius:14px;background:#0f1828;c
 .mkt3 .mdin{position:sticky;left:0;max-width:min(900px,calc(100vw - 64px));padding:8px 14px 2px;white-space:normal;text-align:left}
 .mkt3 .mdin dd{font-weight:500;color:var(--text);font-size:13px;line-height:1.45}
 .mkt3 .mdin .mdl{margin:0}
+/* sticky first column stays opaque on hover / selected rows, so scrolled cells never show through */
+.mpt tr.mrow:hover th.sticky{background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03)),var(--panel)}
+.mpt tr.mrow[aria-expanded="true"] th.sticky{background:linear-gradient(rgba(85,214,190,.06),rgba(85,214,190,.06)),var(--panel)}
+.mpt tr.mrow[aria-selected="true"] th.sticky{background:linear-gradient(rgba(85,214,190,.08),rgba(85,214,190,.08)),var(--panel)}
+.mpt th.sticky{z-index:2}.mpt thead th.sticky{z-index:3}
 </style>
 
 <div id="prog" aria-hidden="true"></div>
