@@ -1856,33 +1856,33 @@ function wxModel(v){const ok0=v[0]<=WXTG,ok1=v[1]<=WXTG,run=[true,ok0,ok0&&ok1,o
 function wxSteps(m){return[{k:"Baseline",q:"Do the economics work?",sub:"first cohort"},{k:"Repeat",q:"Was it luck?",sub:"same, new cohort"},{k:"Step up",q:"Do the extra users pay back?",sub:"+25%"},
  !m.run[3]?{k:"Next step",q:"",sub:""}:m.mode==="up"?{k:"Next +25%",q:"How far does it go?",sub:"+25% again"}:m.mode==="hold"?{k:"Hold & extend",q:"Close call: read longer",sub:"same, longer read"}:{k:"Step back",q:"Does $420 still hold?",sub:"last validated"}]}
 function wxDays(){const C=CAL();return[`Days 1–${C.i1End} · read ~day ${C.i1Read}`,`Days ${C.p2Start}–${C.p2End} · read ~day ${C.p2Read}`,`Days ${C.p3Start}–${C.p3End} · read ~day ${C.p3Read}`,`After day ${C.p3Read} · next budget`]}
-function wxRead(m,i){const c=`<strong>${wx$(m.v[i])}</strong>`,T=wx$(WXTG),mg=m.mg[i],mc=`<strong>${wxR(mg)}</strong>`,st=m.st[i];
+function wxRead(m,i){const T=wx$(WXTG),st=m.st[i];
  const xp=(d0,c0,d1,c1)=>{const x=d1/c1-d0/c0;return x<=0?"no extra payers":`${x.toFixed(1)} more payers a day`};
- if(!m.run[i])return`Not run. Step ${m.miss+1} missed, so this step never starts and its money is never spent.`;
- if(i===0)return st==="ok"?`First cohort at $420 a day: paid CAC ${c}, under the ${T} target. The economics hold, so the row moves to Validate.`
-  :`First cohort at $420 a day: paid CAC ${c}, above the ${T} target. The economics do not work as tested. <strong>Stop the row, or test one written fix</strong> before more money goes in.`;
- if(i===1)return st==="ok"?`Same $420 a day, new users: paid CAC ${c}. The result repeated, so it was not luck. The row moves to Scale.`
-  :`Same $420 a day, new users: paid CAC ${c}, above target. <strong>The first result was luck</strong> (a fresh creative, an easy auction week). No scale; the row holds or stops.`;
- if(i===2){const base=`Daily spend +25% to $525. The step's average paid CAC is ${c}, but the decision rides on the extra $105 a day: it bought ${xp(420,m.v[1],525,m.v[2])}, a <strong>marginal CAC of</strong> ${mc}.`;
-  return st==="ok"?`${base} Under target: the extra users pay back, so try the next +25%.`
-  :st==="near"?`${base} A little above target, and a 20-day step adds only a few dozen extra payers, so the estimate is noisy. <strong>Hold at $525 and read longer</strong>; meanwhile work on LTV (price, annual share, renewals).`
-  :`${base} Far above target, which the average hides. <strong>Step back to $420</strong>: that is this channel's efficient level at today's unit economics, not a verdict on the app.`}
- if(m.mode==="up"){const base=`Another +25% to $656 a day: average ${c}; the extra $131 a day bought ${xp(525,m.v[2],656,m.v[3])}, a marginal CAC of ${mc}.`;
-  return st==="ok"?`${base} Still under target, so <strong>no ceiling yet</strong>. Keep +25% steps with the next budget.`
-  :st==="near"?`${base} Just above target. <strong>The efficient level is about $525 a day for now</strong>; an LTV lift would make $656 pay back.`
-  :`${base} Well above target. <strong>The efficient level is about $525 a day.</strong> Step back to $525.`}
- if(m.mode==="hold")return st==="ok"?`Longer read at $525 a day: average ${c}, and the extra spend over $420 now shows a marginal CAC of ${mc}, under target. <strong>The step holds</strong>: keep $525 and try the next +25% with the next budget.`
-  :`Longer read at $525 a day: the extra spend over $420 still costs ${mc} per extra payer. <strong>Step back to $420</strong>; more growth comes from LTV or a new market, not this channel's depth.`;
- return st==="ok"?`Back at $420 a day: paid CAC ${c}. It still holds, so <strong>this channel's efficient level is about $420 a day</strong> at today's unit economics.`
-  :`Back at $420 a day, paid CAC ${c} still misses. Something else changed (creative fatigue, a pricier auction). <strong>Hold the row and recheck</strong> before any new money.`}
-function wxOut(m){const sp=m.d.reduce((a,d,i)=>a+(m.run[i]?d*20:0),0),z4=m.st[3],L="Lift LTV (price, annual share, renewals) to push it higher; add volume from a new market or channel";let ok=true,h,s,n;
+ if(!m.run[i])return`Not run: step ${m.miss+1} missed, so this money is never spent.`;
+ if(i===0)return st==="ok"?`Under the ${T} target: the economics hold. The row moves to Validate.`
+  :`Above the ${T} target. <strong>Stop the row, or test one written fix.</strong>`;
+ if(i===1)return st==="ok"?`Same daily spend, new users, same result: not luck. The row moves to Scale.`
+  :`Same daily spend, new users, above target: <strong>the first result was luck.</strong> No scale.`;
+ if(i===2){const b=`The extra $105 a day bought ${xp(420,m.v[1],525,m.v[2])}.`;
+  return st==="ok"?`${b} Marginal CAC under target: try the next +25%.`
+  :st==="near"?`${b} Marginal CAC a little above target, on a few dozen extra payers: too noisy to call. <strong>Hold at $525 and read longer</strong>; work on LTV meanwhile.`
+  :`${b} The average hides it: marginal CAC is far above target. <strong>Step back to $420</strong>, this channel's efficient level today, not a verdict on the app.`}
+ if(m.mode==="up"){const b=`The extra $131 a day bought ${xp(525,m.v[2],656,m.v[3])}.`;
+  return st==="ok"?`${b} Still under target: <strong>no ceiling yet.</strong>`
+  :st==="near"?`${b} Just above target: <strong>efficient level about $525 for now</strong>; an LTV lift would make $656 pay back.`
+  :`${b} Well above target: <strong>efficient level about $525.</strong> Step back.`}
+ if(m.mode==="hold")return st==="ok"?`On a longer read, the extra spend over $420 is under target: <strong>keep $525.</strong>`
+  :`On a longer read, the extra spend over $420 is still above target: <strong>step back to $420.</strong>`;
+ return st==="ok"?`$420 still holds: <strong>this channel's efficient level today.</strong>`
+  :`Even $420 misses now; something else changed (creative fatigue, a pricier auction). <strong>Hold and recheck.</strong>`}
+function wxOut(m){const sp=m.d.reduce((a,d,i)=>a+(m.run[i]?d*20:0),0),z4=m.st[3],L="Raise LTV (price, annual share, renewals) or add a market or channel";let ok=true,h,s,n;
  if(m.st[0]==="no"){ok=false;h="No economics at $420 a day";s="Steps 2–4 are never bought.";n="One-variable fix: offer, paywall or creative"}
- else if(m.st[1]==="no"){ok=false;h="It was luck";s="The result did not repeat on new users; steps 3–4 are never bought.";n="Find what changed between the two cohorts"}
- else if(m.mode==="up"&&z4==="ok"){h="No ceiling yet";s="Extra payers still pay back at $656 a day.";n="Keep +25% steps with the next budget"}
- else if(m.mode==="up"){h="Efficient level: about $525 a day";s="The next +25% bought payers above target.";n=L}
- else if(m.mode==="hold"&&z4==="ok"){h="Efficient level: about $525 a day";s="The close call held on a longer read.";n="Next +25% with the next budget"}
- else if(m.mode==="hold"){h="Efficient level: about $420 a day";s="On a longer read the extra $105 a day still cost too much.";n=L}
- else if(z4==="ok"){h="Efficient level: about $420 a day";s="The extra $105 a day cost too much; $420 still holds.";n=L}
+ else if(m.st[1]==="no"){ok=false;h="It was luck";s="The result did not repeat on new users.";n="Find what changed between the cohorts"}
+ else if(m.mode==="up"&&z4==="ok"){h="No ceiling yet";s="Extra payers still pay back at $656 a day.";n="Keep +25% steps"}
+ else if(m.mode==="up"){h="Efficient level: about $525 a day";s="The next +25% cost too much.";n=L}
+ else if(m.mode==="hold"&&z4==="ok"){h="Efficient level: about $525 a day";s="The close call held on a longer read.";n="Next +25%"}
+ else if(m.mode==="hold"){h="Efficient level: about $420 a day";s="The extra spend over $420 still cost too much.";n=L}
+ else if(z4==="ok"){h="Efficient level: about $420 a day";s="+25% cost too much; $420 holds.";n=L}
  else{ok=false;h="Even $420 a day misses now";s="Something changed since Validate.";n="Hold the row and recheck"}
  return{ok,h,s,n,sp}}
 function wxChart(m){const H=262,B=180,T=24,S=wxSteps(m),avg=m.v.filter((_,i)=>m.run[i]),mgs=m.mg.filter((x,i)=>x!=null&&m.run[i]&&x!==Infinity).map(x=>Math.min(x,60)),
@@ -1908,9 +1908,8 @@ function wxChart(m){const H=262,B=180,T=24,S=wxSteps(m),avg=m.v.filter((_,i)=>m.
  <g font-size="10.5" fill="var(--muted)"><rect x="36" y="${H-17}" width="14" height="9" rx="2" fill="rgba(255,255,255,.35)"/><text x="56" y="${H-9}">average paid CAC of the step's cohort</text>
  <rect x="252" y="${H-18}" width="9" height="9" rx="2" transform="rotate(45 256.5 ${H-13.5})" fill="var(--muted)"/><text x="266" y="${H-9}">marginal CAC of the extra spend</text></g></svg>`}
 function wxBody(){const el=$("#wxbody");if(!el)return;const m=wxModel(WXV),S=wxSteps(m),D=wxDays(),i=WXS,o=wxOut(m),st=m.st[i];
- const miss=["Stop the row, or test one written fix.","The first result was luck. No scale.",
-  "Close: hold the step and read longer. Far: step back. Either way the next lever is LTV or a new market, not this channel's depth.",
-  !m.run[3]?"After a +25% pass: the level below is the ceiling. After a hold or step back: work on LTV or widen.":m.mode==="up"?"The level below ($525) is today's ceiling. Lift LTV to go higher.":m.mode==="hold"?"Step back to $420; growth moves to LTV or a new market.":"Even the validated level misses. Hold the row and recheck."];
+ const miss=["Stop, or test one written fix.","It was luck. No scale.","Close: hold and read longer. Far: step back.",
+  !m.run[3]?"The level below is the ceiling.":m.mode==="up"?"$525 is today's ceiling.":m.mode==="hold"?"Step back to $420.":"Hold and recheck."];
  const vd={ok:i>=2?"✓ Extra users pay back":"✓ Holds",near:"≈ Close: hold and read longer",no:i>=2?"✕ Extra users cost too much":"✕ Above target",skip:"○ Not run"}[st];
  const vtxt=i===3&&m.mode==="back"&&st!=="skip"?(st==="ok"?"✓ Holds":"✕ Above target"):vd;
  el.innerHTML=`<div class="wxs" role="group" aria-label="Steps">${S.map((t,j)=>`<button type="button" style="--pc:${WXPC[j]}" data-wx="${j}" aria-pressed="${j===i}" class="${m.run[j]?(WXSEEN.has(j)?"seen":""):"skip"}"><b>${j+1} · ${t.k}</b><small>${m.run[j]?t.q:"not run"}</small></button>`).join("")}</div>
@@ -1920,14 +1919,14 @@ function wxBody(){const el=$("#wxbody");if(!el)return;const m=wxModel(WXV),S=wxS
    <div class="big"><b>${m.run[i]?wx$(m.v[i]):"Not run"}</b><span>${m.run[i]?`average paid CAC · $${m.d[i]} a day`:"no money spent"}</span>${m.run[i]&&m.mg[i]!=null?`<b class="mgb" style="color:${WXZC[st]||"var(--text)"}">${wxR(m.mg[i])}</b><span>marginal CAC</span>`:""}</div>
    <span class="wxv ${st==="ok"?"ok":st==="no"?"no":st==="near"?"nr":"sk"}">${vtxt}</span>
    <p>${wxRead(m,i)}</p>
-   ${m.run[i]?`<small class="wxsp">This step (illustrative): 20 days × $${m.d[i]} = ${$f(m.d[i]*20)}</small>`:""}</div></div></div>
+   ${m.run[i]?`<small class="wxsp">Spend: 20 days × $${m.d[i]} = ${$f(m.d[i]*20)}</small>`:""}</div></div></div>
  <div class="wxo ${o.ok?"ok":"no"}${i===m.lr?" lit":""}"><span class="wxoi">${o.ok?"✓":"✕"}</span><div><span class="k">Outcome · ${WXP[WXSC].lab}</span><b>${o.h}</b><small>${o.s}</small><small class="nx"><span>Next lever</span>${o.n}</small></div><div class="wxos"><span class="k">Spent in this example</span><b>${$f(o.sp)}</b></div></div>
  <div class="wxm"><div class="k">A miss means something different at each step</div><div class="row">${miss.map((t,j)=>`<div class="mc${j===i?" cur":""}${j===m.miss?" hit":""}" style="--pc:${WXPC[j]}"><b><i></i>If step ${j+1} misses${j===m.miss?`<em>this scenario</em>`:""}</b>${t}</div>`).join("")}</div></div>
- <p class="wxsn">Steps 1–2 are read on the cohort's paid CAC. From step 3 the question changes: <b>do the extra users bought by the extra spend pay back?</b> Rising average CAC with spend is normal; what matters is the marginal CAC (extra spend ÷ extra payers) against the payback target. "Close" here means within 25% of target, a stand-in for the real rule: the marginal CAC range still includes the target. A step that misses sets the channel's efficient level at today's unit economics; it is never a verdict on the app. Point values keep the story simple.</p>`;
+ <p class="wxsn">Steps 1–2 read the cohort's paid CAC. From step 3, a rising average is normal; the call rides on the <b>marginal CAC</b> (extra spend ÷ extra payers). "Close" = within 25% of target, standing in for "the range still includes the target". A miss sets the channel's efficient level, not a verdict on the app.</p>`;
  if(WXNEW.size&&!RM){let k=0;[...WXNEW].sort().forEach(j=>{const g=el.querySelector(`.wxg[data-wx="${j}"]`);if(!g)return;const b=g.querySelector(".bar");b.style.transitionDelay=(k*120)+"ms";b.removeAttribute("opacity");k++;requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add("on")))})}
  WXNEW=new Set()}
 function wxSliders(){const m=wxModel(WXV);return`<div class="wxsl">${WXV.map((c,i)=>`<label class="sl${m.run[i]?"":" off"}" style="--pc:${WXPC[i]}"><span>Step ${i+1} average · <em data-sld="${i}">$${m.d[i]}/day</em></span><input type="range" min="15" max="50" step="0.1" value="${c}" data-sl="${i}"${m.run[i]?"":" disabled"} aria-label="Step ${i+1} average paid CAC"><b data-slv="${i}">${wx$(c)}</b></label>`).join("")}</div>
- <p class="wxsn" style="margin:0 0 12px">Drag each step's average paid CAC. Steps 1–2 must hold the $31.42 target. From step 3 the marginal CAC of the extra spend decides: under target, +25% again; close, hold and read longer; far, back to $420.</p>`}
+ <p class="wxsn" style="margin:0 0 12px">Drag each step's average paid CAC. Steps 1–2 must hold $31.42; from step 3 the marginal CAC decides.</p>`}
 function renderWorked(){const el=$("#wex");if(!el)return;const own=WXP[WXSC].v===null;
  el.innerHTML=`<div class="wxh"><h4>Worked example · US Meta</h4><span class="tg">Illustrative numbers</span>
   <button class="wxplay" type="button" data-wxplay>${ICO(WXT?'<path d="M8 5v14M16 5v14"/>':'<path d="M7 4l13 8-13 8z"/>')}${WXT?"Pause":"Play step by step"}</button></div>
