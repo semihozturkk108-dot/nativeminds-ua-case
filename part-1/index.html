@@ -1250,6 +1250,7 @@ table.mpt.t2tab th,table.mpt.t2tab td{white-space:normal}
 .ovc dd{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}.ovc dd.chg{font:800 15px/1.3 var(--font);color:var(--pc)}
 .ovc dd.q{font-style:italic;color:var(--text)}
 .ovn{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.45}
+.ovx{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.1)}.ovl{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5}
 @media (max-width:760px){.ov3{grid-template-columns:1fr}}
 .wex{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.08)}
 .wex .k{font:700 10.5px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
@@ -1328,25 +1329,6 @@ table.mpt.t2tab th,table.mpt.t2tab td{white-space:normal}
   <div class="bigbar" id="bigbar" data-rv></div>
   <div class="bleg" id="bleg" role="group" aria-label="Phases"></div>
   <div class="mflow" id="flow3" data-rv></div>
-  <div class="mflow" id="onevar" data-rv>
-    <div class="mfh"><h3>One change per step</h3><span>Every step asks the same question: does matured paid CAC hold the target? Each step changes one thing, so a miss has one cause.</span></div>
-    <div class="ov3">
-      <div class="ovc" style="--pc:var(--c-app)"><h4><i>1</i>Initial test</h4><dl>
-        <div><dt>Changes</dt><dd class="chg">Nothing: the baseline</dd></div>
-        <div><dt>Held</dt><dd>—</dd></div>
-        <div><dt>Rules out</dt><dd class="q">“The economics never work in this market and channel.”</dd></div></dl></div>
-      <div class="ovc" style="--pc:var(--c-val)"><h4><i>2</i>Validate</h4><dl>
-        <div><dt>Changes</dt><dd class="chg">Time: a new cohort of users</dd></div>
-        <div><dt>Held</dt><dd>Market, channel, similar daily spend</dd></div>
-        <div><dt>Rules out</dt><dd class="q">“The first result was luck.”</dd></div></dl></div>
-      <div class="ovc" style="--pc:var(--c-sca)"><h4><i>3</i>Scale</h4><dl>
-        <div><dt>Changes</dt><dd class="chg">Daily spend, in +25% steps</dd></div>
-        <div><dt>Held</dt><dd>Market, channel</dd></div>
-        <div><dt>Rules out</dt><dd class="q">“The extra users cost more than they bring back.”</dd></div></dl></div>
-    </div>
-    <p class="ovn">Each step is read on its own matured cohort against the step before, never on a running average; from Scale on, on the marginal CAC of the extra spend. New channels in Validate (TikTok, Android) are separate experiments against their own targets; they do not count as a repeat.</p>
-    <div class="wex" id="wex"></div>
-  </div>
   <p class="hnote" data-rv><span class="tag t-asm">ASSUMPTION</span> Production and measurement tooling (MMP, subscription analytics, creative production) are funded outside the $200,000 media plan.</p>
 </section>
 
@@ -1377,6 +1359,25 @@ table.mpt.t2tab th,table.mpt.t2tab td{white-space:normal}
     <h3 class="sm">How each row is decided</h3>
     <div id="rulesx"></div>
     <div id="exdec"></div>
+    <div class="ovx">
+    <p class="ovl">The same read runs in every phase: does matured paid CAC hold the target? Each phase changes one thing, so a miss has one cause.</p>
+    <div class="ov3">
+      <div class="ovc" style="--pc:var(--c-app)"><h4><i>1</i>Initial test</h4><dl>
+        <div><dt>Changes</dt><dd class="chg">Nothing: the baseline</dd></div>
+        <div><dt>Held</dt><dd>—</dd></div>
+        <div><dt>Rules out</dt><dd class="q">“The economics never work in this market and channel.”</dd></div></dl></div>
+      <div class="ovc" style="--pc:var(--c-val)"><h4><i>2</i>Validate</h4><dl>
+        <div><dt>Changes</dt><dd class="chg">Time: a new cohort of users</dd></div>
+        <div><dt>Held</dt><dd>Market, channel, similar daily spend</dd></div>
+        <div><dt>Rules out</dt><dd class="q">“The first result was luck.”</dd></div></dl></div>
+      <div class="ovc" style="--pc:var(--c-sca)"><h4><i>3</i>Scale</h4><dl>
+        <div><dt>Changes</dt><dd class="chg">Daily spend, in +25% steps</dd></div>
+        <div><dt>Held</dt><dd>Market, channel</dd></div>
+        <div><dt>Rules out</dt><dd class="q">“The extra users cost more than they bring back.”</dd></div></dl></div>
+    </div>
+    <p class="ovn">Each step is read on its own matured cohort against the step before, never on a running average; from Scale on, on the marginal CAC of the extra spend. New channels in Validate (TikTok, Android) are separate experiments against their own targets; they do not count as a repeat.</p>
+    <div class="wex" id="wex"></div>
+    </div>
   </div>
 </section>
 
