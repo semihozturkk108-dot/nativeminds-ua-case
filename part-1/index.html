@@ -1252,37 +1252,61 @@ table.mpt.t2tab th,table.mpt.t2tab td{white-space:normal}
 .ovn{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.45}
 @media (max-width:760px){.ov3{grid-template-columns:1fr}}
 .wex{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.08)}
+.wex .k{font:700 10.5px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
 .wxh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}.wxh h4{margin:0;font:800 15px var(--font);color:var(--text)}
 .wxh .tg{font:700 10.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 .wxplay{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:700 12.5px var(--font);color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:border-color .2s,background .2s}
-.wxplay:hover{border-color:var(--accent);background:rgba(85,214,190,.08)}.wxplay:focus-visible,.wxs button:focus-visible,.wxg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wxplay svg{width:14px;height:14px}
-.wxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18);margin-bottom:12px}
-.wxs button{position:relative;text-align:left;border:0;border-radius:10px;padding:8px 10px;background:transparent;color:var(--muted);font:700 12.5px var(--font);cursor:pointer;transition:background .25s,color .25s}
+.wxplay:hover{border-color:var(--accent);background:rgba(85,214,190,.08)}.wxplay svg,.wxsc svg{width:14px;height:14px}
+.wex button:focus-visible,.wex input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wxsc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}.wxsc .k{margin-right:4px}
+.wxsc button{display:inline-flex;align-items:center;gap:6px;font:700 12.5px var(--font);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.wxsc button:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+.wxsc button[aria-pressed="true"]{color:#0b1426;background:var(--accent);border-color:var(--accent)}
+.wxsc button.own{border-style:dashed}.wxsc button.own[aria-pressed="true"]{border-style:solid}
+.wxsl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px;animation:wxin .45s var(--ease)}
+.wxsl .sl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:rgba(255,255,255,.025);transition:opacity .25s}
+.wxsl .sl>span{grid-column:1/3;font:700 11.5px var(--font);color:var(--muted)}.wxsl .sl em{font-style:normal;color:var(--text)}
+.wxsl input{width:100%;accent-color:var(--pc);cursor:pointer}.wxsl b{font:800 14px var(--font);font-variant-numeric:tabular-nums;color:var(--text);min-width:52px;text-align:right}
+.wxsl .sl.off{opacity:.4}.wxsl .sl.off input{cursor:not-allowed}
+.wxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18);margin-bottom:12px}
+.wxs button{position:relative;text-align:left;border:0;border-radius:10px;padding:8px 10px;background:transparent;color:var(--muted);font:700 12.5px var(--font);cursor:pointer;transition:background .25s,color .25s,opacity .25s}
 .wxs button b{display:block;font:800 13.5px var(--font);color:inherit}.wxs button small{display:block;font-size:11.5px;font-weight:600;opacity:.85}
 .wxs button[aria-pressed="true"]{background:rgba(255,255,255,.06);color:var(--text);box-shadow:inset 0 -2px 0 var(--pc)}
 .wxs button.seen:not([aria-pressed="true"])::after{content:"✓";position:absolute;top:8px;right:10px;font-size:11px;color:var(--pc)}
-.wxb{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.wxs button.skip{opacity:.45}.wxs button.skip small{font-style:italic}
+.wxb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:stretch}
 .wxc{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);padding:8px 6px 4px}
 .wxc svg{display:block;width:100%;height:auto}
-.wxg{cursor:help;outline:none}.wxg .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .7s var(--ease),opacity .3s}
+.wxg{cursor:pointer;outline:none}.wxg.skip{cursor:help}.wxg .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .7s var(--ease),opacity .3s}
 .wxg.on .bar{transform:scaleY(1)}.wxg.dim .bar{opacity:.45}.wxg .vl{opacity:0;transition:opacity .4s .35s}.wxg.on .vl{opacity:1}
 .wxg.cur .hl{opacity:1}.wxg .hl{opacity:0;transition:opacity .3s}
-.wxd{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.wxd{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));overflow:hidden}
 .wxd::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--pc)}
-.wxd .k{font:700 10.5px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.wxd .swap{display:flex;flex-direction:column;gap:10px;animation:wxin .45s var(--ease)}@keyframes wxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .wxd .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.wxd .big b{font:800 30px/1 var(--font);font-variant-numeric:tabular-nums;color:var(--text)}
 .wxd .big span{font-size:12.5px;color:var(--muted)}
 .wxv{display:inline-flex;align-items:center;gap:6px;font:800 12px var(--font);border-radius:999px;padding:4px 10px;width:max-content}
 .wxv.ok{color:var(--ok);background:rgba(124,245,166,.1);border:1px solid rgba(124,245,166,.35)}.wxv.no{color:var(--bad);background:rgba(255,107,122,.1);border:1px solid rgba(255,107,122,.35)}
+.wxv.sk{color:var(--muted);border:1px dashed var(--line)}
 .wxd p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}.wxd p strong{color:var(--text)}
-.wxd .swap{animation:wxin .45s var(--ease)}@keyframes wxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.wxm{margin-top:14px}.wxm>.k{font:700 10.5px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
-.wxm .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wxsp{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.wxo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 16px;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(255,255,255,.02);opacity:.55;transition:opacity .4s,border-color .4s,background .4s,box-shadow .4s}
+.wxo.lit{opacity:1}.wxo.ok.lit{border-color:rgba(124,245,166,.45);background:rgba(124,245,166,.05);box-shadow:0 0 24px rgba(124,245,166,.08)}
+.wxo.no.lit{border-color:rgba(255,107,122,.45);background:rgba(255,107,122,.05);box-shadow:0 0 24px rgba(255,107,122,.08)}
+.wxoi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:800 16px var(--font);border:1px solid var(--line)}
+.wxo.ok .wxoi{color:var(--ok);border-color:rgba(124,245,166,.4)}.wxo.no .wxoi{color:var(--bad);border-color:rgba(255,107,122,.4)}
+.wxo b{display:block;font:800 16px/1.3 var(--font);color:var(--text);margin:2px 0}.wxo small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.wxos{text-align:right}.wxos b{font-variant-numeric:tabular-nums}
+.wxm{margin-top:14px}.wxm>.k{margin-bottom:8px}
+.wxm .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .wxm .mc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02);font-size:12.5px;line-height:1.45;color:var(--muted);transition:border-color .3s,background .3s}
-.wxm .mc b{display:flex;align-items:center;gap:7px;font:800 12.5px var(--font);color:var(--text);margin-bottom:3px}.wxm .mc b i{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:none}
+.wxm .mc b{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font:800 12.5px var(--font);color:var(--text);margin-bottom:3px}.wxm .mc b i{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:none}
+.wxm .mc b em{font:700 10px var(--font);font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--bad);border:1px solid rgba(255,107,122,.4);border-radius:999px;padding:1px 7px}
 .wxm .mc.cur{border-color:var(--pc);background:rgba(255,255,255,.045)}
-@media (max-width:760px){.wxb{grid-template-columns:1fr}.wxm .row{grid-template-columns:1fr}.wxs button small{display:none}.wxs button.seen::after{display:none}}
+.wxsn{font-size:11.5px;color:var(--dim);margin:10px 0 0;line-height:1.45}
+@media (max-width:900px){.wxm .row,.wxsl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.wxb{grid-template-columns:1fr}.wxs{grid-template-columns:repeat(2,minmax(0,1fr))}.wxs button.seen::after{display:none}.wxo{grid-template-columns:auto 1fr}.wxos{grid-column:1/3;text-align:left}}
+@media (max-width:480px){.wxm .row,.wxsl{grid-template-columns:1fr}}
 </style>
 
 <div id="prog" aria-hidden="true"></div>
@@ -1801,49 +1825,97 @@ function renderFlow(){const C=CAL(),s=fcPhase(),cpt=s.cpt,rows=CELLS1.map(x=>FC[
  <div class="mfd2 swap" style="--pc:${p.col}">${p.tiles.join("")}</div>`}
 $("#flow3").addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;FSEL=+b.dataset.fs;PSEL=FSEL;syncPhase();renderFlow();renderPanel();$(`#flow3 [data-fs="${FSEL}"]`).focus()});
 
-/* ---------- worked example: one change per step, US Meta (illustrative numbers) ---------- */
-const WX={tgt:31.42,steps:[
- {k:"Baseline",q:"Do the economics work?",pc:"var(--c-app)",d:420,cac:28,ok:true,chg:"First cohort at $420 a day",
-  read:"Paid CAC <strong>$28</strong>, under the $31.42 target. The economics hold, so the row moves to Validate.",
-  miss:"Stop the row, or test one written fix."},
- {k:"Repeat",q:"Was it luck?",pc:"var(--c-val)",d:420,cac:30,ok:true,chg:"Same $420 a day, a new cohort",
-  read:"Paid CAC <strong>$30</strong> on new users. The result repeated, so it was not luck. The row moves to Scale.",
-  miss:"The first result was luck. No scale."},
- {k:"Step up",q:"Does it hold bigger?",pc:"var(--c-sca)",d:525,cac:34,ok:false,chg:"Daily spend +25% to $525",
-  read:"This step's own cohort: paid CAC <strong>$34</strong>, above target. Not a loss but a finding: <strong>US Meta's efficient ceiling is about $420 a day</strong> at this budget. Spend steps back to $420.",
-  miss:"The ceiling is found. Return to the last validated daily spend."}]};
-let WXS=0,WXSEEN=new Set([0]),WXT=null,WXNEW=0;
-function wxChart(){const H=230,B=176,T=30,mx=40,y=v=>B-(v/mx)*(B-T),xs=[78,198,318],w=64,ty=y(WX.tgt);
+/* ---------- worked example: one change per step, US Meta (illustrative numbers, scenarios) ---------- */
+const WXTG=31.42,WXPC=["var(--c-app)","var(--c-val)","var(--c-sca)","#f59ec1"];
+const WXP=[
+ {lab:"Ceiling at $420",v:[28,30,34,30]},
+ {lab:"Ceiling at $525",v:[28,30,29,33]},
+ {lab:"Keeps scaling",v:[27,28,29,30]},
+ {lab:"It was luck",v:[28,37,30,30]},
+ {lab:"No economics",v:[45,30,30,30]},
+ {lab:"Your numbers",v:null}];
+let WXSC=0,WXV=[...WXP[0].v],WXS=3,WXSEEN=new Set([0,1,2,3]),WXNEW=new Set([0,1,2,3]),WXT=null;
+const wx$=c=>"$"+(+c).toFixed(c%1?2:0);
+function wxModel(v){const ok=v.map(c=>c<=WXTG),run=[true,ok[0],ok[0]&&ok[1],ok[0]&&ok[1]],up=ok[2],
+ d=[420,420,525,up?656:420],st=[0,1,2,3].map(i=>!run[i]?"skip":ok[i]?"ok":"no");
+ return{v,ok,run,up,d,st,lr:run.lastIndexOf(true),miss:st.indexOf("no")}}
+function wxSteps(m){return[{k:"Baseline",q:"Do the economics work?",sub:"first cohort"},{k:"Repeat",q:"Was it luck?",sub:"same, new cohort"},{k:"Step up",q:"Does it hold bigger?",sub:"+25%"},
+ !m.run[3]?{k:"Next step",q:"",sub:""}:m.up?{k:"Next +25%",q:"How far does it go?",sub:"+25% again"}:{k:"Step back",q:"Does $420 still hold?",sub:"last validated"}]}
+function wxDays(){const C=CAL();return[`Days 1–${C.i1End} · read ~day ${C.i1Read}`,`Days ${C.p2Start}–${C.p2End} · read ~day ${C.p2Read}`,`Days ${C.p3Start}–${C.p3End} · read ~day ${C.p3Read}`,`After day ${C.p3Read} · next budget`]}
+function wxRead(m,i){const c=`<strong>${wx$(m.v[i])}</strong>`,T=wx$(WXTG);
+ if(!m.run[i])return`Not run. Step ${m.miss+1} missed, so this step never starts and its money is never spent.`;
+ if(i===0)return m.ok[0]?`First cohort at $420 a day: paid CAC ${c}, under the ${T} target. The economics hold, so the row moves to Validate.`
+  :`First cohort at $420 a day: paid CAC ${c}, above the ${T} target. The economics do not work as tested. <strong>Stop the row, or test one written fix</strong> before more money goes in.`;
+ if(i===1)return m.ok[1]?`Same $420 a day, new users: paid CAC ${c}. The result repeated, so it was not luck. The row moves to Scale.`
+  :`Same $420 a day, new users: paid CAC ${c}, above target. <strong>The first result was luck</strong> (a fresh creative, an easy auction week). No scale; the row holds or stops.`;
+ if(i===2)return m.ok[2]?`Daily spend +25% to $525. This step's own cohort: paid CAC ${c}, still under target. The extra users are worth it, so try the next +25%.`
+  :`Daily spend +25% to $525. This step's own cohort: paid CAC ${c}, above target. Not a loss but a finding: <strong>the extra users cost too much</strong>. Spend steps back to $420.`;
+ if(m.up)return m.ok[3]?`Another +25% to $656 a day: paid CAC ${c}. Still holds, so <strong>no ceiling yet</strong>. Keep +25% steps with the next budget.`
+  :`Another +25% to $656 a day: paid CAC ${c}, above target. <strong>The ceiling is found: about $525 a day.</strong> Spend steps back to $525.`;
+ return m.ok[3]?`Back at $420 a day: paid CAC ${c}. It still holds, so <strong>the efficient ceiling is about $420 a day</strong>. Run there and carry it into the next budget.`
+  :`Back at $420 a day, paid CAC ${c} still misses. Something else changed (creative fatigue, a pricier auction). <strong>Hold the row and recheck</strong> before any new money.`}
+function wxOut(m){const sp=m.d.reduce((a,d,i)=>a+(m.run[i]?d*20:0),0);let ok=true,h,s;
+ if(!m.ok[0]){ok=false;h="No economics at $420 a day";s="Stop the row, or test one written fix. Steps 2–4 are never bought."}
+ else if(!m.ok[1]){ok=false;h="It was luck";s="The result did not repeat on new users. No scale: steps 3–4 are never bought."}
+ else if(m.up&&m.ok[3]){h="No ceiling yet";s="It still holds at $656 a day. Keep +25% steps with the next budget."}
+ else if(m.up){h="Efficient ceiling: about $525 a day";s="The next +25% cost too much. Run at $525 a day."}
+ else if(m.ok[3]){h="Efficient ceiling: about $420 a day";s="+25% cost too much, and $420 still holds. Run at $420 a day."}
+ else{ok=false;h="Even $420 a day misses now";s="Something changed since Validate. Hold the row and recheck."}
+ return{ok,h,s,sp}}
+function wxChart(m){const H=236,B=180,T=24,mx=Math.max(40,Math.ceil(Math.max(...m.v.filter((_,i)=>m.run[i]))/10)*10),y=v=>B-(v/mx)*(B-T),xs=[76,166,256,346],w=56,ty=y(WXTG),S=wxSteps(m);
  const bar=(x,v)=>{const yy=y(v),l=x-w/2;return`M${l},${B}V${yy+4}Q${l},${yy} ${l+4},${yy}H${l+w-4}Q${l+w},${yy} ${l+w},${yy+4}V${B}Z`};
- return`<svg viewBox="0 0 390 ${H}" role="img" aria-label="Paid CAC by step against the $31.42 target: step 1 $28, step 2 $30, step 3 $34">
- ${[0,10,20,30,40].map(v=>`<line x1="34" x2="382" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?".05":".14"})"/><text x="28" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--dim)">$${v}</text>`).join("")}
- ${WX.steps.map((s,i)=>{const x=xs[i],on=WXSEEN.has(i)&&(i!==WXNEW||RM),over=s.cac>WX.tgt;return`<g class="wxg${on?" on":""}${i===WXS?" cur":""}${WXSEEN.has(i)&&i!==WXS?" dim":""}" data-wx="${i}" tabindex="-1" data-tip="&lt;b&gt;Step ${i+1} · ${s.k}&lt;/b&gt;&lt;br&gt;$${s.d} a day · paid CAC $${s.cac} · target $${WX.tgt}">
-  <rect x="${x-w/2-10}" y="${T-10}" width="${w+20}" height="${B-T+52}" fill="transparent"/>
-  <rect class="hl" x="${x-w/2-8}" y="${T-14}" width="${w+16}" height="${B-T+18}" rx="10" fill="rgba(255,255,255,.04)"/>
-  <path class="bar" d="${bar(x,s.cac)}" fill="${s.pc}"/>
-  <text class="vl" x="${x}" y="${over?y(s.cac)-8:y(s.cac)+20}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${over?"var(--bad)":"#0b1426"}">$${s.cac}${over?" ✕":""}</text>
-  <text x="${x}" y="${B+17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">$${s.d}/day</text>
-  <text x="${x}" y="${B+32}" text-anchor="middle" font-size="10.5" fill="var(--dim)">${i===2?"+25%":i===1?"same, new cohort":"first cohort"}</text></g>`}).join("")}
- <line x1="34" x2="382" y1="${ty}" y2="${ty}" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 4"/>
- <text x="38" y="${ty-6}" font-size="10.5" font-weight="800" fill="#ffd166">Target $31.42</text></svg>`}
-function renderWorked(){const s=WX.steps[WXS],el=$("#wex");if(!el)return;
+ const grid=[];for(let v=0;v<=mx;v+=10)grid.push(`<line x1="34" x2="388" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?".05":".14"})"/><text x="28" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--dim)">$${v}</text>`);
+ return`<svg viewBox="0 0 440 ${H}" role="img" aria-label="Paid CAC by step against the $31.42 target">${grid.join("")}
+ ${m.v.map((c,i)=>{const x=xs[i];if(!m.run[i])return`<g class="wxg skip" data-wx="${i}"><rect x="${x-w/2}" y="${y(mx*.32)}" width="${w}" height="${B-y(mx*.32)}" rx="6" fill="none" stroke="rgba(255,255,255,.16)" stroke-dasharray="4 4"/>
+  <text x="${x}" y="${B-12}" text-anchor="middle" font-size="10.5" fill="var(--dim)">not run</text><text x="${x}" y="${B+17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--dim)">—</text></g>`;
+  const on=WXSEEN.has(i)&&(!WXNEW.has(i)||RM),over=c>WXTG;
+  return`<g class="wxg${on?" on":""}${i===WXS?" cur":""}${WXSEEN.has(i)&&i!==WXS?" dim":""}" data-wx="${i}" data-tip="&lt;b&gt;Step ${i+1} · ${S[i].k}&lt;/b&gt;&lt;br&gt;$${m.d[i]} a day · paid CAC ${wx$(c)} · target ${wx$(WXTG)}">
+  <rect x="${x-w/2-10}" y="${T-12}" width="${w+20}" height="${B-T+52}" fill="transparent"/>
+  <rect class="hl" x="${x-w/2-7}" y="${T-14}" width="${w+14}" height="${B-T+18}" rx="10" fill="rgba(255,255,255,.04)"/>
+  <path class="bar" d="${bar(x,c)}" fill="${WXPC[i]}"${WXSEEN.has(i)?"":` opacity="0"`}/>
+  <text class="vl" x="${x}" y="${over?y(c)-8:y(c)+20}" text-anchor="middle" font-size="13" font-weight="800" fill="${over?"var(--bad)":"#0b1426"}">${wx$(c)}${over?" ✕":""}</text>
+  <text x="${x}" y="${B+17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">$${m.d[i]}/day</text>
+  <text x="${x}" y="${B+32}" text-anchor="middle" font-size="10" fill="var(--dim)">${S[i].sub}</text></g>`}).join("")}
+ <line x1="34" x2="388" y1="${ty}" y2="${ty}" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 4"/>
+ <text x="394" y="${ty-3}" font-size="10.5" font-weight="800" fill="#ffd166">Target</text><text x="394" y="${ty+10}" font-size="10.5" font-weight="800" fill="#ffd166">$31.42</text></svg>`}
+function wxBody(){const el=$("#wxbody");if(!el)return;const m=wxModel(WXV),S=wxSteps(m),D=wxDays(),i=WXS,o=wxOut(m),st=m.st[i];
+ const miss=["Stop the row, or test one written fix.","The first result was luck. No scale.","The extra users cost too much. Step back to the last validated daily spend.",
+  !m.run[3]?"After a +25% pass: the step below is the ceiling. After a step back: hold and recheck.":m.up?"The step below is the ceiling. Run at $525 a day.":"Even the validated level misses. Hold the row and recheck."];
+ el.innerHTML=`<div class="wxs" role="group" aria-label="Steps">${S.map((t,j)=>`<button type="button" style="--pc:${WXPC[j]}" data-wx="${j}" aria-pressed="${j===i}" class="${m.run[j]?(WXSEEN.has(j)?"seen":""):"skip"}"><b>${j+1} · ${t.k}</b><small>${m.run[j]?t.q:"not run"}</small></button>`).join("")}</div>
+ <div class="wxb"><div class="wxc">${wxChart(m)}</div>
+  <div class="wxd" style="--pc:${WXPC[i]}"><div class="swap">
+   <span class="k">Step ${i+1} · ${S[i].k} · ${D[i]}</span>
+   <div class="big"><b>${m.run[i]?wx$(m.v[i]):"Not run"}</b><span>${m.run[i]?`paid CAC vs ${wx$(WXTG)} target · $${m.d[i]} a day`:"no money spent"}</span></div>
+   <span class="wxv ${st==="ok"?"ok":st==="no"?"no":"sk"}">${st==="ok"?"✓ Holds":st==="no"?"✕ Above target":"○ Not run"}</span>
+   <p>${wxRead(m,i)}</p>
+   ${m.run[i]?`<small class="wxsp">This step (illustrative): 20 days × $${m.d[i]} = ${$f(m.d[i]*20)}</small>`:""}</div></div></div>
+ <div class="wxo ${o.ok?"ok":"no"}${i===m.lr?" lit":""}"><span class="wxoi">${o.ok?"✓":"✕"}</span><div><span class="k">Outcome · ${WXP[WXSC].lab}</span><b>${o.h}</b><small>${o.s}</small></div><div class="wxos"><span class="k">Spent in this example</span><b>${$f(o.sp)}</b></div></div>
+ <div class="wxm"><div class="k">A miss means something different at each step</div><div class="row">${miss.map((t,j)=>`<div class="mc${j===i?" cur":""}${j===m.miss?" hit":""}" style="--pc:${WXPC[j]}"><b><i></i>If step ${j+1} misses${j===m.miss?`<em>this scenario</em>`:""}</b>${t}</div>`).join("")}</div></div>
+ <p class="wxsn">Point values keep the story simple. The real read uses the matured cohort's paid CAC range against a threshold written before launch (see Decision rules).</p>`;
+ if(WXNEW.size&&!RM){let k=0;[...WXNEW].sort().forEach(j=>{const g=el.querySelector(`.wxg[data-wx="${j}"]`);if(!g)return;const b=g.querySelector(".bar");b.style.transitionDelay=(k*120)+"ms";b.removeAttribute("opacity");k++;requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add("on")))})}
+ WXNEW=new Set()}
+function wxSliders(){const m=wxModel(WXV);return`<div class="wxsl">${WXV.map((c,i)=>`<label class="sl${m.run[i]?"":" off"}" style="--pc:${WXPC[i]}"><span>Step ${i+1} · <em data-sld="${i}">$${m.d[i]}/day</em></span><input type="range" min="15" max="50" step="0.5" value="${c}" data-sl="${i}"${m.run[i]?"":" disabled"} aria-label="Step ${i+1} paid CAC"><b data-slv="${i}">${wx$(c)}</b></label>`).join("")}</div>
+ <p class="wxsn" style="margin:0 0 12px">Drag each step's paid CAC. A step only runs if the one before it held the $31.42 target; step 4 follows step 3 (+25% again, or back to $420).</p>`}
+function renderWorked(){const el=$("#wex");if(!el)return;const own=WXP[WXSC].v===null;
  el.innerHTML=`<div class="wxh"><h4>Worked example · US Meta</h4><span class="tg">Illustrative numbers</span>
-  <button class="wxplay" type="button" data-wxplay>${ICO(WXT?'<path d="M8 5v14M16 5v14"/>':'<path d="M7 4l13 8-13 8z"/>')}${WXT?"Pause":"Play the three steps"}</button></div>
- <div class="wxs" role="group" aria-label="Steps">${WX.steps.map((t,i)=>`<button type="button" style="--pc:${t.pc}" data-wx="${i}" aria-pressed="${i===WXS}" class="${WXSEEN.has(i)?"seen":""}"><b>${i+1} · ${t.k}</b><small>${t.q}</small></button>`).join("")}</div>
- <div class="wxb"><div class="wxc">${wxChart()}</div>
-  <div class="wxd" style="--pc:${s.pc}"><div class="swap" style="display:flex;flex-direction:column;gap:10px">
-   <span class="k">Step ${WXS+1} · ${s.chg}</span>
-   <div class="big"><b>$${s.cac}</b><span>paid CAC vs $${WX.tgt} target</span></div>
-   <span class="wxv ${s.ok?"ok":"no"}">${s.ok?"✓ Holds":"✕ Above target"}</span>
-   <p>${s.read}</p></div></div></div>
- <div class="wxm"><div class="k">A miss means something different at each step</div><div class="row">${WX.steps.map((t,i)=>`<div class="mc${i===WXS?" cur":""}" style="--pc:${t.pc}"><b><i></i>If step ${i+1} misses</b>${t.miss}</div>`).join("")}</div></div>`;
- if(WXNEW!=null&&!RM){const g=el.querySelector(`.wxg[data-wx="${WXNEW}"]`);WXNEW=null;if(g)requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add("on")))}}
-function wxGo(i){WXS=i;if(!WXSEEN.has(i)){WXSEEN.add(i);WXNEW=i}renderWorked()}
-function wxStop(){if(WXT){clearInterval(WXT);WXT=null}}
-$("#wex").addEventListener("click",e=>{if(e.target.closest("[data-wxplay]")){if(WXT){wxStop();renderWorked();return}
-  WXSEEN=new Set([0]);WXS=0;WXNEW=0;if(RM){WXSEEN=new Set([0,1,2]);WXS=2;renderWorked();return}
-  WXT=setInterval(()=>{if(WXS>=2){wxStop();renderWorked();return}wxGo(WXS+1)},1900);renderWorked();return}
- const b=e.target.closest("[data-wx]");if(!b)return;wxStop();wxGo(+b.dataset.wx);const f=$(`#wex .wxs [data-wx="${WXS}"]`);if(f&&b.tagName==="BUTTON")f.focus()});
+  <button class="wxplay" type="button" data-wxplay>${ICO(WXT?'<path d="M8 5v14M16 5v14"/>':'<path d="M7 4l13 8-13 8z"/>')}${WXT?"Pause":"Play step by step"}</button></div>
+ <div class="wxsc" role="group" aria-label="Scenarios"><span class="k">Scenario</span>${WXP.map((p,i)=>`<button type="button" data-wxsc="${i}" aria-pressed="${i===WXSC}"${p.v?"":` class="own"`}>${p.v?"":ICO('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>')}${p.lab}</button>`).join("")}</div>
+ ${own?wxSliders():""}<div id="wxbody"></div>`;wxBody()}
+function wxReveal(i){const m=wxModel(WXV);WXS=i;for(let j=0;j<=i;j++)if(m.run[j]&&!WXSEEN.has(j)){WXSEEN.add(j);WXNEW.add(j)}}
+function wxStop(){if(WXT){clearInterval(WXT);WXT=null;return true}return false}
+function wxAll(){const m=wxModel(WXV);WXSEEN=new Set();WXNEW=new Set();m.run.forEach((r,j)=>{if(r){WXSEEN.add(j);WXNEW.add(j)}});WXS=m.lr}
+$("#wex").addEventListener("click",e=>{
+ if(e.target.closest("[data-wxplay]")){if(wxStop()){renderWorked();return}
+  if(RM){wxAll();renderWorked();return}
+  WXSEEN=new Set([0]);WXNEW=new Set([0]);WXS=0;
+  WXT=setInterval(()=>{const m=wxModel(WXV),n=WXS+1;if(n>3||!m.run[n]){wxStop();renderWorked();return}wxReveal(n);wxBody()},1800);renderWorked();return}
+ const sc=e.target.closest("[data-wxsc]");if(sc){wxStop();WXSC=+sc.dataset.wxsc;if(WXP[WXSC].v)WXV=[...WXP[WXSC].v];wxAll();renderWorked();const f=$(`#wex [data-wxsc="${WXSC}"]`);if(f)f.focus();return}
+ const b=e.target.closest("[data-wx]");if(!b)return;const was=wxStop();wxReveal(+b.dataset.wx);if(was)renderWorked();else wxBody();
+ const f=$(`#wex .wxs [data-wx="${WXS}"]`);if(f&&b.tagName==="BUTTON")f.focus()});
+$("#wex").addEventListener("input",e=>{const s=e.target.closest("[data-sl]");if(!s)return;wxStop();WXV[+s.dataset.sl]=+s.value;const m=wxModel(WXV);
+ $$("#wex [data-sl]").forEach(r=>{const j=+r.dataset.sl;r.disabled=!m.run[j];r.closest(".sl").classList.toggle("off",!m.run[j])});
+ $$("#wex [data-slv]").forEach(x=>x.textContent=wx$(WXV[+x.dataset.slv]));$$("#wex [data-sld]").forEach(x=>x.textContent=`$${m.d[+x.dataset.sld]}/day`);
+ WXSEEN=new Set(m.run.map((r,j)=>r?j:-1).filter(j=>j>=0));WXNEW=new Set();if(!m.run[WXS])WXS=m.lr;wxBody()});
 
 /* ================= media plan by period ================= */
 const ICO=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
