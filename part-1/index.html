@@ -1252,66 +1252,6 @@ table.mpt.t2tab th,table.mpt.t2tab td{white-space:normal}
 .ovn{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.45}
 .ovx{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.1)}.ovl{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5}
 @media (max-width:760px){.ov3{grid-template-columns:1fr}}
-.wex{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.08)}
-.wex .k{font:700 10.5px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
-.wxh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}.wxh h4{margin:0;font:800 15px var(--font);color:var(--text)}
-.wxh .tg{font:700 10.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
-.wxplay{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:700 12.5px var(--font);color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:border-color .2s,background .2s}
-.wxplay:hover{border-color:var(--accent);background:rgba(85,214,190,.08)}.wxplay svg,.wxsc svg{width:14px;height:14px}
-.wex button:focus-visible,.wex input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wxsc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}.wxsc .k{margin-right:4px}
-.wxsc button{display:inline-flex;align-items:center;gap:6px;font:700 12.5px var(--font);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
-.wxsc button:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
-.wxsc button[aria-pressed="true"]{color:#0b1426;background:var(--accent);border-color:var(--accent)}
-.wxsc button.own{border-style:dashed}.wxsc button.own[aria-pressed="true"]{border-style:solid}
-.wxsl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px;animation:wxin .45s var(--ease)}
-.wxsl .sl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:rgba(255,255,255,.025);transition:opacity .25s}
-.wxsl .sl>span{grid-column:1/3;font:700 11.5px var(--font);color:var(--muted)}.wxsl .sl em{font-style:normal;color:var(--text)}
-.wxsl input{width:100%;accent-color:var(--pc);cursor:pointer}.wxsl b{font:800 14px var(--font);font-variant-numeric:tabular-nums;color:var(--text);min-width:52px;text-align:right}
-.wxsl .sl.off{opacity:.4}.wxsl .sl.off input{cursor:not-allowed}
-.wxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18);margin-bottom:12px}
-.wxs button{position:relative;text-align:left;border:0;border-radius:10px;padding:8px 10px;background:transparent;color:var(--muted);font:700 12.5px var(--font);cursor:pointer;transition:background .25s,color .25s,opacity .25s}
-.wxs button b{display:block;font:800 13.5px var(--font);color:inherit}.wxs button small{display:block;font-size:11.5px;font-weight:600;opacity:.85}
-.wxs button[aria-pressed="true"]{background:rgba(255,255,255,.06);color:var(--text);box-shadow:inset 0 -2px 0 var(--pc)}
-.wxs button.seen:not([aria-pressed="true"])::after{content:"✓";position:absolute;top:8px;right:10px;font-size:11px;color:var(--pc)}
-.wxs button.skip{opacity:.45}.wxs button.skip small{font-style:italic}
-.wxb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:stretch}
-.wxc{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);padding:8px 6px 4px}
-.wxc svg{display:block;width:100%;height:auto}
-.wxg{cursor:pointer;outline:none}.wxg.skip{cursor:help}.wxg .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .7s var(--ease),opacity .3s}
-.wxg.on .bar{transform:scaleY(1)}.wxg.dim .bar{opacity:.45}.wxg .vl{opacity:0;transition:opacity .4s .35s}.wxg.on .vl{opacity:1}
-.wxg.cur .hl{opacity:1}.wxg .hl{opacity:0;transition:opacity .3s}
-.wxd{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));overflow:hidden}
-.wxd::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--pc)}
-.wxd .swap{display:flex;flex-direction:column;gap:10px;animation:wxin .45s var(--ease)}@keyframes wxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.wxd .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.wxd .big b{font:800 30px/1 var(--font);font-variant-numeric:tabular-nums;color:var(--text)}
-.wxd .big span{font-size:12.5px;color:var(--muted)}
-.wxv{display:inline-flex;align-items:center;gap:6px;font:800 12px var(--font);border-radius:999px;padding:4px 10px;width:max-content}
-.wxv.ok{color:var(--ok);background:rgba(124,245,166,.1);border:1px solid rgba(124,245,166,.35)}.wxv.no{color:var(--bad);background:rgba(255,107,122,.1);border:1px solid rgba(255,107,122,.35)}
-.wxv.sk{color:var(--muted);border:1px dashed var(--line)}
-.wxd p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}.wxd p strong{color:var(--text)}
-.wxsp{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
-.wxo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 16px;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(255,255,255,.02);opacity:.55;transition:opacity .4s,border-color .4s,background .4s,box-shadow .4s}
-.wxo.lit{opacity:1}.wxo.ok.lit{border-color:rgba(124,245,166,.45);background:rgba(124,245,166,.05);box-shadow:0 0 24px rgba(124,245,166,.08)}
-.wxo.no.lit{border-color:rgba(255,107,122,.45);background:rgba(255,107,122,.05);box-shadow:0 0 24px rgba(255,107,122,.08)}
-.wxoi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:800 16px var(--font);border:1px solid var(--line)}
-.wxo.ok .wxoi{color:var(--ok);border-color:rgba(124,245,166,.4)}.wxo.no .wxoi{color:var(--bad);border-color:rgba(255,107,122,.4)}
-.wxo b{display:block;font:800 16px/1.3 var(--font);color:var(--text);margin:2px 0}.wxo small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
-.wxos{text-align:right}.wxos b{font-variant-numeric:tabular-nums}
-.wxm{margin-top:14px}.wxm>.k{margin-bottom:8px}
-.wxm .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.wxm .mc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02);font-size:12.5px;line-height:1.45;color:var(--muted);transition:border-color .3s,background .3s}
-.wxm .mc b{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font:800 12.5px var(--font);color:var(--text);margin-bottom:3px}.wxm .mc b i{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:none}
-.wxm .mc b em{font:700 10px var(--font);font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--bad);border:1px solid rgba(255,107,122,.4);border-radius:999px;padding:1px 7px}
-.wxm .mc.cur{border-color:var(--pc);background:rgba(255,255,255,.045)}
-.wxsn{font-size:11.5px;color:var(--dim);margin:10px 0 0;line-height:1.45}
-@media (max-width:900px){.wxm .row,.wxsl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.wxb{grid-template-columns:1fr}.wxs{grid-template-columns:repeat(2,minmax(0,1fr))}.wxs button.seen::after{display:none}.wxo{grid-template-columns:auto 1fr}.wxos{grid-column:1/3;text-align:left}}
-@media (max-width:480px){.wxm .row,.wxsl{grid-template-columns:1fr}}
-.wxv.nr{color:#ffd166;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.4)}
-.wxd .big b.mgb{font-size:22px;margin-left:6px;padding-left:12px;border-left:1px solid var(--line)}
-.wxo small.nx{margin-top:6px;color:var(--text)}.wxo small.nx span{font:700 10px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-right:8px}
-.wxsn b{color:var(--muted)}
 </style>
 
 <div id="prog" aria-hidden="true"></div>
@@ -1376,7 +1316,6 @@ table.mpt.t2tab th,table.mpt.t2tab td{white-space:normal}
         <div><dt>Rules out</dt><dd class="q">“The extra users cost more than they bring back.”</dd></div></dl></div>
     </div>
     <p class="ovn">Each step is read on its own matured cohort against the step before, never on a running average; from Scale on, on the marginal CAC of the extra spend. New channels in Validate (TikTok, Android) are separate experiments against their own targets; they do not count as a repeat.</p>
-    <div class="wex" id="wex"></div>
     </div>
   </div>
 </section>
@@ -1829,125 +1768,6 @@ function renderFlow(){const C=CAL(),s=fcPhase(),cpt=s.cpt,rows=CELLS1.map(x=>FC[
  <div class="gts" role="group" aria-label="Decision points">${G.map(([k,d,h,s],i)=>`<button class="gt${i===0?" qa":""}${i===4?" rs":""}" data-fs="${k}" aria-pressed="${FSEL===k&&i!==0}"><span><i class="dk"></i>${d}</span><b>${h}</b><small>${s}</small></button>`).join(`<i class="gta" aria-hidden="true">›</i>`)}</div>
  <div class="mfd2 swap" style="--pc:${p.col}">${p.tiles.join("")}</div>`}
 $("#flow3").addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;FSEL=+b.dataset.fs;PSEL=FSEL;syncPhase();renderFlow();renderPanel();$(`#flow3 [data-fs="${FSEL}"]`).focus()});
-
-/* ---------- worked example: one change per step, US Meta (illustrative numbers, scenarios, marginal CAC at scale) ---------- */
-const WXTG=31.42,WXNEAR=1.25,WXPC=["var(--c-app)","var(--c-val)","var(--c-sca)","#f59ec1"],WXZC={ok:"var(--ok)",near:"#ffd166",no:"var(--bad)"};
-const WXP=[
- {lab:"Ceiling at $420",v:[28,30,34,30]},
- {lab:"Close call",v:[28,30,31,30]},
- {lab:"Ceiling at $525",v:[28,30,29,33]},
- {lab:"Keeps scaling",v:[27,28,28.5,28.8]},
- {lab:"It was luck",v:[28,37,30,30]},
- {lab:"No economics",v:[45,30,30,30]},
- {lab:"Your numbers",v:null}];
-let WXSC=0,WXV=[...WXP[0].v],WXS=3,WXSEEN=new Set([0,1,2,3]),WXNEW=new Set([0,1,2,3]),WXT=null;
-const wx$=c=>c===Infinity?"no extra payers":"$"+(+c).toFixed(c%1?2:0);
-const wxR=c=>c===Infinity?"∞":"$"+Math.round(c);
-/* marginal CAC = extra spend ÷ extra payers between two daily levels */
-const wxMg=(d0,c0,d1,c1)=>{const x=d1/c1-d0/c0;return x<=0?Infinity:(d1-d0)/x};
-const wxZ=x=>x<=WXTG?"ok":x<=WXTG*WXNEAR?"near":"no";
-function wxModel(v){const ok0=v[0]<=WXTG,ok1=v[1]<=WXTG,run=[true,ok0,ok0&&ok1,ok0&&ok1];
- const m3=wxMg(420,v[1],525,v[2]),z3=wxZ(m3),mode=z3==="ok"?"up":z3==="near"?"hold":"back";
- let m4=null,z4;
- if(mode==="up"){m4=wxMg(525,v[2],656,v[3]);z4=wxZ(m4)}
- else if(mode==="hold"){m4=wxMg(420,v[1],525,v[3]);z4=m4<=WXTG?"ok":"no"}
- else z4=v[3]<=WXTG?"ok":"no";
- const d=[420,420,525,mode==="up"?656:mode==="hold"?525:420],zz=[ok0?"ok":"no",ok1?"ok":"no",z3,z4],st=zz.map((s,i)=>run[i]?s:"skip");
- return{v,run,mode,d,st,mg:[null,null,m3,m4],lr:run.lastIndexOf(true),miss:st.findIndex(s=>s==="no")}}
-function wxSteps(m){return[{k:"Baseline",q:"Do the economics work?",sub:"first cohort"},{k:"Repeat",q:"Was it luck?",sub:"same, new cohort"},{k:"Step up",q:"Do the extra users pay back?",sub:"+25%"},
- !m.run[3]?{k:"Next step",q:"",sub:""}:m.mode==="up"?{k:"Next +25%",q:"How far does it go?",sub:"+25% again"}:m.mode==="hold"?{k:"Hold & extend",q:"Close call: read longer",sub:"same, longer read"}:{k:"Step back",q:"Does $420 still hold?",sub:"last validated"}]}
-function wxDays(){const C=CAL();return[`Days 1–${C.i1End} · read ~day ${C.i1Read}`,`Days ${C.p2Start}–${C.p2End} · read ~day ${C.p2Read}`,`Days ${C.p3Start}–${C.p3End} · read ~day ${C.p3Read}`,`After day ${C.p3Read} · next budget`]}
-function wxRead(m,i){const T=wx$(WXTG),st=m.st[i];
- const xp=(d0,c0,d1,c1)=>{const x=d1/c1-d0/c0;return x<=0?"no extra payers":`${x.toFixed(1)} more payers a day`};
- if(!m.run[i])return`Not run: step ${m.miss+1} missed, so this money is never spent.`;
- if(i===0)return st==="ok"?`Under the ${T} target: the economics hold. The row moves to Validate.`
-  :`Above the ${T} target. <strong>Stop the row, or test one written fix.</strong>`;
- if(i===1)return st==="ok"?`Same daily spend, new users, same result: not luck. The row moves to Scale.`
-  :`Same daily spend, new users, above target: <strong>the first result was luck.</strong> No scale.`;
- if(i===2){const b=`The extra $105 a day bought ${xp(420,m.v[1],525,m.v[2])}.`;
-  return st==="ok"?`${b} Marginal CAC under target: try the next +25%.`
-  :st==="near"?`${b} Marginal CAC a little above target, on a few dozen extra payers: too noisy to call. <strong>Hold at $525 and read longer</strong>; work on LTV meanwhile.`
-  :`${b} The average hides it: marginal CAC is far above target. <strong>Step back to $420</strong>, this channel's efficient level today, not a verdict on the app.`}
- if(m.mode==="up"){const b=`The extra $131 a day bought ${xp(525,m.v[2],656,m.v[3])}.`;
-  return st==="ok"?`${b} Still under target: <strong>no ceiling yet.</strong>`
-  :st==="near"?`${b} Just above target: <strong>efficient level about $525 for now</strong>; an LTV lift would make $656 pay back.`
-  :`${b} Well above target: <strong>efficient level about $525.</strong> Step back.`}
- if(m.mode==="hold")return st==="ok"?`On a longer read, the extra spend over $420 is under target: <strong>keep $525.</strong>`
-  :`On a longer read, the extra spend over $420 is still above target: <strong>step back to $420.</strong>`;
- return st==="ok"?`$420 still holds: <strong>this channel's efficient level today.</strong>`
-  :`Even $420 misses now; something else changed (creative fatigue, a pricier auction). <strong>Hold and recheck.</strong>`}
-function wxOut(m){const sp=m.d.reduce((a,d,i)=>a+(m.run[i]?d*20:0),0),z4=m.st[3],L="Raise LTV (price, annual share, renewals) or add a market or channel";let ok=true,h,s,n;
- if(m.st[0]==="no"){ok=false;h="No economics at $420 a day";s="Steps 2–4 are never bought.";n="One-variable fix: offer, paywall or creative"}
- else if(m.st[1]==="no"){ok=false;h="It was luck";s="The result did not repeat on new users.";n="Find what changed between the cohorts"}
- else if(m.mode==="up"&&z4==="ok"){h="No ceiling yet";s="Extra payers still pay back at $656 a day.";n="Keep +25% steps"}
- else if(m.mode==="up"){h="Efficient level: about $525 a day";s="The next +25% cost too much.";n=L}
- else if(m.mode==="hold"&&z4==="ok"){h="Efficient level: about $525 a day";s="The close call held on a longer read.";n="Next +25%"}
- else if(m.mode==="hold"){h="Efficient level: about $420 a day";s="The extra spend over $420 still cost too much.";n=L}
- else if(z4==="ok"){h="Efficient level: about $420 a day";s="+25% cost too much; $420 holds.";n=L}
- else{ok=false;h="Even $420 a day misses now";s="Something changed since Validate.";n="Hold the row and recheck"}
- return{ok,h,s,n,sp}}
-function wxChart(m){const H=262,B=180,T=24,S=wxSteps(m),avg=m.v.filter((_,i)=>m.run[i]),mgs=m.mg.filter((x,i)=>x!=null&&m.run[i]&&x!==Infinity).map(x=>Math.min(x,60)),
- mx=Math.max(40,Math.ceil(Math.max(...avg,...mgs)/10)*10),y=v=>B-(Math.min(v,mx)/mx)*(B-T),xs=[76,166,256,346],w=56,ty=y(WXTG);
- const bar=(x,v)=>{const yy=y(v),l=x-w/2;return`M${l},${B}V${yy+4}Q${l},${yy} ${l+4},${yy}H${l+w-4}Q${l+w},${yy} ${l+w},${yy+4}V${B}Z`};
- const grid=[];for(let v=0;v<=mx;v+=10)grid.push(`<line x1="34" x2="388" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?".05":".14"})"/><text x="28" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--dim)">$${v}</text>`);
- return`<svg viewBox="0 0 440 ${H}" role="img" aria-label="Average and marginal paid CAC by step against the $31.42 target">${grid.join("")}
- ${m.v.map((c,i)=>{const x=xs[i];if(!m.run[i])return`<g class="wxg skip" data-wx="${i}"><rect x="${x-w/2}" y="${y(mx*.32)}" width="${w}" height="${B-y(mx*.32)}" rx="6" fill="none" stroke="rgba(255,255,255,.16)" stroke-dasharray="4 4"/>
-  <text x="${x}" y="${B-12}" text-anchor="middle" font-size="10.5" fill="var(--dim)">not run</text><text x="${x}" y="${B+17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--dim)">—</text></g>`;
-  const on=WXSEEN.has(i)&&(!WXNEW.has(i)||RM),mg=m.mg[i],zc=WXZC[m.st[i]]||"var(--text)";
-  let mk="";if(mg!=null){const my=mg===Infinity?T:y(mg),cl=mg===Infinity||mg>mx,yt=Math.min(my,y(c))-10;
-   mk=`<g class="vl"><line x1="${x}" x2="${x}" y1="${y(c)}" y2="${my}" stroke="${zc}" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="${x-5.5}" y="${my-5.5}" width="11" height="11" rx="2" transform="rotate(45 ${x} ${my})" fill="${zc}" stroke="#0b1426" stroke-width="2"/>
-   <text x="${i===3?x-10:x+10}" y="${my+4}" text-anchor="${i===3?"end":"start"}" font-size="11" font-weight="800" fill="${zc}">${wxR(mg)}${cl?" ↑":""}</text></g>`}
-  return`<g class="wxg${on?" on":""}${i===WXS?" cur":""}${WXSEEN.has(i)&&i!==WXS?" dim":""}" data-wx="${i}" data-tip="&lt;b&gt;Step ${i+1} · ${S[i].k}&lt;/b&gt;&lt;br&gt;$${m.d[i]} a day · average paid CAC ${wx$(c)}${mg!=null?` · marginal ${wxR(mg)}`:""} · target ${wx$(WXTG)}">
-  <rect x="${x-w/2-10}" y="${T-14}" width="${w+20}" height="${B-T+52}" fill="transparent"/>
-  <rect class="hl" x="${x-w/2-7}" y="${T-16}" width="${w+14}" height="${B-T+20}" rx="10" fill="rgba(255,255,255,.04)"/>
-  <path class="bar" d="${bar(x,c)}" fill="${WXPC[i]}"${WXSEEN.has(i)?"":` opacity="0"`}/>
-  <text class="vl" x="${x}" y="${y(c)+19}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b1426">${wx$(c)}</text>${mk}
-  <text x="${x}" y="${B+17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">$${m.d[i]}/day</text>
-  <text x="${x}" y="${B+32}" text-anchor="middle" font-size="10" fill="var(--dim)">${S[i].sub}</text></g>`}).join("")}
- <line x1="34" x2="388" y1="${ty}" y2="${ty}" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 4"/>
- <text x="394" y="${ty-3}" font-size="10.5" font-weight="800" fill="#ffd166">Target</text><text x="394" y="${ty+10}" font-size="10.5" font-weight="800" fill="#ffd166">$31.42</text>
- <g font-size="10.5" fill="var(--muted)"><rect x="36" y="${H-17}" width="14" height="9" rx="2" fill="rgba(255,255,255,.35)"/><text x="56" y="${H-9}">average paid CAC of the step's cohort</text>
- <rect x="252" y="${H-18}" width="9" height="9" rx="2" transform="rotate(45 256.5 ${H-13.5})" fill="var(--muted)"/><text x="266" y="${H-9}">marginal CAC of the extra spend</text></g></svg>`}
-function wxBody(){const el=$("#wxbody");if(!el)return;const m=wxModel(WXV),S=wxSteps(m),D=wxDays(),i=WXS,o=wxOut(m),st=m.st[i];
- const miss=["Stop, or test one written fix.","It was luck. No scale.","Close: hold and read longer. Far: step back.",
-  !m.run[3]?"The level below is the ceiling.":m.mode==="up"?"$525 is today's ceiling.":m.mode==="hold"?"Step back to $420.":"Hold and recheck."];
- const vd={ok:i>=2?"✓ Extra users pay back":"✓ Holds",near:"≈ Close: hold and read longer",no:i>=2?"✕ Extra users cost too much":"✕ Above target",skip:"○ Not run"}[st];
- const vtxt=i===3&&m.mode==="back"&&st!=="skip"?(st==="ok"?"✓ Holds":"✕ Above target"):vd;
- el.innerHTML=`<div class="wxs" role="group" aria-label="Steps">${S.map((t,j)=>`<button type="button" style="--pc:${WXPC[j]}" data-wx="${j}" aria-pressed="${j===i}" class="${m.run[j]?(WXSEEN.has(j)?"seen":""):"skip"}"><b>${j+1} · ${t.k}</b><small>${m.run[j]?t.q:"not run"}</small></button>`).join("")}</div>
- <div class="wxb"><div class="wxc">${wxChart(m)}</div>
-  <div class="wxd" style="--pc:${WXPC[i]}"><div class="swap">
-   <span class="k">Step ${i+1} · ${S[i].k} · ${D[i]}</span>
-   <div class="big"><b>${m.run[i]?wx$(m.v[i]):"Not run"}</b><span>${m.run[i]?`average paid CAC · $${m.d[i]} a day`:"no money spent"}</span>${m.run[i]&&m.mg[i]!=null?`<b class="mgb" style="color:${WXZC[st]||"var(--text)"}">${wxR(m.mg[i])}</b><span>marginal CAC</span>`:""}</div>
-   <span class="wxv ${st==="ok"?"ok":st==="no"?"no":st==="near"?"nr":"sk"}">${vtxt}</span>
-   <p>${wxRead(m,i)}</p>
-   ${m.run[i]?`<small class="wxsp">Spend: 20 days × $${m.d[i]} = ${$f(m.d[i]*20)}</small>`:""}</div></div></div>
- <div class="wxo ${o.ok?"ok":"no"}${i===m.lr?" lit":""}"><span class="wxoi">${o.ok?"✓":"✕"}</span><div><span class="k">Outcome · ${WXP[WXSC].lab}</span><b>${o.h}</b><small>${o.s}</small><small class="nx"><span>Next lever</span>${o.n}</small></div><div class="wxos"><span class="k">Spent in this example</span><b>${$f(o.sp)}</b></div></div>
- <div class="wxm"><div class="k">A miss means something different at each step</div><div class="row">${miss.map((t,j)=>`<div class="mc${j===i?" cur":""}${j===m.miss?" hit":""}" style="--pc:${WXPC[j]}"><b><i></i>If step ${j+1} misses${j===m.miss?`<em>this scenario</em>`:""}</b>${t}</div>`).join("")}</div></div>
- <p class="wxsn">Steps 1–2 read the cohort's paid CAC. From step 3, a rising average is normal; the call rides on the <b>marginal CAC</b> (extra spend ÷ extra payers). "Close" = within 25% of target, standing in for "the range still includes the target". A miss sets the channel's efficient level, not a verdict on the app.</p>`;
- if(WXNEW.size&&!RM){let k=0;[...WXNEW].sort().forEach(j=>{const g=el.querySelector(`.wxg[data-wx="${j}"]`);if(!g)return;const b=g.querySelector(".bar");b.style.transitionDelay=(k*120)+"ms";b.removeAttribute("opacity");k++;requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add("on")))})}
- WXNEW=new Set()}
-function wxSliders(){const m=wxModel(WXV);return`<div class="wxsl">${WXV.map((c,i)=>`<label class="sl${m.run[i]?"":" off"}" style="--pc:${WXPC[i]}"><span>Step ${i+1} average · <em data-sld="${i}">$${m.d[i]}/day</em></span><input type="range" min="15" max="50" step="0.1" value="${c}" data-sl="${i}"${m.run[i]?"":" disabled"} aria-label="Step ${i+1} average paid CAC"><b data-slv="${i}">${wx$(c)}</b></label>`).join("")}</div>
- <p class="wxsn" style="margin:0 0 12px">Drag each step's average paid CAC. Steps 1–2 must hold $31.42; from step 3 the marginal CAC decides.</p>`}
-function renderWorked(){const el=$("#wex");if(!el)return;const own=WXP[WXSC].v===null;
- el.innerHTML=`<div class="wxh"><h4>Worked example · US Meta</h4><span class="tg">Illustrative numbers</span>
-  <button class="wxplay" type="button" data-wxplay>${ICO(WXT?'<path d="M8 5v14M16 5v14"/>':'<path d="M7 4l13 8-13 8z"/>')}${WXT?"Pause":"Play step by step"}</button></div>
- <div class="wxsc" role="group" aria-label="Scenarios"><span class="k">Scenario</span>${WXP.map((p,i)=>`<button type="button" data-wxsc="${i}" aria-pressed="${i===WXSC}"${p.v?"":` class="own"`}>${p.v?"":ICO('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>')}${p.lab}</button>`).join("")}</div>
- ${own?wxSliders():""}<div id="wxbody"></div>`;wxBody()}
-function wxReveal(i){const m=wxModel(WXV);WXS=i;for(let j=0;j<=i;j++)if(m.run[j]&&!WXSEEN.has(j)){WXSEEN.add(j);WXNEW.add(j)}}
-function wxStop(){if(WXT){clearInterval(WXT);WXT=null;return true}return false}
-function wxAll(){const m=wxModel(WXV);WXSEEN=new Set();WXNEW=new Set();m.run.forEach((r,j)=>{if(r){WXSEEN.add(j);WXNEW.add(j)}});WXS=m.lr}
-$("#wex").addEventListener("click",e=>{
- if(e.target.closest("[data-wxplay]")){if(wxStop()){renderWorked();return}
-  if(RM){wxAll();renderWorked();return}
-  WXSEEN=new Set([0]);WXNEW=new Set([0]);WXS=0;
-  WXT=setInterval(()=>{const m=wxModel(WXV),n=WXS+1;if(n>3||!m.run[n]){wxStop();renderWorked();return}wxReveal(n);wxBody()},2200);renderWorked();return}
- const sc=e.target.closest("[data-wxsc]");if(sc){wxStop();WXSC=+sc.dataset.wxsc;if(WXP[WXSC].v)WXV=[...WXP[WXSC].v];wxAll();renderWorked();const f=$(`#wex [data-wxsc="${WXSC}"]`);if(f)f.focus();return}
- const b=e.target.closest("[data-wx]");if(!b)return;const was=wxStop();wxReveal(+b.dataset.wx);if(was)renderWorked();else wxBody();
- const f=$(`#wex .wxs [data-wx="${WXS}"]`);if(f&&b.tagName==="BUTTON")f.focus()});
-$("#wex").addEventListener("input",e=>{const s=e.target.closest("[data-sl]");if(!s)return;wxStop();WXV[+s.dataset.sl]=+s.value;const m=wxModel(WXV);
- $$("#wex [data-sl]").forEach(r=>{const j=+r.dataset.sl;r.disabled=!m.run[j];r.closest(".sl").classList.toggle("off",!m.run[j])});
- $$("#wex [data-slv]").forEach(x=>x.textContent=wx$(WXV[+x.dataset.slv]));$$("#wex [data-sld]").forEach(x=>x.textContent=`$${m.d[+x.dataset.sld]}/day`);
- WXSEEN=new Set(m.run.map((r,j)=>r?j:-1).filter(j=>j>=0));WXNEW=new Set();if(!m.run[WXS])WXS=m.lr;wxBody()});
 
 /* ================= media plan by period ================= */
 const ICO=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -2590,7 +2410,7 @@ $("#qsearch").oninput=e=>{QS=e.target.value.trim().toLowerCase();renderHeat()};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(a){e.preventDefault();goTo(a.dataset.jump)}});
 $("#drtoggle").addEventListener("click",()=>{const b=$("#drtoggle"),o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);b.textContent=o?"Hide sources and calculations":"Show sources and calculations";$("#drbody").hidden=!o;if(o){placeInd();renderPayback()}});
 function renderScenario(){renderPlanAll();renderDataInputs()}
-renderHero();renderPhases();renderFlow();renderWorked();renderSetup();renderMkt();renderChSpend();renderChannels();renderLtv();renderCreative();renderT2();renderDataMkt();renderHeat();renderTabs();renderScenario();setThumb();
+renderHero();renderPhases();renderFlow();renderSetup();renderMkt();renderChSpend();renderChannels();renderLtv();renderCreative();renderT2();renderDataMkt();renderHeat();renderTabs();renderScenario();setThumb();
 observe();onScroll();setTimeout(onScroll,60);
 addEventListener("resize",()=>{setThumb();placeInd()});
 
