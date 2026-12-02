@@ -1307,6 +1307,10 @@ table.mpt.t2tab th,table.mpt.t2tab td{white-space:normal}
 @media (max-width:900px){.wxm .row,.wxsl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.wxb{grid-template-columns:1fr}.wxs{grid-template-columns:repeat(2,minmax(0,1fr))}.wxs button.seen::after{display:none}.wxo{grid-template-columns:auto 1fr}.wxos{grid-column:1/3;text-align:left}}
 @media (max-width:480px){.wxm .row,.wxsl{grid-template-columns:1fr}}
+.wxv.nr{color:#ffd166;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.4)}
+.wxd .big b.mgb{font-size:22px;margin-left:6px;padding-left:12px;border-left:1px solid var(--line)}
+.wxo small.nx{margin-top:6px;color:var(--text)}.wxo small.nx span{font:700 10px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-right:8px}
+.wxsn b{color:var(--muted)}
 </style>
 
 <div id="prog" aria-hidden="true"></div>
@@ -1338,9 +1342,9 @@ table.mpt.t2tab th,table.mpt.t2tab td{white-space:normal}
       <div class="ovc" style="--pc:var(--c-sca)"><h4><i>3</i>Scale</h4><dl>
         <div><dt>Changes</dt><dd class="chg">Daily spend, in +25% steps</dd></div>
         <div><dt>Held</dt><dd>Market, channel</dd></div>
-        <div><dt>Rules out</dt><dd class="q">“It works small but gets expensive as it grows.”</dd></div></dl></div>
+        <div><dt>Rules out</dt><dd class="q">“The extra users cost more than they bring back.”</dd></div></dl></div>
     </div>
-    <p class="ovn">Each step is read on its own matured cohort against the step before, never on a running average. New channels in Validate (TikTok, Android) are separate experiments against their own targets; they do not count as a repeat.</p>
+    <p class="ovn">Each step is read on its own matured cohort against the step before, never on a running average; from Scale on, on the marginal CAC of the extra spend. New channels in Validate (TikTok, Android) are separate experiments against their own targets; they do not count as a repeat.</p>
     <div class="wex" id="wex"></div>
   </div>
   <p class="hnote" data-rv><span class="tag t-asm">ASSUMPTION</span> Production and measurement tooling (MMP, subscription analytics, creative production) are funded outside the $200,000 media plan.</p>
@@ -1812,8 +1816,8 @@ function renderFlow(){const C=CAL(),s=fcPhase(),cpt=s.cpt,rows=CELLS1.map(x=>FC[
   {col:"var(--c-sca)",tiles:[
    kt("Why up to "+money(PHX.scale.usd),"+25% steps",`from the last validated daily spend; ceilings Meta ${money(p3[0])} · Apple Ads ${money(p3[1])} · TikTok or Google ${money(p3[2])}`),
    kt("How long",`${C.p3End-C.p3Start+1} + ${C.p3Read-C.p3End} days`,"per step, each on its own cohort"),
-   kt(`Day ${C.p3Read} · pass`,"Keep the step","then the next +25%","ok"),
-   kt(`Day ${C.p3Read} · fail`,"Step back","to the last validated daily spend","no")]},
+   kt(`Day ${C.p3Read} · pass`,"Keep the step","the extra spend's marginal CAC is within target → next +25%","ok"),
+   kt(`Day ${C.p3Read} · miss`,"Hold or step back","close: hold and read longer; far: back to the last validated daily spend. That sets the channel's ceiling, not the app's: next lever is LTV or a new market","no")]},
   {col:"#8fa3c7",tiles:[
    kt("Why "+money(PHX.res.usd),"What is left",`${money(TOTAL)} − ${money(PHX.entry.usd)} − ${money(PHX.deep.usd)} − ${money(PHX.scale.usd)}`),
    kt("When","Any phase","only with a written reason"),
@@ -1825,77 +1829,105 @@ function renderFlow(){const C=CAL(),s=fcPhase(),cpt=s.cpt,rows=CELLS1.map(x=>FC[
  <div class="mfd2 swap" style="--pc:${p.col}">${p.tiles.join("")}</div>`}
 $("#flow3").addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;FSEL=+b.dataset.fs;PSEL=FSEL;syncPhase();renderFlow();renderPanel();$(`#flow3 [data-fs="${FSEL}"]`).focus()});
 
-/* ---------- worked example: one change per step, US Meta (illustrative numbers, scenarios) ---------- */
-const WXTG=31.42,WXPC=["var(--c-app)","var(--c-val)","var(--c-sca)","#f59ec1"];
+/* ---------- worked example: one change per step, US Meta (illustrative numbers, scenarios, marginal CAC at scale) ---------- */
+const WXTG=31.42,WXNEAR=1.25,WXPC=["var(--c-app)","var(--c-val)","var(--c-sca)","#f59ec1"],WXZC={ok:"var(--ok)",near:"#ffd166",no:"var(--bad)"};
 const WXP=[
  {lab:"Ceiling at $420",v:[28,30,34,30]},
+ {lab:"Close call",v:[28,30,31,30]},
  {lab:"Ceiling at $525",v:[28,30,29,33]},
- {lab:"Keeps scaling",v:[27,28,29,30]},
+ {lab:"Keeps scaling",v:[27,28,28.5,28.8]},
  {lab:"It was luck",v:[28,37,30,30]},
  {lab:"No economics",v:[45,30,30,30]},
  {lab:"Your numbers",v:null}];
 let WXSC=0,WXV=[...WXP[0].v],WXS=3,WXSEEN=new Set([0,1,2,3]),WXNEW=new Set([0,1,2,3]),WXT=null;
-const wx$=c=>"$"+(+c).toFixed(c%1?2:0);
-function wxModel(v){const ok=v.map(c=>c<=WXTG),run=[true,ok[0],ok[0]&&ok[1],ok[0]&&ok[1]],up=ok[2],
- d=[420,420,525,up?656:420],st=[0,1,2,3].map(i=>!run[i]?"skip":ok[i]?"ok":"no");
- return{v,ok,run,up,d,st,lr:run.lastIndexOf(true),miss:st.indexOf("no")}}
-function wxSteps(m){return[{k:"Baseline",q:"Do the economics work?",sub:"first cohort"},{k:"Repeat",q:"Was it luck?",sub:"same, new cohort"},{k:"Step up",q:"Does it hold bigger?",sub:"+25%"},
- !m.run[3]?{k:"Next step",q:"",sub:""}:m.up?{k:"Next +25%",q:"How far does it go?",sub:"+25% again"}:{k:"Step back",q:"Does $420 still hold?",sub:"last validated"}]}
+const wx$=c=>c===Infinity?"no extra payers":"$"+(+c).toFixed(c%1?2:0);
+const wxR=c=>c===Infinity?"∞":"$"+Math.round(c);
+/* marginal CAC = extra spend ÷ extra payers between two daily levels */
+const wxMg=(d0,c0,d1,c1)=>{const x=d1/c1-d0/c0;return x<=0?Infinity:(d1-d0)/x};
+const wxZ=x=>x<=WXTG?"ok":x<=WXTG*WXNEAR?"near":"no";
+function wxModel(v){const ok0=v[0]<=WXTG,ok1=v[1]<=WXTG,run=[true,ok0,ok0&&ok1,ok0&&ok1];
+ const m3=wxMg(420,v[1],525,v[2]),z3=wxZ(m3),mode=z3==="ok"?"up":z3==="near"?"hold":"back";
+ let m4=null,z4;
+ if(mode==="up"){m4=wxMg(525,v[2],656,v[3]);z4=wxZ(m4)}
+ else if(mode==="hold"){m4=wxMg(420,v[1],525,v[3]);z4=m4<=WXTG?"ok":"no"}
+ else z4=v[3]<=WXTG?"ok":"no";
+ const d=[420,420,525,mode==="up"?656:mode==="hold"?525:420],zz=[ok0?"ok":"no",ok1?"ok":"no",z3,z4],st=zz.map((s,i)=>run[i]?s:"skip");
+ return{v,run,mode,d,st,mg:[null,null,m3,m4],lr:run.lastIndexOf(true),miss:st.findIndex(s=>s==="no")}}
+function wxSteps(m){return[{k:"Baseline",q:"Do the economics work?",sub:"first cohort"},{k:"Repeat",q:"Was it luck?",sub:"same, new cohort"},{k:"Step up",q:"Do the extra users pay back?",sub:"+25%"},
+ !m.run[3]?{k:"Next step",q:"",sub:""}:m.mode==="up"?{k:"Next +25%",q:"How far does it go?",sub:"+25% again"}:m.mode==="hold"?{k:"Hold & extend",q:"Close call: read longer",sub:"same, longer read"}:{k:"Step back",q:"Does $420 still hold?",sub:"last validated"}]}
 function wxDays(){const C=CAL();return[`Days 1–${C.i1End} · read ~day ${C.i1Read}`,`Days ${C.p2Start}–${C.p2End} · read ~day ${C.p2Read}`,`Days ${C.p3Start}–${C.p3End} · read ~day ${C.p3Read}`,`After day ${C.p3Read} · next budget`]}
-function wxRead(m,i){const c=`<strong>${wx$(m.v[i])}</strong>`,T=wx$(WXTG);
+function wxRead(m,i){const c=`<strong>${wx$(m.v[i])}</strong>`,T=wx$(WXTG),mg=m.mg[i],mc=`<strong>${wxR(mg)}</strong>`,st=m.st[i];
+ const xp=(d0,c0,d1,c1)=>{const x=d1/c1-d0/c0;return x<=0?"no extra payers":`${x.toFixed(1)} more payers a day`};
  if(!m.run[i])return`Not run. Step ${m.miss+1} missed, so this step never starts and its money is never spent.`;
- if(i===0)return m.ok[0]?`First cohort at $420 a day: paid CAC ${c}, under the ${T} target. The economics hold, so the row moves to Validate.`
+ if(i===0)return st==="ok"?`First cohort at $420 a day: paid CAC ${c}, under the ${T} target. The economics hold, so the row moves to Validate.`
   :`First cohort at $420 a day: paid CAC ${c}, above the ${T} target. The economics do not work as tested. <strong>Stop the row, or test one written fix</strong> before more money goes in.`;
- if(i===1)return m.ok[1]?`Same $420 a day, new users: paid CAC ${c}. The result repeated, so it was not luck. The row moves to Scale.`
+ if(i===1)return st==="ok"?`Same $420 a day, new users: paid CAC ${c}. The result repeated, so it was not luck. The row moves to Scale.`
   :`Same $420 a day, new users: paid CAC ${c}, above target. <strong>The first result was luck</strong> (a fresh creative, an easy auction week). No scale; the row holds or stops.`;
- if(i===2)return m.ok[2]?`Daily spend +25% to $525. This step's own cohort: paid CAC ${c}, still under target. The extra users are worth it, so try the next +25%.`
-  :`Daily spend +25% to $525. This step's own cohort: paid CAC ${c}, above target. Not a loss but a finding: <strong>the extra users cost too much</strong>. Spend steps back to $420.`;
- if(m.up)return m.ok[3]?`Another +25% to $656 a day: paid CAC ${c}. Still holds, so <strong>no ceiling yet</strong>. Keep +25% steps with the next budget.`
-  :`Another +25% to $656 a day: paid CAC ${c}, above target. <strong>The ceiling is found: about $525 a day.</strong> Spend steps back to $525.`;
- return m.ok[3]?`Back at $420 a day: paid CAC ${c}. It still holds, so <strong>the efficient ceiling is about $420 a day</strong>. Run there and carry it into the next budget.`
+ if(i===2){const base=`Daily spend +25% to $525. The step's average paid CAC is ${c}, but the decision rides on the extra $105 a day: it bought ${xp(420,m.v[1],525,m.v[2])}, a <strong>marginal CAC of</strong> ${mc}.`;
+  return st==="ok"?`${base} Under target: the extra users pay back, so try the next +25%.`
+  :st==="near"?`${base} A little above target, and a 20-day step adds only a few dozen extra payers, so the estimate is noisy. <strong>Hold at $525 and read longer</strong>; meanwhile work on LTV (price, annual share, renewals).`
+  :`${base} Far above target, which the average hides. <strong>Step back to $420</strong>: that is this channel's efficient level at today's unit economics, not a verdict on the app.`}
+ if(m.mode==="up"){const base=`Another +25% to $656 a day: average ${c}; the extra $131 a day bought ${xp(525,m.v[2],656,m.v[3])}, a marginal CAC of ${mc}.`;
+  return st==="ok"?`${base} Still under target, so <strong>no ceiling yet</strong>. Keep +25% steps with the next budget.`
+  :st==="near"?`${base} Just above target. <strong>The efficient level is about $525 a day for now</strong>; an LTV lift would make $656 pay back.`
+  :`${base} Well above target. <strong>The efficient level is about $525 a day.</strong> Step back to $525.`}
+ if(m.mode==="hold")return st==="ok"?`Longer read at $525 a day: average ${c}, and the extra spend over $420 now shows a marginal CAC of ${mc}, under target. <strong>The step holds</strong>: keep $525 and try the next +25% with the next budget.`
+  :`Longer read at $525 a day: the extra spend over $420 still costs ${mc} per extra payer. <strong>Step back to $420</strong>; more growth comes from LTV or a new market, not this channel's depth.`;
+ return st==="ok"?`Back at $420 a day: paid CAC ${c}. It still holds, so <strong>this channel's efficient level is about $420 a day</strong> at today's unit economics.`
   :`Back at $420 a day, paid CAC ${c} still misses. Something else changed (creative fatigue, a pricier auction). <strong>Hold the row and recheck</strong> before any new money.`}
-function wxOut(m){const sp=m.d.reduce((a,d,i)=>a+(m.run[i]?d*20:0),0);let ok=true,h,s;
- if(!m.ok[0]){ok=false;h="No economics at $420 a day";s="Stop the row, or test one written fix. Steps 2–4 are never bought."}
- else if(!m.ok[1]){ok=false;h="It was luck";s="The result did not repeat on new users. No scale: steps 3–4 are never bought."}
- else if(m.up&&m.ok[3]){h="No ceiling yet";s="It still holds at $656 a day. Keep +25% steps with the next budget."}
- else if(m.up){h="Efficient ceiling: about $525 a day";s="The next +25% cost too much. Run at $525 a day."}
- else if(m.ok[3]){h="Efficient ceiling: about $420 a day";s="+25% cost too much, and $420 still holds. Run at $420 a day."}
- else{ok=false;h="Even $420 a day misses now";s="Something changed since Validate. Hold the row and recheck."}
- return{ok,h,s,sp}}
-function wxChart(m){const H=236,B=180,T=24,mx=Math.max(40,Math.ceil(Math.max(...m.v.filter((_,i)=>m.run[i]))/10)*10),y=v=>B-(v/mx)*(B-T),xs=[76,166,256,346],w=56,ty=y(WXTG),S=wxSteps(m);
+function wxOut(m){const sp=m.d.reduce((a,d,i)=>a+(m.run[i]?d*20:0),0),z4=m.st[3],L="Lift LTV (price, annual share, renewals) to push it higher; add volume from a new market or channel";let ok=true,h,s,n;
+ if(m.st[0]==="no"){ok=false;h="No economics at $420 a day";s="Steps 2–4 are never bought.";n="One-variable fix: offer, paywall or creative"}
+ else if(m.st[1]==="no"){ok=false;h="It was luck";s="The result did not repeat on new users; steps 3–4 are never bought.";n="Find what changed between the two cohorts"}
+ else if(m.mode==="up"&&z4==="ok"){h="No ceiling yet";s="Extra payers still pay back at $656 a day.";n="Keep +25% steps with the next budget"}
+ else if(m.mode==="up"){h="Efficient level: about $525 a day";s="The next +25% bought payers above target.";n=L}
+ else if(m.mode==="hold"&&z4==="ok"){h="Efficient level: about $525 a day";s="The close call held on a longer read.";n="Next +25% with the next budget"}
+ else if(m.mode==="hold"){h="Efficient level: about $420 a day";s="On a longer read the extra $105 a day still cost too much.";n=L}
+ else if(z4==="ok"){h="Efficient level: about $420 a day";s="The extra $105 a day cost too much; $420 still holds.";n=L}
+ else{ok=false;h="Even $420 a day misses now";s="Something changed since Validate.";n="Hold the row and recheck"}
+ return{ok,h,s,n,sp}}
+function wxChart(m){const H=262,B=180,T=24,S=wxSteps(m),avg=m.v.filter((_,i)=>m.run[i]),mgs=m.mg.filter((x,i)=>x!=null&&m.run[i]&&x!==Infinity).map(x=>Math.min(x,60)),
+ mx=Math.max(40,Math.ceil(Math.max(...avg,...mgs)/10)*10),y=v=>B-(Math.min(v,mx)/mx)*(B-T),xs=[76,166,256,346],w=56,ty=y(WXTG);
  const bar=(x,v)=>{const yy=y(v),l=x-w/2;return`M${l},${B}V${yy+4}Q${l},${yy} ${l+4},${yy}H${l+w-4}Q${l+w},${yy} ${l+w},${yy+4}V${B}Z`};
  const grid=[];for(let v=0;v<=mx;v+=10)grid.push(`<line x1="34" x2="388" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?".05":".14"})"/><text x="28" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--dim)">$${v}</text>`);
- return`<svg viewBox="0 0 440 ${H}" role="img" aria-label="Paid CAC by step against the $31.42 target">${grid.join("")}
+ return`<svg viewBox="0 0 440 ${H}" role="img" aria-label="Average and marginal paid CAC by step against the $31.42 target">${grid.join("")}
  ${m.v.map((c,i)=>{const x=xs[i];if(!m.run[i])return`<g class="wxg skip" data-wx="${i}"><rect x="${x-w/2}" y="${y(mx*.32)}" width="${w}" height="${B-y(mx*.32)}" rx="6" fill="none" stroke="rgba(255,255,255,.16)" stroke-dasharray="4 4"/>
   <text x="${x}" y="${B-12}" text-anchor="middle" font-size="10.5" fill="var(--dim)">not run</text><text x="${x}" y="${B+17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--dim)">—</text></g>`;
-  const on=WXSEEN.has(i)&&(!WXNEW.has(i)||RM),over=c>WXTG;
-  return`<g class="wxg${on?" on":""}${i===WXS?" cur":""}${WXSEEN.has(i)&&i!==WXS?" dim":""}" data-wx="${i}" data-tip="&lt;b&gt;Step ${i+1} · ${S[i].k}&lt;/b&gt;&lt;br&gt;$${m.d[i]} a day · paid CAC ${wx$(c)} · target ${wx$(WXTG)}">
-  <rect x="${x-w/2-10}" y="${T-12}" width="${w+20}" height="${B-T+52}" fill="transparent"/>
-  <rect class="hl" x="${x-w/2-7}" y="${T-14}" width="${w+14}" height="${B-T+18}" rx="10" fill="rgba(255,255,255,.04)"/>
+  const on=WXSEEN.has(i)&&(!WXNEW.has(i)||RM),mg=m.mg[i],zc=WXZC[m.st[i]]||"var(--text)";
+  let mk="";if(mg!=null){const my=mg===Infinity?T:y(mg),cl=mg===Infinity||mg>mx,yt=Math.min(my,y(c))-10;
+   mk=`<g class="vl"><line x1="${x}" x2="${x}" y1="${y(c)}" y2="${my}" stroke="${zc}" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="${x-5.5}" y="${my-5.5}" width="11" height="11" rx="2" transform="rotate(45 ${x} ${my})" fill="${zc}" stroke="#0b1426" stroke-width="2"/>
+   <text x="${i===3?x-10:x+10}" y="${my+4}" text-anchor="${i===3?"end":"start"}" font-size="11" font-weight="800" fill="${zc}">${wxR(mg)}${cl?" ↑":""}</text></g>`}
+  return`<g class="wxg${on?" on":""}${i===WXS?" cur":""}${WXSEEN.has(i)&&i!==WXS?" dim":""}" data-wx="${i}" data-tip="&lt;b&gt;Step ${i+1} · ${S[i].k}&lt;/b&gt;&lt;br&gt;$${m.d[i]} a day · average paid CAC ${wx$(c)}${mg!=null?` · marginal ${wxR(mg)}`:""} · target ${wx$(WXTG)}">
+  <rect x="${x-w/2-10}" y="${T-14}" width="${w+20}" height="${B-T+52}" fill="transparent"/>
+  <rect class="hl" x="${x-w/2-7}" y="${T-16}" width="${w+14}" height="${B-T+20}" rx="10" fill="rgba(255,255,255,.04)"/>
   <path class="bar" d="${bar(x,c)}" fill="${WXPC[i]}"${WXSEEN.has(i)?"":` opacity="0"`}/>
-  <text class="vl" x="${x}" y="${over?y(c)-8:y(c)+20}" text-anchor="middle" font-size="13" font-weight="800" fill="${over?"var(--bad)":"#0b1426"}">${wx$(c)}${over?" ✕":""}</text>
+  <text class="vl" x="${x}" y="${y(c)+19}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b1426">${wx$(c)}</text>${mk}
   <text x="${x}" y="${B+17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">$${m.d[i]}/day</text>
   <text x="${x}" y="${B+32}" text-anchor="middle" font-size="10" fill="var(--dim)">${S[i].sub}</text></g>`}).join("")}
  <line x1="34" x2="388" y1="${ty}" y2="${ty}" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 4"/>
- <text x="394" y="${ty-3}" font-size="10.5" font-weight="800" fill="#ffd166">Target</text><text x="394" y="${ty+10}" font-size="10.5" font-weight="800" fill="#ffd166">$31.42</text></svg>`}
+ <text x="394" y="${ty-3}" font-size="10.5" font-weight="800" fill="#ffd166">Target</text><text x="394" y="${ty+10}" font-size="10.5" font-weight="800" fill="#ffd166">$31.42</text>
+ <g font-size="10.5" fill="var(--muted)"><rect x="36" y="${H-17}" width="14" height="9" rx="2" fill="rgba(255,255,255,.35)"/><text x="56" y="${H-9}">average paid CAC of the step's cohort</text>
+ <rect x="252" y="${H-18}" width="9" height="9" rx="2" transform="rotate(45 256.5 ${H-13.5})" fill="var(--muted)"/><text x="266" y="${H-9}">marginal CAC of the extra spend</text></g></svg>`}
 function wxBody(){const el=$("#wxbody");if(!el)return;const m=wxModel(WXV),S=wxSteps(m),D=wxDays(),i=WXS,o=wxOut(m),st=m.st[i];
- const miss=["Stop the row, or test one written fix.","The first result was luck. No scale.","The extra users cost too much. Step back to the last validated daily spend.",
-  !m.run[3]?"After a +25% pass: the step below is the ceiling. After a step back: hold and recheck.":m.up?"The step below is the ceiling. Run at $525 a day.":"Even the validated level misses. Hold the row and recheck."];
+ const miss=["Stop the row, or test one written fix.","The first result was luck. No scale.",
+  "Close: hold the step and read longer. Far: step back. Either way the next lever is LTV or a new market, not this channel's depth.",
+  !m.run[3]?"After a +25% pass: the level below is the ceiling. After a hold or step back: work on LTV or widen.":m.mode==="up"?"The level below ($525) is today's ceiling. Lift LTV to go higher.":m.mode==="hold"?"Step back to $420; growth moves to LTV or a new market.":"Even the validated level misses. Hold the row and recheck."];
+ const vd={ok:i>=2?"✓ Extra users pay back":"✓ Holds",near:"≈ Close: hold and read longer",no:i>=2?"✕ Extra users cost too much":"✕ Above target",skip:"○ Not run"}[st];
+ const vtxt=i===3&&m.mode==="back"&&st!=="skip"?(st==="ok"?"✓ Holds":"✕ Above target"):vd;
  el.innerHTML=`<div class="wxs" role="group" aria-label="Steps">${S.map((t,j)=>`<button type="button" style="--pc:${WXPC[j]}" data-wx="${j}" aria-pressed="${j===i}" class="${m.run[j]?(WXSEEN.has(j)?"seen":""):"skip"}"><b>${j+1} · ${t.k}</b><small>${m.run[j]?t.q:"not run"}</small></button>`).join("")}</div>
  <div class="wxb"><div class="wxc">${wxChart(m)}</div>
   <div class="wxd" style="--pc:${WXPC[i]}"><div class="swap">
    <span class="k">Step ${i+1} · ${S[i].k} · ${D[i]}</span>
-   <div class="big"><b>${m.run[i]?wx$(m.v[i]):"Not run"}</b><span>${m.run[i]?`paid CAC vs ${wx$(WXTG)} target · $${m.d[i]} a day`:"no money spent"}</span></div>
-   <span class="wxv ${st==="ok"?"ok":st==="no"?"no":"sk"}">${st==="ok"?"✓ Holds":st==="no"?"✕ Above target":"○ Not run"}</span>
+   <div class="big"><b>${m.run[i]?wx$(m.v[i]):"Not run"}</b><span>${m.run[i]?`average paid CAC · $${m.d[i]} a day`:"no money spent"}</span>${m.run[i]&&m.mg[i]!=null?`<b class="mgb" style="color:${WXZC[st]||"var(--text)"}">${wxR(m.mg[i])}</b><span>marginal CAC</span>`:""}</div>
+   <span class="wxv ${st==="ok"?"ok":st==="no"?"no":st==="near"?"nr":"sk"}">${vtxt}</span>
    <p>${wxRead(m,i)}</p>
    ${m.run[i]?`<small class="wxsp">This step (illustrative): 20 days × $${m.d[i]} = ${$f(m.d[i]*20)}</small>`:""}</div></div></div>
- <div class="wxo ${o.ok?"ok":"no"}${i===m.lr?" lit":""}"><span class="wxoi">${o.ok?"✓":"✕"}</span><div><span class="k">Outcome · ${WXP[WXSC].lab}</span><b>${o.h}</b><small>${o.s}</small></div><div class="wxos"><span class="k">Spent in this example</span><b>${$f(o.sp)}</b></div></div>
+ <div class="wxo ${o.ok?"ok":"no"}${i===m.lr?" lit":""}"><span class="wxoi">${o.ok?"✓":"✕"}</span><div><span class="k">Outcome · ${WXP[WXSC].lab}</span><b>${o.h}</b><small>${o.s}</small><small class="nx"><span>Next lever</span>${o.n}</small></div><div class="wxos"><span class="k">Spent in this example</span><b>${$f(o.sp)}</b></div></div>
  <div class="wxm"><div class="k">A miss means something different at each step</div><div class="row">${miss.map((t,j)=>`<div class="mc${j===i?" cur":""}${j===m.miss?" hit":""}" style="--pc:${WXPC[j]}"><b><i></i>If step ${j+1} misses${j===m.miss?`<em>this scenario</em>`:""}</b>${t}</div>`).join("")}</div></div>
- <p class="wxsn">Point values keep the story simple. The real read uses the matured cohort's paid CAC range against a threshold written before launch (see Decision rules).</p>`;
+ <p class="wxsn">Steps 1–2 are read on the cohort's paid CAC. From step 3 the question changes: <b>do the extra users bought by the extra spend pay back?</b> Rising average CAC with spend is normal; what matters is the marginal CAC (extra spend ÷ extra payers) against the payback target. "Close" here means within 25% of target, a stand-in for the real rule: the marginal CAC range still includes the target. A step that misses sets the channel's efficient level at today's unit economics; it is never a verdict on the app. Point values keep the story simple.</p>`;
  if(WXNEW.size&&!RM){let k=0;[...WXNEW].sort().forEach(j=>{const g=el.querySelector(`.wxg[data-wx="${j}"]`);if(!g)return;const b=g.querySelector(".bar");b.style.transitionDelay=(k*120)+"ms";b.removeAttribute("opacity");k++;requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add("on")))})}
  WXNEW=new Set()}
-function wxSliders(){const m=wxModel(WXV);return`<div class="wxsl">${WXV.map((c,i)=>`<label class="sl${m.run[i]?"":" off"}" style="--pc:${WXPC[i]}"><span>Step ${i+1} · <em data-sld="${i}">$${m.d[i]}/day</em></span><input type="range" min="15" max="50" step="0.5" value="${c}" data-sl="${i}"${m.run[i]?"":" disabled"} aria-label="Step ${i+1} paid CAC"><b data-slv="${i}">${wx$(c)}</b></label>`).join("")}</div>
- <p class="wxsn" style="margin:0 0 12px">Drag each step's paid CAC. A step only runs if the one before it held the $31.42 target; step 4 follows step 3 (+25% again, or back to $420).</p>`}
+function wxSliders(){const m=wxModel(WXV);return`<div class="wxsl">${WXV.map((c,i)=>`<label class="sl${m.run[i]?"":" off"}" style="--pc:${WXPC[i]}"><span>Step ${i+1} average · <em data-sld="${i}">$${m.d[i]}/day</em></span><input type="range" min="15" max="50" step="0.1" value="${c}" data-sl="${i}"${m.run[i]?"":" disabled"} aria-label="Step ${i+1} average paid CAC"><b data-slv="${i}">${wx$(c)}</b></label>`).join("")}</div>
+ <p class="wxsn" style="margin:0 0 12px">Drag each step's average paid CAC. Steps 1–2 must hold the $31.42 target. From step 3 the marginal CAC of the extra spend decides: under target, +25% again; close, hold and read longer; far, back to $420.</p>`}
 function renderWorked(){const el=$("#wex");if(!el)return;const own=WXP[WXSC].v===null;
  el.innerHTML=`<div class="wxh"><h4>Worked example · US Meta</h4><span class="tg">Illustrative numbers</span>
   <button class="wxplay" type="button" data-wxplay>${ICO(WXT?'<path d="M8 5v14M16 5v14"/>':'<path d="M7 4l13 8-13 8z"/>')}${WXT?"Pause":"Play step by step"}</button></div>
@@ -1908,7 +1940,7 @@ $("#wex").addEventListener("click",e=>{
  if(e.target.closest("[data-wxplay]")){if(wxStop()){renderWorked();return}
   if(RM){wxAll();renderWorked();return}
   WXSEEN=new Set([0]);WXNEW=new Set([0]);WXS=0;
-  WXT=setInterval(()=>{const m=wxModel(WXV),n=WXS+1;if(n>3||!m.run[n]){wxStop();renderWorked();return}wxReveal(n);wxBody()},1800);renderWorked();return}
+  WXT=setInterval(()=>{const m=wxModel(WXV),n=WXS+1;if(n>3||!m.run[n]){wxStop();renderWorked();return}wxReveal(n);wxBody()},2200);renderWorked();return}
  const sc=e.target.closest("[data-wxsc]");if(sc){wxStop();WXSC=+sc.dataset.wxsc;if(WXP[WXSC].v)WXV=[...WXP[WXSC].v];wxAll();renderWorked();const f=$(`#wex [data-wxsc="${WXSC}"]`);if(f)f.focus();return}
  const b=e.target.closest("[data-wx]");if(!b)return;const was=wxStop();wxReveal(+b.dataset.wx);if(was)renderWorked();else wxBody();
  const f=$(`#wex .wxs [data-wx="${WXS}"]`);if(f&&b.tagName==="BUTTON")f.focus()});
@@ -2124,8 +2156,8 @@ function panelP2(){const A=VIEW==="actual",sel=`<span class="tagsel">Selected af
  <div class="scroll mptw"><table class="mpt"><thead><tr>${H.map((h,k)=>`<th class="${/Target|Proposed|Expected|Spend|Paid/.test(h)?"":"l"}${k===0?" sticky":""}">${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>${A?"":`<tfoot><tr><th class="l sticky">Total</th><td colspan="4"></td><td>${$f(tot)}<small class="blk2">draft of ${$f(PHX.deep.usd)}</small></td><td colspan="2">${over>0.5?`<b class="gp">${$f(over)} over the ceiling</b> · resize ${big.slice(0,2).map(x=>`${x[0]} (${$f(x[1])})`).join(", ")} first`:`<b>${$f(PHX.deep.usd-tot)}</b> not assigned to an experiment yet`}</td></tr></tfoot>`}</table></div>
  <div class="crit"><b>${IC.target}Market selection · lowest CPI alone is not enough</b><div>${SELCRIT.map(c=>`<span>${c}</span>`).join("")}</div></div>
  ${chipRow([["info","Draft budget = target sample × input cost per trial; the rest of the phase stays unassigned until a question needs it"],["hold","TikTok or Google opens only if measurement, creative and budget are ready; the calendar moves instead of compressing spend"],["split","A cohort's cost and conversion are never copied to another channel"]])}<p class="note" style="padding:4px 0 0">*Trials and payers this budget would buy at the input's cost and conversion; not the sample the question requires, which is the target column.</p>`}
-function panelP3(){const C=CAL();return`${chipRow([["chart","1 · Start at the last validated daily spend"],["trend","2 · +25% for one cohort (planning assumption)"],["cal",`3 · Read ~day ${C.p3Read}`],["split","4 · Keep the step, or go back"]])}<div class="p3g">${P3.map((r,k)=>`<div class="p2c" style="--cc:var(--c-sca)"><div class="p2h"><i></i><b>${r.u}</b></div><div class="p2v">up to ${$f(r.cap)}</div><small class="nd">${r.mk} · ${r.dev}</small></div>`).join("")}</div>
- <p class="note" style="padding:6px 0 0">Each step is judged on its own matured cohort against the last validated step, not a running average. A rising cost per trial triggers a review.</p>`}
+function panelP3(){const C=CAL();return`${chipRow([["chart","1 · Start at the last validated daily spend"],["trend","2 · +25% for one cohort (planning assumption)"],["cal",`3 · Read ~day ${C.p3Read}`],["split","4 · Keep, hold, or go back on the marginal CAC"]])}<div class="p3g">${P3.map((r,k)=>`<div class="p2c" style="--cc:var(--c-sca)"><div class="p2h"><i></i><b>${r.u}</b></div><div class="p2v">up to ${$f(r.cap)}</div><small class="nd">${r.mk} · ${r.dev}</small></div>`).join("")}</div>
+ <p class="note" style="padding:6px 0 0">Each step is judged on its own matured cohort against the last validated step, not a running average. Average CAC rising with spend is normal; the call rides on the <b>marginal CAC</b> (extra spend ÷ extra payers) against the payback target. Within target: next +25%. Range still includes the target: hold and read longer. Clearly above: back to the last validated daily spend. A miss sets the channel's efficient level at today's unit economics; raising it is an LTV question (price, annual share, renewals) or a new market or channel. A rising cost per trial triggers a review.</p>`}
 function panelRes(){return`<div class="p3g"><div class="p2c" style="--cc:#8fa3c7"><div class="p2h"><i></i><b>Reserve</b></div><div class="p2v">${$f(PHX.res.usd)} left</div><small class="nd">No draws logged · no transfers logged</small></div><div class="p2c" style="--cc:#8fa3c7"><div class="p2h"><i></i><b>Every draw records</b></div><p style="margin:6px 0 0">Purpose · source · destination · cap · decision</p></div><div class="p2c" style="--cc:#8fa3c7"><div class="p2h"><i></i><b>Never automatic</b></div><p style="margin:6px 0 0">Money unused in the first three phases is not spent by default.</p></div></div>`}
 function renderPanel(){const p=PH[PSEL],d=$("#phd");d.style.setProperty("--pc",PCOL[PSEL]);
  const OPEN1=["Launch after readiness checks · search pilots held until eligible","Only if first results justify a separate validation budget","Only after the economics repeat on a new cohort","Conditional source · each draw logged"];
@@ -2500,7 +2532,7 @@ let RSEL=5,RHIT=null;
 function renderRules(){const st=RSTEPS[RSEL],ocol=k=>RC[{"st-bad":"bad","st-warn":"warn","st-wait":"wait","st-ok":"ok"}[ST[k].cls]];
  $("#rulesx").innerHTML=`<div class="rflow" role="group" aria-label="Decision steps">${RSTEPS.map((r,k)=>`<button class="rstep${RHIT===k?" hit":""}" data-rs="${k}" aria-pressed="${RSEL===k}" style="--rc:${r.c}"><span class="ri">${IC[r.ic]}</span><span class="rn">Step ${k+1}</span><b>${r.n}</b></button>`).join("")}</div>
  <div class="rpanel swap" aria-live="polite"><p class="rq"><b>${st.n}</b> · ${st.q}</p><div class="routs">${st.o.map(([w,[k,act,bud]])=>`<div class="rout" style="--oc:${ocol(k)}"><div class="when">${w}</div><span class="stb ${ST[k].cls}">${ST[k].lab}</span><div class="ln">${IC.chev}<span>${act}</span></div><div class="ln">${IC.chart}<span>${bud}</span></div></div>`).join("")}</div></div>
- <p class="rfoot">${TAG.J} 40 mature trials and 5 payments is a planning rule; the range covers trial → paid sampling noise only.</p>`}
+ <p class="rfoot">${TAG.J} 40 mature trials and 5 payments is a planning rule; the range covers trial → paid sampling noise only. In Scale the same order applies, but the threshold is compared with the marginal CAC of the extra spend, not the step's average.</p>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rs]");if(!b)return;RSEL=+b.dataset.rs;renderRules();const f=$(`#rulesx [data-rs="${RSEL}"]`);if(f)f.focus()});
 /* example decisions: simulation only, never written to the plan or the Actual data */
 const EXD=[["Small sample that looks good",{spend:30,inst:30,tr:8,mat:8,pay:8}],["Installs, no trials",{spend:600,inst:200,tr:0}],["Impossible record",{spend:40,inst:4,tr:10}],["Not mature yet",{spend:1500,inst:300,tr:90,mat:20,pay:3}],["Matured, no payments",{spend:2000,inst:400,tr:200,mat:200,pay:0}],["Range includes target",{spend:2000,inst:800,tr:200,mat:200,pay:55}],["Enough data, inside target",{spend:3000,inst:1500,tr:300,mat:300,pay:120}]];
