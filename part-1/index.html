@@ -1212,7 +1212,7 @@ dialog.adlb{border:1px solid var(--line);border-radius:14px;background:#0f1828;c
 .gt{flex:1 1 0;min-width:120px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px solid rgba(255,209,102,.28);border-radius:10px;background:rgba(255,209,102,.03);color:var(--text);padding:8px 10px;cursor:pointer;font:inherit}
 .gt>span{font:800 11px var(--font);color:#ffd166;display:flex;align-items:center;gap:6px}.gt>b{font:800 13.5px var(--font)}.gt>small{font-size:11.5px;color:var(--muted)}
 .gt[aria-pressed="true"]{border-color:#ffd166;background:rgba(255,209,102,.1);box-shadow:inset 0 -3px 0 #ffd166}.gt:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-.gt.qa{cursor:default;opacity:.85}.gt.ck{border-color:rgba(255,107,122,.35);background:rgba(255,107,122,.04)}.gt.ck>span{color:#ff8b97}.gt.rs{border-color:var(--line);background:rgba(255,255,255,.02)}.gt.rs>span{color:var(--dim)}
+.gt.qa{cursor:default;opacity:.85}.gt.rs{border-color:var(--line);background:rgba(255,255,255,.02)}.gt.rs>span{color:var(--dim)}
 .gta{align-self:center;color:var(--dim);font-style:normal;font-weight:800}
 .mflow .gt .dk{margin:0}
 .kt>small a{color:var(--accent2)}
@@ -1241,6 +1241,48 @@ table.mpt.t2tab th,table.mpt.t2tab td{white-space:normal}
 #selT td.w{min-width:260px}
 .csall tbody tr[data-cs]{cursor:pointer}.csall tbody tr[data-cs]:hover th,.csall tbody tr[aria-expanded="true"] th{color:var(--accent)}.csall tr.csdet td{white-space:normal;background:rgba(255,255,255,.02)}
 .crn{margin-top:12px}.crn summary{padding:10px 0}
+.ov3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px;counter-reset:ov}
+.ovc{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;background:rgba(255,255,255,.025);overflow:hidden;min-width:0}
+.ovc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--pc)}
+.ovc h4{margin:0 0 10px;font:800 14px var(--font);color:var(--text);display:flex;align-items:center;gap:8px}
+.ovc h4 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:800 12px var(--font);color:#0b1426;background:var(--pc)}
+.ovc dl{margin:0;display:grid;gap:8px}.ovc dt{font:700 10.5px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.ovc dd{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}.ovc dd.chg{font:800 15px/1.3 var(--font);color:var(--pc)}
+.ovc dd.q{font-style:italic;color:var(--text)}
+.ovn{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.45}
+@media (max-width:760px){.ov3{grid-template-columns:1fr}}
+.wex{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.08)}
+.wxh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}.wxh h4{margin:0;font:800 15px var(--font);color:var(--text)}
+.wxh .tg{font:700 10.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.wxplay{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:700 12.5px var(--font);color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:border-color .2s,background .2s}
+.wxplay:hover{border-color:var(--accent);background:rgba(85,214,190,.08)}.wxplay:focus-visible,.wxs button:focus-visible,.wxg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wxplay svg{width:14px;height:14px}
+.wxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18);margin-bottom:12px}
+.wxs button{position:relative;text-align:left;border:0;border-radius:10px;padding:8px 10px;background:transparent;color:var(--muted);font:700 12.5px var(--font);cursor:pointer;transition:background .25s,color .25s}
+.wxs button b{display:block;font:800 13.5px var(--font);color:inherit}.wxs button small{display:block;font-size:11.5px;font-weight:600;opacity:.85}
+.wxs button[aria-pressed="true"]{background:rgba(255,255,255,.06);color:var(--text);box-shadow:inset 0 -2px 0 var(--pc)}
+.wxs button.seen:not([aria-pressed="true"])::after{content:"✓";position:absolute;top:8px;right:10px;font-size:11px;color:var(--pc)}
+.wxb{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.wxc{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);padding:8px 6px 4px}
+.wxc svg{display:block;width:100%;height:auto}
+.wxg{cursor:help;outline:none}.wxg .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .7s var(--ease),opacity .3s}
+.wxg.on .bar{transform:scaleY(1)}.wxg.dim .bar{opacity:.45}.wxg .vl{opacity:0;transition:opacity .4s .35s}.wxg.on .vl{opacity:1}
+.wxg.cur .hl{opacity:1}.wxg .hl{opacity:0;transition:opacity .3s}
+.wxd{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.wxd::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--pc)}
+.wxd .k{font:700 10.5px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.wxd .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.wxd .big b{font:800 30px/1 var(--font);font-variant-numeric:tabular-nums;color:var(--text)}
+.wxd .big span{font-size:12.5px;color:var(--muted)}
+.wxv{display:inline-flex;align-items:center;gap:6px;font:800 12px var(--font);border-radius:999px;padding:4px 10px;width:max-content}
+.wxv.ok{color:var(--ok);background:rgba(124,245,166,.1);border:1px solid rgba(124,245,166,.35)}.wxv.no{color:var(--bad);background:rgba(255,107,122,.1);border:1px solid rgba(255,107,122,.35)}
+.wxd p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}.wxd p strong{color:var(--text)}
+.wxd .swap{animation:wxin .45s var(--ease)}@keyframes wxin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wxm{margin-top:14px}.wxm>.k{font:700 10.5px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.wxm .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wxm .mc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02);font-size:12.5px;line-height:1.45;color:var(--muted);transition:border-color .3s,background .3s}
+.wxm .mc b{display:flex;align-items:center;gap:7px;font:800 12.5px var(--font);color:var(--text);margin-bottom:3px}.wxm .mc b i{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:none}
+.wxm .mc.cur{border-color:var(--pc);background:rgba(255,255,255,.045)}
+@media (max-width:760px){.wxb{grid-template-columns:1fr}.wxm .row{grid-template-columns:1fr}.wxs button small{display:none}.wxs button.seen::after{display:none}}
 </style>
 
 <div id="prog" aria-hidden="true"></div>
@@ -1258,6 +1300,25 @@ table.mpt.t2tab th,table.mpt.t2tab td{white-space:normal}
   <div class="bigbar" id="bigbar" data-rv></div>
   <div class="bleg" id="bleg" role="group" aria-label="Phases"></div>
   <div class="mflow" id="flow3" data-rv></div>
+  <div class="mflow" id="onevar" data-rv>
+    <div class="mfh"><h3>One change per step</h3><span>Every step asks the same question: does matured paid CAC hold the target? Each step changes one thing, so a miss has one cause.</span></div>
+    <div class="ov3">
+      <div class="ovc" style="--pc:var(--c-app)"><h4><i>1</i>Initial test</h4><dl>
+        <div><dt>Changes</dt><dd class="chg">Nothing: the baseline</dd></div>
+        <div><dt>Held</dt><dd>—</dd></div>
+        <div><dt>Rules out</dt><dd class="q">“The economics never work in this market and channel.”</dd></div></dl></div>
+      <div class="ovc" style="--pc:var(--c-val)"><h4><i>2</i>Validate</h4><dl>
+        <div><dt>Changes</dt><dd class="chg">Time: a new cohort of users</dd></div>
+        <div><dt>Held</dt><dd>Market, channel, similar daily spend</dd></div>
+        <div><dt>Rules out</dt><dd class="q">“The first result was luck.”</dd></div></dl></div>
+      <div class="ovc" style="--pc:var(--c-sca)"><h4><i>3</i>Scale</h4><dl>
+        <div><dt>Changes</dt><dd class="chg">Daily spend, in +25% steps</dd></div>
+        <div><dt>Held</dt><dd>Market, channel</dd></div>
+        <div><dt>Rules out</dt><dd class="q">“It works small but gets expensive as it grows.”</dd></div></dl></div>
+    </div>
+    <p class="ovn">Each step is read on its own matured cohort against the step before, never on a running average. New channels in Validate (TikTok, Android) are separate experiments against their own targets; they do not count as a repeat.</p>
+    <div class="wex" id="wex"></div>
+  </div>
   <p class="hnote" data-rv><span class="tag t-asm">ASSUMPTION</span> Production and measurement tooling (MMP, subscription analytics, creative production) are funded outside the $200,000 media plan.</p>
 </section>
 
@@ -1417,8 +1478,8 @@ const M2={};M02.forEach(r=>M2[r.ulke+"|"+r.platform]=r);
 const TOTAL=200000;
 const PH=[
  {k:"entry",n:"Initial test",tab:"Initial test",usd:40000,cls:"s-app",sw:"c-app",days:[1,20],ev:30,aim:"Measure first acquisition and payment results by market and channel"},
- {k:"deep",n:"Validate & expand",tab:"Validate & expand",usd:80000,cls:"s-val",sw:"c-val",days:[21,50],ev:60,aim:"Confirm findings, fix specific problems and test new channels"},
- {k:"scale",n:"Scale test",tab:"Scale",usd:65000,cls:"s-sca",sw:"c-sca",days:[51,90],ev:90,aim:"Run validated combinations at higher spend"},
+ {k:"deep",n:"Validate & expand",tab:"Validate & expand",usd:80000,cls:"s-val",sw:"c-val",days:[31,50],ev:60,aim:"Confirm findings, fix specific problems and test new channels"},
+ {k:"scale",n:"Scale test",tab:"Scale",usd:65000,cls:"s-sca",sw:"c-sca",days:[61,80],ev:90,aim:"Run validated combinations at higher spend"},
  {k:"res",n:"Flexible reserve",tab:"Reserve",usd:15000,cls:"s-res",sw:"c-res",days:null,ev:null,aim:"Justified extra measurement and unexpected test needs"}];
 const PHX={};PH.forEach(p=>PHX[p.k]=p);
 const INIT=PHX.entry.usd,COND=TOTAL-INIT,DAYS1=20;
@@ -1528,15 +1589,13 @@ const CX1={};CELLS1.forEach(x=>CX1[x.id]=x);
 TAG.O='<span class="tag t-meas">OBSERVED</span>';TAG.X='<span class="tag t-fact">EXTERNAL BENCHMARK</span>';TAG.P='<span class="tag t-asm">PLANNING ASSUMPTION</span>';
 const REF={cpi:5,itr:.10,tp:.30};                 /* illustrative reference scenario: not a benchmark, not a market forecast */
 const LAG=3,TRIAL=7;                              /* decision day = last trial start + 7-day trial + assumed 3-day reporting lag */
-const BRIDGE=TRIAL+LAG;                           /* ads never pause: while a cohort matures, every live row keeps its daily budget; that spend is charged to the next phase's ceiling */
-const COSTCHK_TP=.5,COSTCHK_MIN=20;               /* cost check before the bridge [V]: a row stops if its measured cost per trial misses the threshold even if half its trials paid (needs >= 20 trials) */
 const FCDEF=()=>{const o={};CELLS1.forEach(x=>o[x.id]={T:x.T,cpi:5,itr:.10,tp:.30,days:DAYS1,alloc:x.cap,lim:null});return o};
 let FC=Object.assign(FCDEF(),store.get("fluenta.p1.fc.v3",{}));
 /* recommended plan vs custom scenario; an older saved scenario is offered, never silently applied or deleted */
 const isRec=()=>{const d=FCDEF();return CELLS1.every(x=>Object.keys(d[x.id]).every(k=>d[x.id][k]===FC[x.id][k]))&&REF.cpi===5&&REF.itr===.10&&REF.tp===.30};
 const LEGACY=(()=>{const o=store.get("fluenta.p1.fc.v2",null);if(!o)return null;const eq=Object.values(o).every(f=>f&&f.cpi===5&&f.itr===.1&&f.tp===.3&&f.days===20&&f.lim==null&&(f.alloc===7000||f.alloc===3000)&&(f.T===140||f.T===60));return eq?null:o})();
 /* shared calendar: every block, gate and tab reads these days */
-function CAL(){const s=fcPhase(),r={i1End:s.lastDay,i1Read:s.readDay,metaEnd:Math.max(...CELLS1.filter(x=>x.c.k==="meta").map(x=>FC[x.id].days)),asaEnd:Math.max(...CELLS1.filter(x=>x.c.k==="asa").map(x=>FC[x.id].days))};r.b1Start=r.i1End+1;r.b1End=r.i1Read;r.p2Start=r.i1Read+1;r.p2End=r.p2Start+P2[0].days-1;r.p2Read=r.p2End+TRIAL+LAG;r.b2Start=r.p2End+1;r.b2End=r.p2Read;r.p3Start=r.p2Read+1;r.p3Step=r.p3Start+19;r.p3Read=r.p3Step+TRIAL+LAG;r.p3End=r.p3Read;return r}
+function CAL(){const s=fcPhase(),r={i1End:s.lastDay,i1Read:s.readDay,metaEnd:Math.max(...CELLS1.filter(x=>x.c.k==="meta").map(x=>FC[x.id].days)),asaEnd:Math.max(...CELLS1.filter(x=>x.c.k==="asa").map(x=>FC[x.id].days))};r.p2Start=r.i1Read+1;r.p2End=r.p2Start+P2[0].days-1;r.p2Read=r.p2End+TRIAL+LAG;r.p3Start=r.p2Read+1;r.p3End=r.p3Start+19;r.p3Read=r.p3End+TRIAL+LAG;return r}
 /* funding gap, data gap and held money are three different things */
 const searchPilotCap=alloc=>Math.round(alloc*SEARCH_PILOT_SHARE*100)/100;
 function launchAllocation(code){const meta=FC[code+"_meta"].alloc,asa=FC[code+"_asa"].alloc,pilot=searchPilotCap(asa),category=asa-pilot;return{meta,category,pilot,launch:meta+category,total:meta+asa}}
@@ -1550,8 +1609,6 @@ function fcPhase(){const s=fcSum(ALLIDS());s.phaseGap=Math.max(0,s.need-INIT);s.
  s.capShort=ALLIDS().some(id=>{const c=fcC(id);return c.limited&&c.dataGap>0.5});s.fundShort=ALLIDS().some(id=>fcC(id).fundGap>0.5);
  s.lastDay=Math.max(...ALLIDS().map(id=>FC[id].days));s.readDay=s.lastDay+TRIAL+LAG;
  s.dailyCal=Array.from({length:s.lastDay},(_,d)=>ALLIDS().reduce((a,id)=>{const c=fcC(id);return a+(d<c.f.days&&c.daily?c.daily:0)},0));s.dailyMax=Math.max(0,...s.dailyCal);s.dailySame=sameAll("days");return s}
-/* bridge 1: live initial-test rows keep their daily budget until the day-30 read; paid from the Validate ceiling */
-function bridge1(){return BRIDGE*ALLIDS().reduce((a,id)=>{const c=fcC(id);return a+(c.stopped||c.daily==null?0:c.daily)},0)}
 const sameAll=k=>CELLS1.every(x=>FC[x.id][k]===FC[CELLS1[0].id][k]);
 const chSum=k=>CELLS1.filter(x=>x.c.k===k).reduce((s,x)=>s+FC[x.id].alloc,0);
 const tSum=k=>CELLS1.filter(x=>!k||x.c.k===k).reduce((s,x)=>s+FC[x.id].T,0);
@@ -1600,8 +1657,7 @@ const ST={
  zerotr:{lab:"Zero trials · check events, then funnel",cls:"st-warn",dec:"Check",data:"Zero trials",ic:"search"},
  collect:{lab:"Collecting data",cls:"st-wait",dec:"Run",data:"Too early for a rate",ic:"cal"},
  nothr:{lab:"Threshold not set",cls:"st-wait",dec:"Set",data:"Set before launch",ic:"target"},
- wait:{lab:"Not mature yet",cls:"st-wait",dec:"Keep running",data:"Awaiting maturity",ic:"cal"},
- costchk:{lab:"Cost check · stop",cls:"st-bad",dec:"Stop",data:"Cost per trial too high",ic:"hold"},
+ wait:{lab:"Not mature yet",cls:"st-wait",dec:"Wait",data:"Awaiting maturity",ic:"hold"},
  early:{lab:"Early signal · small sample",cls:"st-warn",dec:"Extend",data:"Small sample",ic:"split"},
  small:{lab:"Small sample",cls:"st-warn",dec:"Extend",data:"Small sample",ic:"split"},
  extend:{lab:"Range includes target",cls:"st-warn",dec:"Extend",data:"Uncertain",ic:"split"},
@@ -1615,7 +1671,7 @@ function status(o){const d=o.d;
  if(!has(d.spend)||d.spend<=0)return"collect";
  if(!has(d.inst)||d.inst===0)return d.spend>=NODEL_SPEND?"delivery":"collect";
  if(!has(d.tr)||d.tr===0)return d.inst>=ZT_INST?"zerotr":"collect";
- if(!o.full)return o.tgt!=null&&o.cpt!=null&&d.tr>=COSTCHK_MIN&&o.cpt>o.tgt*COSTCHK_TP?"costchk":"wait";
+ if(!o.full)return"wait";
  if(!o.enough)return o.tgt!=null&&o.cacEst!=null&&o.cacEst<=o.tgt?"early":"small";
  if(!o.cacCI)return"small";
  if(o.tgt==null)return"nothr";
@@ -1626,7 +1682,7 @@ function status(o){const d=o.d;
 function suggestT(o,T){if(o.tp==null||o.cacEst==null)return null;const dist=Math.abs(Math.log(o.cacEst/o.tgt));if(dist<0.05)return 600;const p=Math.max(.02,o.tp);return Math.max(T,Math.min(600,Math.ceil(1.96*1.96*(1-p)/(p*dist*dist)/10)*10))}
 /* extra spend = remaining sample need × measured cost per trial, never above the allocation still unspent */
 function extraBud(o,need){const c=o.cpt,tr=o.d.tr||0;if(c==null)return{usd:0,txt:"Complete the record first"};const want=Math.max(0,need-tr)*c,room=o.room;
- if(want<=0)return{usd:0,txt:"Sample already bought; keep the daily budget steady while it matures"};
+ if(want<=0)return{usd:0,txt:"Sample already bought; wait for it to mature"};
  if(room!=null&&want>room)return{usd:room,capped:true,txt:`(${need} − ${tr}) × ${$2(c)} = ${$f(want)}, capped at the ${$f(room)} still unspent in this allocation; more would need a logged reserve draw`};
  return{usd:want,txt:`(${need} − ${tr}) trials × ${$2(c)} measured cost per trial ≈ ${$f(want)}`}}
 const SCN="in this economic scenario (prices and costs are assumptions); the range covers trial → paid sampling noise only, not CPI or LTV uncertainty";
@@ -1640,8 +1696,7 @@ function nextStep(o){const d=o.d,c=o.cpt;let T=o.T||T0;o.Teff=T;
   case"zerotr":return{usd:0,see:`${nI(d.inst)} installs, 0 trial starts`,mean:"Not a tracking failure by itself: the trial event may be broken, or users stop before the paywall",act:"First fire a sandbox trial and confirm the event end to end. If it arrives, the funnel is the problem: review onboarding and paywall",bud:"Hold new spend on this row until the event check is done"};
   case"collect":return{usd:0,see:"Spend recorded, too few events for a rate",mean:"Too early to read",act:"Keep running at plan; check delivery and events daily",bud:"Inside the row's allocation"};
   case"nothr":return{usd:0,see:`${nI(d.mat)} mature trials, ${nI(d.pay)} first payments · paid CAC ${o.cac!=null?$f(o.cac):o.cacEst!=null?"≈ "+$f(o.cacEst):"–"}`,mean:"Enough data to judge, but the decision threshold for the real test is not set",act:"Set the threshold before reading the result; the LTV simulation does not set it",bud:"No change until the threshold is set"};
-  case"wait":return{usd:0,see:`${nI(o.pending)} trials still inside their trial or reporting window`,mean:"Payment outcomes are not observable yet",act:"Keep the row at its current daily budget; no profitability call until the cohort matures",bud:"Same daily budget until the read (bridge, charged to the next phase); pending trials count toward the sample"};
-  case"costchk":return{usd:0,see:`Cost per trial ${$2(c)} on ${nI(d.tr)} trials: above ${$f(o.tgt*COSTCHK_TP)} (threshold × ${COSTCHK_TP*100}%)`,mean:"Even if every second trial paid, paid CAC would miss the threshold. Cost per trial is known without waiting for the cohort",act:"Stop the row now; it does not run through the bridge",bud:"Remaining allocation held, not moved to the cheapest row"};
+  case"wait":return{usd:0,see:`${nI(o.pending)} trials still inside their trial or reporting window`,mean:"Payment outcomes are not observable yet",act:"Wait for the cohort to mature; no profitability call",bud:"Pending trials count toward the sample; no new users bought on their account"};
   case"early":case"small":{const e=extraBud(o,Math.max(MIN_MAT,T));return{usd:e.usd,see:`${nI(d.mat)} mature trials, ${nI(d.pay)} first payments: below the ${MIN_MAT}-trial sufficiency rule${o.cacEst!=null?` · paid CAC estimate ${$f(o.cacEst)}${o.tgt!=null?` vs ${$f(o.tgt)} threshold`:""}`:""}`,mean:o.st==="early"?"Looks good, but too small to call. An early signal, not a winner":"Too small to call either way",act:`Extend to ${Math.max(MIN_MAT,T)} trials, then read the matured cohort`,bud:e.txt}}
   case"extend":{const s=suggestT(o,T);if(s>=600)return{usd:0,see:`Paid CAC estimate ${$f(o.cacEst)} sits almost on the ${$f(o.tgt)} target`,mean:"More data is unlikely to change the call soon",act:"Hold; open an improvement hypothesis or stop if the economics inputs do not change",bud:"No extension; remaining allocation is held"};const need=Math.max(T,s||T),e=extraBud(o,need);o.Teff=need;return{usd:e.usd,see:"The paid CAC range still includes the scenario target",mean:"More data could change the decision",act:`Limited extension to ${need} trials`,bud:e.txt}}
   case"improve":return{usd:0,see:"Whole paid CAC range above the scenario target, with a written fix",mean:"Improvement candidate "+SCN,act:"One-variable test of the fix, with its own spend cap",bud:"Separate test line from period 2; nothing added to this row automatically"};
@@ -1701,12 +1756,12 @@ $("#scen").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(
 $("#pwsel").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;PW=+b.dataset.w;store.set("fluenta.p1.pw",PW);setThumb();renderScenario()});
 
 /* ================= hero ================= */
-const PNOTE=["Launch after QA","Pays the bridge that keeps ads live while trials mature; the rest opens only on first results","Pays the next bridge; steps up only after economics repeat on a new cohort","Conditional source · logged draws"];
+const PNOTE=["Launch after QA","Opens only if first results justify a separate validation budget","Only after economics repeat on a new cohort","Conditional source · logged draws"];
 const pctOf=v=>(v/TOTAL*100).toFixed(1).replace(".0","")+"%";
 let HERO_DONE=false;
 function renderHero(){const first=!HERO_DONE;HERO_DONE=true;
  $("#bigbar").innerHTML=`<div class="btot"><b>${num("btot",TOTAL,"usd")}</b><span>media plan in four phases<br><em>${$f(INIT)}</em> initial ceiling, incl. ${$f(launchTotals().pilot)} of conditional search pilots</span></div>
- <div class="segw"><div class="brk2" style="left:${INIT/TOTAL*100}%"><span>Ads never pause · the rest opens on matured results · ${$f(COND)}</span></div>
+ <div class="segw"><div class="brk2" style="left:${INIT/TOTAL*100}%"><span>Opens only on matured results · ${$f(COND)}</span></div>
  <div class="segs" role="group" aria-label="Budget by phase">${PH.map((p,k)=>{const w=p.usd/TOTAL*100,narrow=w<12;return`<button class="seg ${p.cls}${narrow?" nar":""}" data-ph="${k}" aria-pressed="${k===PSEL}" data-w="${w}" style="width:${first?0:w}%;transition-delay:${first?(.15+k*.18).toFixed(2):0}s" title="${p.n} · ${$f(p.usd)} · ${pctOf(p.usd)} · ${PNOTE[k]}" aria-label="${p.n}: ${$f(p.usd)}, ${pctOf(p.usd)}. ${PNOTE[k]}"><span>${narrow?p.tab:p.n}</span><strong>${narrow?money(p.usd):$f(p.usd)}</strong><small>${pctOf(p.usd)}</small>${narrow?"":`<em>${PNOTE[k]}</em>`}</button>`}).join("")}</div></div>`;
  $("#bleg").innerHTML=PH.map((p,k)=>`<button data-ph="${k}" aria-pressed="${k===PSEL}"><i style="background:${PCOL[k]}"></i>${p.tab} · ${money(p.usd)} · ${pctOf(p.usd)}</button>`).join("");
  if(first)requestAnimationFrame(()=>requestAnimationFrame(()=>{$$("#bigbar .seg").forEach(el=>el.style.width=el.dataset.w+"%");const br=$("#bigbar .brk2");if(br)br.classList.add("on")}));
@@ -1718,33 +1773,77 @@ document.addEventListener("click",e=>{const b=e.target.closest("#bigbar [data-ph
 let FSEL=0;
 const kt=(k,b,s,cls,tip)=>`<div class="kt${cls?" "+cls:""}"${tip?` data-tip="${tip}" tabindex="0"`:""}><span>${k}${tip?' <i class="ti">i</i>':""}</span><b>${b}</b><small>${s}</small></div>`;
 function renderFlow(){const C=CAL(),s=fcPhase(),cpt=s.cpt,rows=CELLS1.map(x=>FC[x.id]),T=rows.map(r=>r.T),
- wk=CELLS1.filter(x=>x.c.k==="meta").map(x=>FC[x.id].T/FC[x.id].days*7),p2T=P2T.reduce((a,b)=>a+b,0),p2D=p2T*cpt,p3=P3.map(r=>r.cap),B1=bridge1(),B2=p2D/P2[0].days*BRIDGE;
+ wk=CELLS1.filter(x=>x.c.k==="meta").map(x=>FC[x.id].T/FC[x.id].days*7),p2T=P2T.reduce((a,b)=>a+b,0),p2D=p2T*cpt,p3=P3.map(r=>r.cap);
  const PHF=[
   {col:"var(--c-app)",tiles:[
    kt(`Why ${money(PHX.entry.usd)}`,`${nI(s.T)} × ${$2(cpt)}`,`trials × planning cost · ${Math.min(...T)}–${Math.max(...T)} per row → ≥ ${MIN_MAT} matured + ${MIN_PAY} payments each`),
-   kt("How long",`${C.i1End} days + bridge`,`~${Math.round(Math.min(...wk))}–${Math.round(Math.max(...wk))} trials a week per Meta ad set (~50 exits learning) · days ${C.b1Start}–${C.b1End}: same daily budget while trials mature (${TRIAL}-day trial + ${LAG}-day lag)`),
-   kt(`Day ${C.i1Read} · pass`,"→ Validate",`up to 2 markets per channel; budgets change from day ${C.p2Start} · <a href="#rulesx" data-jump="rulesx">how a row is read ↓</a>`,"ok"),
-   kt(`Day ${C.i1Read} · fail`,"Stop",`ads end here: at most ${money(INIT+B1)} spent, ${money(TOTAL-INIT-B1)} never`,"no")]},
+   kt("How long",`${C.i1End} + ${C.i1Read-C.i1End} days`,`~${Math.round(Math.min(...wk))}–${Math.round(Math.max(...wk))} trials a week per Meta ad set (~50 exits learning) · ${TRIAL}-day trial + ${LAG}-day lag`),
+   kt(`Day ${C.i1Read} · pass`,"→ Validate",`up to 2 markets per channel · <a href="#rulesx" data-jump="rulesx">how a row is read ↓</a>`,"ok"),
+   kt(`Day ${C.i1Read} · fail`,"Stop",`the other ${money(COND)} is never spent`,"no")]},
   {col:"var(--c-val)",tiles:[
-   kt("Why up to "+money(PHX.deep.usd),`Draft ${$f(B1+p2D)}`,`bridge days ${C.b1Start}–${C.b1End} ${$f(B1)} (same rows, same daily: their trials are the new cohort) + ${nI(p2T)} trials × ${$2(cpt)} = ${$f(p2D)} (Meta ${P2T[0]} · Apple Ads ${P2T[1]} · TikTok ${P2T[2]} · Android ${P2T[3]}); the other ${$f(PHX.deep.usd-B1-p2D)} only for a new question`),
-   kt("How long",`Days ${C.b1Start}–${C.p2End}`,`bridge ${C.b1Start}–${C.b1End}, new rows ${C.p2Start}–${C.p2End}; each channel against its own target, still running while read`),
+   kt("Why up to "+money(PHX.deep.usd),`Draft ${$f(p2D)}`,`${nI(p2T)} trials × ${$2(cpt)}: Meta ${P2T[0]} · Apple Ads ${P2T[1]} · TikTok ${P2T[2]} · Android (US, DE) ${P2T[3]}; the other ${$f(PHX.deep.usd-p2D)} only for a new question`),
+   kt("How long",`${C.p2End-C.p2Start+1} + ${C.p2Read-C.p2End} days`,"a new cohort, read the same way; each channel against its own target"),
    kt(`Day ${C.p2Read} · pass`,"→ Scale","those rows become scale candidates","ok"),
-   kt(`Day ${C.p2Read} · fail`,"Hold or stop","no scale; a stopped row's ads end that day","no")]},
+   kt(`Day ${C.p2Read} · fail`,"Hold or stop","no scale","no")]},
   {col:"var(--c-sca)",tiles:[
-   kt("Why up to "+money(PHX.scale.usd),"Bridge + 25% steps",`bridge days ${C.b2Start}–${C.b2End} at the validated daily (≤ ${$f(B2)}), then +25% from day ${C.p3Start}; ceilings Meta ${money(p3[0])} · Apple Ads ${money(p3[1])} · TikTok or Google ${money(p3[2])}`),
-   kt("How long",`Days ${C.b2Start}–${C.p3End}`,`bridge, then the step from day ${C.p3Start}; the step keeps running while its cohort is read`),
-   kt(`Day ${C.p3Read} · pass`,"Keep the step","then the next +25%; spend carries on into the next budget, no pause","ok"),
+   kt("Why up to "+money(PHX.scale.usd),"+25% steps",`from the last validated daily spend; ceilings Meta ${money(p3[0])} · Apple Ads ${money(p3[1])} · TikTok or Google ${money(p3[2])}`),
+   kt("How long",`${C.p3End-C.p3Start+1} + ${C.p3Read-C.p3End} days`,"per step, each on its own cohort"),
+   kt(`Day ${C.p3Read} · pass`,"Keep the step","then the next +25%","ok"),
    kt(`Day ${C.p3Read} · fail`,"Step back","to the last validated daily spend","no")]},
   {col:"#8fa3c7",tiles:[
    kt("Why "+money(PHX.res.usd),"What is left",`${money(TOTAL)} − ${money(PHX.entry.usd)} − ${money(PHX.deep.usd)} − ${money(PHX.scale.usd)}`),
    kt("When","Any phase","only with a written reason"),
    kt("Rule","Never automatic","each draw logs purpose, cap and decision")]}];
- const G=[[0,"Day 0","Launch QA","events fire end to end","qa"],[0,`Day ${C.i1End}`,"Cost check","hopeless rows stop; the rest keep running","ck"],[0,`Day ${C.i1Read}`,"Paid CAC ≤ target","→ Validate",""],[1,`Day ${C.p2Read}`,"Result repeats","→ Scale",""],[2,`Day ${C.p3Read}`,"Paid CAC holds","→ keep the step",""],[3,"Any day","Reserve","logged draws","rs"]];
+ const G=[[0,"Day 0","Launch QA","events fire end to end"],[0,`Day ${C.i1Read}`,"Paid CAC ≤ target","→ Validate"],[1,`Day ${C.p2Read}`,"Result repeats","→ Scale"],[2,`Day ${C.p3Read}`,"Paid CAC holds","→ keep the step"],[3,"Any day","Reserve","logged draws"]];
  const p=PHF[FSEL];
  $("#flow3").innerHTML=`<div class="mfh"><h3>How the money moves</h3><span>Pick a phase in the bar above, or a decision point.</span></div>
- <div class="gts" role="group" aria-label="Decision points">${G.map(([k,d,h,s,g])=>`<button class="gt${g?" "+g:""}" data-fs="${k}" aria-pressed="${FSEL===k&&(!g||g==="rs")}"><span><i class="dk"></i>${d}</span><b>${h}</b><small>${s}</small></button>`).join(`<i class="gta" aria-hidden="true">›</i>`)}</div>
+ <div class="gts" role="group" aria-label="Decision points">${G.map(([k,d,h,s],i)=>`<button class="gt${i===0?" qa":""}${i===4?" rs":""}" data-fs="${k}" aria-pressed="${FSEL===k&&i!==0}"><span><i class="dk"></i>${d}</span><b>${h}</b><small>${s}</small></button>`).join(`<i class="gta" aria-hidden="true">›</i>`)}</div>
  <div class="mfd2 swap" style="--pc:${p.col}">${p.tiles.join("")}</div>`}
 $("#flow3").addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;FSEL=+b.dataset.fs;PSEL=FSEL;syncPhase();renderFlow();renderPanel();$(`#flow3 [data-fs="${FSEL}"]`).focus()});
+
+/* ---------- worked example: one change per step, US Meta (illustrative numbers) ---------- */
+const WX={tgt:31.42,steps:[
+ {k:"Baseline",q:"Do the economics work?",pc:"var(--c-app)",d:420,cac:28,ok:true,chg:"First cohort at $420 a day",
+  read:"Paid CAC <strong>$28</strong>, under the $31.42 target. The economics hold, so the row moves to Validate.",
+  miss:"Stop the row, or test one written fix."},
+ {k:"Repeat",q:"Was it luck?",pc:"var(--c-val)",d:420,cac:30,ok:true,chg:"Same $420 a day, a new cohort",
+  read:"Paid CAC <strong>$30</strong> on new users. The result repeated, so it was not luck. The row moves to Scale.",
+  miss:"The first result was luck. No scale."},
+ {k:"Step up",q:"Does it hold bigger?",pc:"var(--c-sca)",d:525,cac:34,ok:false,chg:"Daily spend +25% to $525",
+  read:"This step's own cohort: paid CAC <strong>$34</strong>, above target. Not a loss but a finding: <strong>US Meta's efficient ceiling is about $420 a day</strong> at this budget. Spend steps back to $420.",
+  miss:"The ceiling is found. Return to the last validated daily spend."}]};
+let WXS=0,WXSEEN=new Set([0]),WXT=null,WXNEW=0;
+function wxChart(){const H=230,B=176,T=30,mx=40,y=v=>B-(v/mx)*(B-T),xs=[78,198,318],w=64,ty=y(WX.tgt);
+ const bar=(x,v)=>{const yy=y(v),l=x-w/2;return`M${l},${B}V${yy+4}Q${l},${yy} ${l+4},${yy}H${l+w-4}Q${l+w},${yy} ${l+w},${yy+4}V${B}Z`};
+ return`<svg viewBox="0 0 390 ${H}" role="img" aria-label="Paid CAC by step against the $31.42 target: step 1 $28, step 2 $30, step 3 $34">
+ ${[0,10,20,30,40].map(v=>`<line x1="34" x2="382" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?".05":".14"})"/><text x="28" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--dim)">$${v}</text>`).join("")}
+ ${WX.steps.map((s,i)=>{const x=xs[i],on=WXSEEN.has(i)&&(i!==WXNEW||RM),over=s.cac>WX.tgt;return`<g class="wxg${on?" on":""}${i===WXS?" cur":""}${WXSEEN.has(i)&&i!==WXS?" dim":""}" data-wx="${i}" tabindex="-1" data-tip="&lt;b&gt;Step ${i+1} · ${s.k}&lt;/b&gt;&lt;br&gt;$${s.d} a day · paid CAC $${s.cac} · target $${WX.tgt}">
+  <rect x="${x-w/2-10}" y="${T-10}" width="${w+20}" height="${B-T+52}" fill="transparent"/>
+  <rect class="hl" x="${x-w/2-8}" y="${T-14}" width="${w+16}" height="${B-T+18}" rx="10" fill="rgba(255,255,255,.04)"/>
+  <path class="bar" d="${bar(x,s.cac)}" fill="${s.pc}"/>
+  <text class="vl" x="${x}" y="${over?y(s.cac)-8:y(s.cac)+20}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${over?"var(--bad)":"#0b1426"}">$${s.cac}${over?" ✕":""}</text>
+  <text x="${x}" y="${B+17}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">$${s.d}/day</text>
+  <text x="${x}" y="${B+32}" text-anchor="middle" font-size="10.5" fill="var(--dim)">${i===2?"+25%":i===1?"same, new cohort":"first cohort"}</text></g>`}).join("")}
+ <line x1="34" x2="382" y1="${ty}" y2="${ty}" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 4"/>
+ <text x="38" y="${ty-6}" font-size="10.5" font-weight="800" fill="#ffd166">Target $31.42</text></svg>`}
+function renderWorked(){const s=WX.steps[WXS],el=$("#wex");if(!el)return;
+ el.innerHTML=`<div class="wxh"><h4>Worked example · US Meta</h4><span class="tg">Illustrative numbers</span>
+  <button class="wxplay" type="button" data-wxplay>${ICO(WXT?'<path d="M8 5v14M16 5v14"/>':'<path d="M7 4l13 8-13 8z"/>')}${WXT?"Pause":"Play the three steps"}</button></div>
+ <div class="wxs" role="group" aria-label="Steps">${WX.steps.map((t,i)=>`<button type="button" style="--pc:${t.pc}" data-wx="${i}" aria-pressed="${i===WXS}" class="${WXSEEN.has(i)?"seen":""}"><b>${i+1} · ${t.k}</b><small>${t.q}</small></button>`).join("")}</div>
+ <div class="wxb"><div class="wxc">${wxChart()}</div>
+  <div class="wxd" style="--pc:${s.pc}"><div class="swap" style="display:flex;flex-direction:column;gap:10px">
+   <span class="k">Step ${WXS+1} · ${s.chg}</span>
+   <div class="big"><b>$${s.cac}</b><span>paid CAC vs $${WX.tgt} target</span></div>
+   <span class="wxv ${s.ok?"ok":"no"}">${s.ok?"✓ Holds":"✕ Above target"}</span>
+   <p>${s.read}</p></div></div></div>
+ <div class="wxm"><div class="k">A miss means something different at each step</div><div class="row">${WX.steps.map((t,i)=>`<div class="mc${i===WXS?" cur":""}" style="--pc:${t.pc}"><b><i></i>If step ${i+1} misses</b>${t.miss}</div>`).join("")}</div></div>`;
+ if(WXNEW!=null&&!RM){const g=el.querySelector(`.wxg[data-wx="${WXNEW}"]`);WXNEW=null;if(g)requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add("on")))}}
+function wxGo(i){WXS=i;if(!WXSEEN.has(i)){WXSEEN.add(i);WXNEW=i}renderWorked()}
+function wxStop(){if(WXT){clearInterval(WXT);WXT=null}}
+$("#wex").addEventListener("click",e=>{if(e.target.closest("[data-wxplay]")){if(WXT){wxStop();renderWorked();return}
+  WXSEEN=new Set([0]);WXS=0;WXNEW=0;if(RM){WXSEEN=new Set([0,1,2]);WXS=2;renderWorked();return}
+  WXT=setInterval(()=>{if(WXS>=2){wxStop();renderWorked();return}wxGo(WXS+1)},1900);renderWorked();return}
+ const b=e.target.closest("[data-wx]");if(!b)return;wxStop();wxGo(+b.dataset.wx);const f=$(`#wex .wxs [data-wx="${WXS}"]`);if(f&&b.tagName==="BUTTON")f.focus()});
 
 /* ================= media plan by period ================= */
 const ICO=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -1766,7 +1865,7 @@ const IC={
  log:ICO('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'),
  globe:ICO('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
  chev:ICO('<path d="M9 6l6 6-6 6"/>')};
-const PHT=[["Four markets. Meta iOS $27.4K, Apple Search Ads $12.6K.","Start with the rows whose product flow and measurement are ready. Ads never pause while trials mature: after the day-20 cost check every live row keeps its daily budget until the read (bridge, paid from the Validate ceiling)."],["Meta / Apple Ads validation, or a one-variable product or creative fix. TikTok and Google as separate channel experiments, each with its own setup and measurement.",()=>{const t=p2Draft(),c=PHX.deep.usd;return`Opens only if first results justify a separate validation budget. The default experiment draft needs ${$f(t)} (target trials × input cost per trial); ${t<=c?`${$f(c-t)} is not assigned to any experiment yet`:`<b class="gp">${$f(t-c)} over the ${$f(c)} ceiling</b>: resize the largest drafts first`}. Each channel's money opens for a written question with measurement ready.`}],["Higher daily spend, tested only where the economics repeated on a new cohort.","Start from the last validated daily spend. Each step shows the increase, the new cohort's read date, the continue condition and the step to return to. Numbers are an example scenario until period 2 ends."],["Justified extra sample or a separate test need.","Every draw records purpose, source, destination, cap and decision. Money left unused in the first three phases is not spent automatically."]];
+const PHT=[["Four markets. Meta iOS $27.4K, Apple Search Ads $12.6K.","Start with the rows whose product flow and measurement are ready. Continued spend depends on observed delivery and on whether more sample could change the decision."],["Meta / Apple Ads validation, or a one-variable product or creative fix. TikTok and Google as separate channel experiments, each with its own setup and measurement.",()=>{const t=p2Draft(),c=PHX.deep.usd;return`Opens only if first results justify a separate validation budget. The default experiment draft needs ${$f(t)} (target trials × input cost per trial); ${t<=c?`${$f(c-t)} is not assigned to any experiment yet`:`<b class="gp">${$f(t-c)} over the ${$f(c)} ceiling</b>: resize the largest drafts first`}. Each channel's money opens for a written question with measurement ready.`}],["Higher daily spend, tested only where the economics repeated on a new cohort.","Start from the last validated daily spend. Each step shows the increase, the new cohort's read date, the continue condition and the step to return to. Numbers are an example scenario until period 2 ends."],["Justified extra sample or a separate test need.","Every draw records purpose, source, destination, cap and decision. Money left unused in the first three phases is not spent automatically."]];
 const PICON=["flask","target","trend","shield"],PCOL=["var(--c-app)","var(--c-val)","var(--c-sca)","#8fa3c7"];
 const CHI={meta:"meta",asa:"search"};
 let PSEL=0,VIEW=(v=>v==="results"?"actual":v)(store.get("fluenta.p1.view","plan")),ROWS=new Set(),SPOP=null,BX=null,FLASH=new Set();
@@ -1832,7 +1931,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pm]");if(!
 function succCard(){return`<div class="sc5"><div class="sc5h">${IC.target}<b>When does the initial test pass?</b><span>read ~day ${CAL().i1Read}</span></div>
  <div class="sc5g"><div class="sc5s"><span class="k">Step 1 · each row on its own</span><b>Matured paid CAC ≤ threshold</b><small>each of the 8 market × channel rows · ≥ ${MIN_MAT} matured trials and ${MIN_PAY} payments</small></div><span class="sc5a">→</span>
  <div class="sc5s"><span class="k">Step 2 · only passing rows compete</span><b>Up to 2 markets per channel go to Validate</b><small>ranked on 6 criteria <span class="ti" tabindex="0" data-tip="<b>Six criteria</b><span>${SELCRIT.join(" · ")}</span>">i</span></small></div></div>
- <p class="sc5n">Ads keep running through the read: a row stops on day ${CAL().i1End} only if its cost per trial misses the threshold even if half its trials paid; every other row keeps its daily budget to day ${CAL().i1Read}. CPI and conversion rates explain a result; they never decide it. A failing row's money is held, not moved. <a href="#rulesx" data-jump="rulesx">How each row is decided ↓</a></p></div>`}
+ <p class="sc5n">CPI and conversion rates explain a result; they never decide it. A failing row's money is held, not moved. <a href="#rulesx" data-jump="rulesx">How each row is decided ↓</a></p></div>`}
 /* ---- period 1 · forecast ---- */
 const HF=["Market / channel","Expected spend","CPI","Installs","Install → trial","Trial starts","Cost / trial","Trial → paid","First payers*","Paid CAC","Per day"];
 function tableFc(){let b="";const s=fcPhase();const row=(lab,c,cls,daily)=>`<tr class="${cls}"><th class="l sticky">${lab}</th><td>${$f(c.spend)}</td><td>${c.cpi!=null?EST($2(c.cpi)):DASH}</td><td>${EST(nI(c.inst))}</td><td>${c.inst?EST(p1(c.tr/c.inst)):DASH}</td><td>${EST(nI(c.tr))}</td><td>${c.tr?EST($2(c.spend/c.tr)):DASH}</td><td>${c.tr?EST(p1(c.pay/c.tr)):DASH}</td><td>${EST(nI(c.pay))}</td><td>${c.cac!=null?EST($f(c.cac)):UNK}</td><td>${daily}</td></tr>`;
@@ -1937,9 +2036,9 @@ function p2Input(k){const s=P2S[k];if(s.src!=="ref"){const why=srcOK(s.src),lab=
 function p2Draft(){return P2.reduce((a,r,k)=>{const inp=p2Input(k);return a+(inp.cpt!=null?P2S[k].T*inp.cpt:0)},0)}
 function panelP2(){const A=VIEW==="actual",sel=`<span class="tagsel">Selected after initial test</span>`;
  const P2QS=["Does the winning approach hold on a new cohort?","Do search economics hold as coverage widens?","Does platform-native creative buy payers?","Do Android payers come at their own target cost in the US and Germany?"],P2C=["#7aa2ff","#55d6be","#ff8fb1","#ffd166"];
- if(!A){const B1=bridge1(),tot=p2Draft()+B1,over=tot-PHX.deep.usd;return`<div class="p2g">${P2.map((r,k)=>{const inp=p2Input(k),T=P2S[k].T,bud=inp.cpt!=null?T*inp.cpt:null,opts=P2CH[k]?CELLS1.filter(x=>x.c.k===P2CH[k]):[];return`<div class="p2c" style="--cc:${P2C[k]}"><div class="p2h"><i></i><b>${r.ch}</b><span class="nd">${r.sel}</span></div><p>${P2QS[k]}</p><div class="p2v">${bud!=null?$f(bud):UNK}</div><div class="p2t2"><input class="p2t" type="number" min="0" step="10" data-p2t="${k}" value="${T}" aria-label="${r.ch} target trials"> trials × ${inp.cpt!=null?$2(inp.cpt):"–"}</div>${opts.length?`<select class="p2s" data-p2="${k}" aria-label="${r.ch} input source"><option value="ref"${P2S[k].src==="ref"?" selected":""}>Cost from: planning assumption</option>${opts.map(x=>`<option value="${x.id}"${P2S[k].src===x.id?" selected":""}>Cost from: ${x.m.c} cohort</option>`).join("")}</select>${inp.missing?`<small class="gp">${inp.src}</small>`:""}`:`<small class="nd">No ${r.ch} data yet: planning assumption</small>`}</div>`}).join("")}</div>
- <div class="p2f"><span>Bridge ${$f(B1)} + experiments ${$f(tot-B1)} = <b>${$f(tot)}</b> of ${$f(PHX.deep.usd)}</span><span class="cbar" style="max-width:none;flex:1"><i style="width:${Math.min(100,tot/PHX.deep.usd*100)}%;background:${over>0.5?"var(--bad)":"var(--c-val)"}"></i></span><span>${over>0.5?`<b class="gp">${$f(over)} over</b>`:`<b>${$f(PHX.deep.usd-tot)}</b> unassigned`}</span></div>
- <p class="note" style="padding:6px 0 0">The bridge (days ${CAL().b1Start}–${CAL().b1End}) keeps the initial rows at their daily budget while day 1–${CAL().i1End} trials mature; its trials are the first new cohort. New experiments open only if first results justify them. A cohort's cost is never copied to another channel. Lookalike, retargeting and brand, if eligible, draw from this ceiling and need their own experiment scope.</p>`}
+ if(!A){const tot=p2Draft(),over=tot-PHX.deep.usd;return`<div class="p2g">${P2.map((r,k)=>{const inp=p2Input(k),T=P2S[k].T,bud=inp.cpt!=null?T*inp.cpt:null,opts=P2CH[k]?CELLS1.filter(x=>x.c.k===P2CH[k]):[];return`<div class="p2c" style="--cc:${P2C[k]}"><div class="p2h"><i></i><b>${r.ch}</b><span class="nd">${r.sel}</span></div><p>${P2QS[k]}</p><div class="p2v">${bud!=null?$f(bud):UNK}</div><div class="p2t2"><input class="p2t" type="number" min="0" step="10" data-p2t="${k}" value="${T}" aria-label="${r.ch} target trials"> trials × ${inp.cpt!=null?$2(inp.cpt):"–"}</div>${opts.length?`<select class="p2s" data-p2="${k}" aria-label="${r.ch} input source"><option value="ref"${P2S[k].src==="ref"?" selected":""}>Cost from: planning assumption</option>${opts.map(x=>`<option value="${x.id}"${P2S[k].src===x.id?" selected":""}>Cost from: ${x.m.c} cohort</option>`).join("")}</select>${inp.missing?`<small class="gp">${inp.src}</small>`:""}`:`<small class="nd">No ${r.ch} data yet: planning assumption</small>`}</div>`}).join("")}</div>
+ <div class="p2f"><span>Draft <b>${$f(tot)}</b> of ${$f(PHX.deep.usd)}</span><span class="cbar" style="max-width:none;flex:1"><i style="width:${Math.min(100,tot/PHX.deep.usd*100)}%;background:${over>0.5?"var(--bad)":"var(--c-val)"}"></i></span><span>${over>0.5?`<b class="gp">${$f(over)} over</b>`:`<b>${$f(PHX.deep.usd-tot)}</b> unassigned`}</span></div>
+ <p class="note" style="padding:6px 0 0">Opens only if first results justify it. A cohort's cost is never copied to another channel. Lookalike, retargeting and brand, if eligible, draw from this ceiling and need their own experiment scope.</p>`}
  const H=["Test","Market","Channel · device","Spend","Paid CAC","Status"];
  const rows=P2.map((r,k)=>{if(A)return`<tr><th class="l sticky">${P2ID[k]}</th><td class="l">${sel}</td><td class="l">${r.ch} · ${r.dev}</td><td>${DASH}</td><td>${DASH}</td><td class="l"><span class="stb st-wait">${IC.cal}Planned</span></td></tr>`;
   const inp=p2Input(k),T=P2S[k].T,bud=inp.cpt!=null?T*inp.cpt:null,tr=bud!=null?bud/inp.cpt:null,opts=P2CH[k]?CELLS1.filter(x=>x.c.k===P2CH[k]):[];
@@ -1948,20 +2047,20 @@ function panelP2(){const A=VIEW==="actual",sel=`<span class="tagsel">Selected af
    <td><input class="p2t" type="number" min="0" step="10" data-p2t="${k}" value="${T}" aria-label="${P2ID[k]} target sample"><small class="blk2">trials</small></td>
    <td>${bud!=null?$f(bud):UNK}<small class="blk2">${T} × ${inp.cpt!=null?$2(inp.cpt):"–"}</small></td>
    <td>${tr!=null?EST(nI(tr)+" / "+nI(tr*inp.tp)):UNK}</td><td class="l w">${r.why}; matured data + economic case + readiness</td></tr>`}).join("");
- const B1=bridge1(),tot=p2Draft()+B1,over=tot-PHX.deep.usd,big=P2.map((r,k)=>{const inp=p2Input(k);return[P2ID[k],inp.cpt!=null?P2S[k].T*inp.cpt:0]}).sort((a,b)=>b[1]-a[1]);
+ const tot=p2Draft(),over=tot-PHX.deep.usd,big=P2.map((r,k)=>{const inp=p2Input(k);return[P2ID[k],inp.cpt!=null?P2S[k].T*inp.cpt:0]}).sort((a,b)=>b[1]-a[1]);
  return`${A?`<div class="emptyb">${IC.info}<span><b>Not started.</b> This period opens only under the continue conditions.</span></div>`:`<div class="illus">${IC.info}Conditional scenario. Choose an initial-test cohort as the input source once it has matured; until then the reference assumption is used and labelled. Not added to any expected total.</div>`}
- <div class="scroll mptw"><table class="mpt"><thead><tr>${H.map((h,k)=>`<th class="${/Target|Proposed|Expected|Spend|Paid/.test(h)?"":"l"}${k===0?" sticky":""}">${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>${A?"":`<tfoot><tr><th class="l sticky">Total</th><td colspan="4"></td><td>${$f(tot)}<small class="blk2">incl. ${$f(B1)} bridge · of ${$f(PHX.deep.usd)}</small></td><td colspan="2">${over>0.5?`<b class="gp">${$f(over)} over the ceiling</b> · resize ${big.slice(0,2).map(x=>`${x[0]} (${$f(x[1])})`).join(", ")} first`:`<b>${$f(PHX.deep.usd-tot)}</b> not assigned to an experiment yet`}</td></tr></tfoot>`}</table></div>
+ <div class="scroll mptw"><table class="mpt"><thead><tr>${H.map((h,k)=>`<th class="${/Target|Proposed|Expected|Spend|Paid/.test(h)?"":"l"}${k===0?" sticky":""}">${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>${A?"":`<tfoot><tr><th class="l sticky">Total</th><td colspan="4"></td><td>${$f(tot)}<small class="blk2">draft of ${$f(PHX.deep.usd)}</small></td><td colspan="2">${over>0.5?`<b class="gp">${$f(over)} over the ceiling</b> · resize ${big.slice(0,2).map(x=>`${x[0]} (${$f(x[1])})`).join(", ")} first`:`<b>${$f(PHX.deep.usd-tot)}</b> not assigned to an experiment yet`}</td></tr></tfoot>`}</table></div>
  <div class="crit"><b>${IC.target}Market selection · lowest CPI alone is not enough</b><div>${SELCRIT.map(c=>`<span>${c}</span>`).join("")}</div></div>
  ${chipRow([["info","Draft budget = target sample × input cost per trial; the rest of the phase stays unassigned until a question needs it"],["hold","TikTok or Google opens only if measurement, creative and budget are ready; the calendar moves instead of compressing spend"],["split","A cohort's cost and conversion are never copied to another channel"]])}<p class="note" style="padding:4px 0 0">*Trials and payers this budget would buy at the input's cost and conversion; not the sample the question requires, which is the target column.</p>`}
-function panelP3(){const C=CAL();return`${chipRow([["hold",`0 · Bridge days ${C.b2Start}–${C.b2End}: validated rows keep their daily budget`],["chart","1 · Start at the last validated daily spend"],["trend","2 · +25% for one cohort (planning assumption)"],["cal",`3 · Read ~day ${C.p3Read}`],["split","4 · Keep the step, or go back"]])}<div class="p3g">${P3.map((r,k)=>`<div class="p2c" style="--cc:var(--c-sca)"><div class="p2h"><i></i><b>${r.u}</b></div><div class="p2v">up to ${$f(r.cap)}</div><small class="nd">${r.mk} · ${r.dev}</small></div>`).join("")}</div>
+function panelP3(){const C=CAL();return`${chipRow([["chart","1 · Start at the last validated daily spend"],["trend","2 · +25% for one cohort (planning assumption)"],["cal",`3 · Read ~day ${C.p3Read}`],["split","4 · Keep the step, or go back"]])}<div class="p3g">${P3.map((r,k)=>`<div class="p2c" style="--cc:var(--c-sca)"><div class="p2h"><i></i><b>${r.u}</b></div><div class="p2v">up to ${$f(r.cap)}</div><small class="nd">${r.mk} · ${r.dev}</small></div>`).join("")}</div>
  <p class="note" style="padding:6px 0 0">Each step is judged on its own matured cohort against the last validated step, not a running average. A rising cost per trial triggers a review.</p>`}
 function panelRes(){return`<div class="p3g"><div class="p2c" style="--cc:#8fa3c7"><div class="p2h"><i></i><b>Reserve</b></div><div class="p2v">${$f(PHX.res.usd)} left</div><small class="nd">No draws logged · no transfers logged</small></div><div class="p2c" style="--cc:#8fa3c7"><div class="p2h"><i></i><b>Every draw records</b></div><p style="margin:6px 0 0">Purpose · source · destination · cap · decision</p></div><div class="p2c" style="--cc:#8fa3c7"><div class="p2h"><i></i><b>Never automatic</b></div><p style="margin:6px 0 0">Money unused in the first three phases is not spent by default.</p></div></div>`}
 function renderPanel(){const p=PH[PSEL],d=$("#phd");d.style.setProperty("--pc",PCOL[PSEL]);
- const OPEN1=["Launch after readiness checks · search pilots held until eligible","Bridge from day 21 keeps ads live · new experiments only if first results justify them","Bridge from day 51 keeps ads live · steps up only after the economics repeat on a new cohort","Conditional source · each draw logged"];
+ const OPEN1=["Launch after readiness checks · search pilots held until eligible","Only if first results justify a separate validation budget","Only after the economics repeat on a new cohort","Conditional source · each draw logged"];
  d.innerHTML=`<div class="phh2"><div><b>${p.tab}</b><span class="op1">${PSEL?IC.lock:IC.unlock}${OPEN1[PSEL]}</span></div>${budBar(p)}</div>${[panelInit,panelP2,panelP3,panelRes][PSEL]()}`;
  $$("#phx [role=tab]").forEach(b=>{const on=+b.dataset.ph===PSEL;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});$("#phd").setAttribute("aria-labelledby","pt-"+PSEL);
  $$("#phx .vt2 [data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===VIEW));syncPhase();
- const wd=$("#pt-0 .wd");if(wd){const s=fcPhase();wd.textContent=`Days 1–${s.lastDay} · bridge to day ${s.readDay} · read ~day ${s.readDay}`}
+ const wd=$("#pt-0 .wd");if(wd){const s=fcPhase();wd.textContent=`Days 1–${s.lastDay} · read ~day ${s.readDay}`}
  if(FLASH.size)setTimeout(()=>{FLASH.clear();$$("#phx .flash3").forEach(r=>r.classList.remove("flash3"))},1600)}
 function refocus(id){if(!id)return;const el=document.getElementById(id);if(el){el.focus();if(el.type==="number"){const v=el.value;el.value="";el.value=v}}}
 $("#phx").addEventListener("toggle",e=>{if(e.target.id==="audience-gates")AUDIENCE_GATES_OPEN=e.target.open},true);
@@ -2142,14 +2241,14 @@ document.addEventListener("keydown",e=>{const t=e.target.closest("#mkt [role=tab
 /* ================= spend by channel ================= */
 const CHL=[["all","All channels",null],["meta","Meta iOS","#7aa2ff"],["asa","Apple Search Ads","#55d6be"],["tt","TikTok","#ff8fb1"],["gg","Android · Google + Meta (US, DE)","#ffd166"]];
 let CSEL="all";
-function chSpend(k){const p2i={meta:0,asa:1,tt:2,gg:3}[k],inp=p2Input(p2i),br=k==="meta"||k==="asa"?BRIDGE*CELLS1.filter(x=>x.c.k===k).reduce((a,x)=>{const c=fcC(x.id);return a+(c.stopped||c.daily==null?0:c.daily)},0):0,dr=(inp.cpt!=null?P2S[p2i].T*inp.cpt:0)+br,init=k==="meta"||k==="asa"?chSum(k):0,sc={meta:P3[0].cap,asa:P3[1].cap,tt:P3[2].cap,gg:P3[2].cap}[k];return{init,dr,br,T:P2S[p2i].T,cpt:inp.cpt,sc,shared:k==="tt"||k==="gg"}}
+function chSpend(k){const p2i={meta:0,asa:1,tt:2,gg:3}[k],inp=p2Input(p2i),dr=inp.cpt!=null?P2S[p2i].T*inp.cpt:0,init=k==="meta"||k==="asa"?chSum(k):0,sc={meta:P3[0].cap,asa:P3[1].cap,tt:P3[2].cap,gg:P3[2].cap}[k];return{init,dr,T:P2S[p2i].T,cpt:inp.cpt,sc,shared:k==="tt"||k==="gg"}}
 function renderChSpend(){const tabs=`<div class="cst" role="tablist" aria-label="Channel">${CHL.map(c=>`<button role="tab" data-cs="${c[0]}" aria-selected="${CSEL===c[0]}">${c[2]?`<i style="background:${c[2]}"></i>`:""}${c[1]}</button>`).join("")}</div>`;let body;
  {const rows=CHL.slice(1).map(c=>[c,chSpend(c[0])]),mx=Math.max(...rows.map(r=>Math.max(r[1].init,r[1].dr,r[1].sc)));const bar=(v,col)=>`<span class="cbar" style="max-width:140px"><i style="width:${v?Math.max(2,v/mx*100):0}%;background:${col}"></i></span>`;
-  body=`<div class="scroll"><table class="mpt csall"><thead><tr><th class="l">Channel</th><th class="l">Initial test<small class="blk2">allocated · incl. conditional search</small></th><th class="l">Validate &amp; expand<small class="blk2">bridge + default draft</small></th><th class="l">Scale test<small class="blk2">up to · only if opened</small></th></tr></thead><tbody>${rows.map(([c,v])=>`<tr><th class="l"><span class="chn"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c[2]};margin-right:6px"></i>${c[1]}</span></th><td class="l"><b>${v.init?$f(v.init):"–"}</b>${bar(v.init,c[2])}</td><td class="l"><b>${$f(v.dr)}</b>${bar(v.dr,c[2])}</td><td class="l"><b>${$f(v.sc)}${v.shared?"*":""}</b>${bar(v.sc,c[2])}</td></tr>`).join("")}</tbody><tfoot><tr><th class="l">Total</th><td class="l"><b>${$f(INIT)}</b></td><td class="l"><b>${$f(p2Draft()+bridge1())}</b><small class="blk2">of ${$f(PHX.deep.usd)}</small></td><td class="l"><b>${$f(PHX.scale.usd)}</b></td></tr></tfoot></table></div>
+  body=`<div class="scroll"><table class="mpt csall"><thead><tr><th class="l">Channel</th><th class="l">Initial test<small class="blk2">allocated · incl. conditional search</small></th><th class="l">Validate &amp; expand<small class="blk2">default draft · only if opened</small></th><th class="l">Scale test<small class="blk2">up to · only if opened</small></th></tr></thead><tbody>${rows.map(([c,v])=>`<tr><th class="l"><span class="chn"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c[2]};margin-right:6px"></i>${c[1]}</span></th><td class="l"><b>${v.init?$f(v.init):"–"}</b>${bar(v.init,c[2])}</td><td class="l"><b>${$f(v.dr)}</b>${bar(v.dr,c[2])}</td><td class="l"><b>${$f(v.sc)}${v.shared?"*":""}</b>${bar(v.sc,c[2])}</td></tr>`).join("")}</tbody><tfoot><tr><th class="l">Total</th><td class="l"><b>${$f(INIT)}</b></td><td class="l"><b>${$f(p2Draft())}</b><small class="blk2">of ${$f(PHX.deep.usd)}</small></td><td class="l"><b>${$f(PHX.scale.usd)}</b></td></tr></tfoot></table></div>
   <p class="note" style="padding:8px 0 0">*TikTok and Google (Android) share one ${$f(P3[2].cap)} scale line; only the channel validated in period 2 gets it. The ${$f(PHX.res.usd)} reserve is not tied to a channel.</p>`}
  function csDet(CSEL){const c=CHL.find(x=>x[0]===CSEL),v=chSpend(CSEL),mk=CSEL==="meta"||CSEL==="asa";const mx=mk?Math.max(...MKS.map(m=>FC[m.code+"_"+CSEL].alloc)):1;
   body=`<div class="csph"><div class="${v.init?"":"off"}"><div class="k">Initial test · channel ceiling</div><div class="v" style="color:${v.init?c[2]:""}">${v.init?$f(v.init):"$0"}</div><div class="s">${mk?`${pctI(v.init)} of the ${$f(INIT)} initial test, by market:`:"Not in the initial test; opens only as a separate experiment in period 2."}</div>${mk?`<div class="csm">${MKS.map(m=>{const a=FC[m.code+"_"+CSEL].alloc;return`<div><span>${flag(m.code)} ${m.c}</span><span class="cb"><i style="width:${a/mx*100}%;background:${c[2]}"></i></span><b>${$f(a)}</b></div>`}).join("")}</div>`:""}</div>
-  <div><div class="k">Validate &amp; expand</div><div class="v" style="color:${c[2]}">${$f(v.dr)}</div><div class="s">${v.br?`Bridge ${$f(v.br)} (days 21–30, same daily budget while the initial cohort matures) + `:""}default draft: ${v.T} trials × ${v.cpt!=null?$2(v.cpt):"–"} cost per trial. New experiments open only if first results justify them; the channel needs its own question and measurement.</div></div>
+  <div><div class="k">Validate &amp; expand · only if opened</div><div class="v" style="color:${c[2]}">${$f(v.dr)}</div><div class="s">Default draft: ${v.T} trials × ${v.cpt!=null?$2(v.cpt):"–"} cost per trial. Opens only if first results justify a separate validation budget; the channel needs its own question and measurement.</div></div>
   <div><div class="k">Scale test · only if opened</div><div class="v" style="color:${c[2]}">up to ${$f(v.sc)}</div><div class="s">${v.shared?"Shared with "+(CSEL==="tt"?"Google (Android)":"TikTok")+": only the channel validated in period 2 gets it.":"Only where the economics repeated on a new cohort; starts from the last validated daily spend."}</div></div></div>`;return body}
  $("#chspend").innerHTML=`<h3 class="sm">Spend by channel</h3><div class="csb">${body}</div>`}
 
@@ -2308,8 +2407,7 @@ const RULES=[["Record breaks the cohort order (payers ≤ mature trials ≤ tria
  ["Tracking or payment-event problem flagged","measure","Pause, fix the event, mark the affected days","No new spend until fixed"],
  ["$500+ spent, no installs","delivery","Check delivery in the ad account, then MMP install postbacks","Hold new spend"],
  ["150+ installs, 0 trial starts","zerotr","Fire a sandbox trial first; if the event arrives, review onboarding and paywall","Hold new spend until checked"],
- ["Day 20: cost per trial misses the threshold even if half the trials paid (≥ 20 trials)","costchk","Stop the row now","Not carried through the bridge; allocation held"],
- ["Trials still inside the trial or reporting window","wait","Keep the row at its daily budget; no profitability call yet","Bridge: same daily budget until the read, charged to the next phase"],
+ ["Trials still inside the trial or reporting window","wait","Wait for the cohort to mature","None"],
  ["Matured, fewer than 40 trials or 5 payments","early","Extend to the sufficiency rule, then read again","Remaining sample × measured cost per trial, capped at the unspent allocation"],
  ["Enough data, paid CAC range includes the target","extend","Extend only if more data could change the call; otherwise hold","Same formula; nothing if the call is unlikely to move"],
  ["Enough data, decision threshold not set","nothr","Set the threshold before reading","No change"],
@@ -2321,11 +2419,11 @@ const RC={bad:"#ff6b7a",warn:"#ffd166",wait:"#93a4bd",ok:"#7cf5a6"};
 const RSTEPS=[
  {n:"Valid record?",ic:"log",c:"#7aa2ff",q:"Do the counts follow the cohort order: payers ≤ mature trials ≤ trials ≤ installs?",o:[["No",["invalid","Fix the record","Left out of all totals"]]]},
  {n:"Measurement OK?",ic:"shield",c:"#a78bfa",q:"Are events firing and is delivery working?",o:[["Tracking problem flagged",["measure","Pause and fix","No new spend"]],["$500+ spent, no installs",["delivery","Check ad account, then MMP","Hold spend"]],["150+ installs, 0 trials",["zerotr","Test the event, then the funnel","Hold spend"]]]},
- {n:"Mature?",ic:"cal",c:"#93a4bd",q:"Have the 7-day trial and the 3-day reporting lag passed? Ads keep running either way.",o:[["Not yet",["wait","Keep running, no call yet","Same daily budget (bridge)"]],["Not yet, but cost per trial already misses",["costchk","Stop the row on day 20","Allocation held"]]]},
+ {n:"Mature?",ic:"cal",c:"#93a4bd",q:"Have the 7-day trial and the 3-day reporting lag passed?",o:[["Not yet",["wait","Wait","No change"]]]},
  {n:"Enough sample?",ic:"split",c:"#ffd166",q:"At least 40 mature trials and 5 first payments in the row?",o:[["Not yet",["early","Extend, then read again","Missing trials × cost per trial, capped"]]]},
  {n:"Paid CAC vs threshold",ic:"target",c:"#55d6be",q:"Where does the paid CAC range sit against the threshold set before launch?",o:[["No threshold set",["nothr","Set it first","No change"]]]},
  {n:"Action",ic:"trend",c:"#7cf5a6",q:"The four possible calls once every check has passed:",o:[["Whole range below",["validate","Re-test on a new cohort","Period-2 draft"]],["Range crosses it",["extend","Extend only if it can change the call","Missing trials × cost, capped"]],["Above, fix written",["improve","One-variable test of the fix","Own test cap"]],["Above, no fix",["stop","Stop new spend","Held, not moved"]]]}];
-const STSTEP={invalid:0,measure:1,delivery:1,zerotr:1,collect:1,wait:2,costchk:2,early:3,small:3,nothr:4,extend:5,improve:5,validate:5,stop:5};
+const STSTEP={invalid:0,measure:1,delivery:1,zerotr:1,collect:1,wait:2,early:3,small:3,nothr:4,extend:5,improve:5,validate:5,stop:5};
 let RSEL=5,RHIT=null;
 function renderRules(){const st=RSTEPS[RSEL],ocol=k=>RC[{"st-bad":"bad","st-warn":"warn","st-wait":"wait","st-ok":"ok"}[ST[k].cls]];
  $("#rulesx").innerHTML=`<div class="rflow" role="group" aria-label="Decision steps">${RSTEPS.map((r,k)=>`<button class="rstep${RHIT===k?" hit":""}" data-rs="${k}" aria-pressed="${RSEL===k}" style="--rc:${r.c}"><span class="ri">${IC[r.ic]}</span><span class="rn">Step ${k+1}</span><b>${r.n}</b></button>`).join("")}</div>
@@ -2388,7 +2486,7 @@ $("#qsearch").oninput=e=>{QS=e.target.value.trim().toLowerCase();renderHeat()};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(a){e.preventDefault();goTo(a.dataset.jump)}});
 $("#drtoggle").addEventListener("click",()=>{const b=$("#drtoggle"),o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);b.textContent=o?"Hide sources and calculations":"Show sources and calculations";$("#drbody").hidden=!o;if(o){placeInd();renderPayback()}});
 function renderScenario(){renderPlanAll();renderDataInputs()}
-renderHero();renderPhases();renderFlow();renderSetup();renderMkt();renderChSpend();renderChannels();renderLtv();renderCreative();renderT2();renderDataMkt();renderHeat();renderTabs();renderScenario();setThumb();
+renderHero();renderPhases();renderFlow();renderWorked();renderSetup();renderMkt();renderChSpend();renderChannels();renderLtv();renderCreative();renderT2();renderDataMkt();renderHeat();renderTabs();renderScenario();setThumb();
 observe();onScroll();setTimeout(onScroll,60);
 addEventListener("resize",()=>{setThumb();placeInd()});
 
