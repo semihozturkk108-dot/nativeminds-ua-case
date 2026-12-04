@@ -1920,7 +1920,7 @@ function actGuide(){const s1=ACTT!=null,s2=anyData(),st=(on,ok)=>ok?"ok":on?"on"
  <div class="${st(s1,s2)}"><i>${s2?IC.check||"✓":"2"}</i><span><b>Enter each row's numbers</b>Press <em>Enter data</em> on a row · weekly, from the MMP and subscription records</span></div>
  <div class="${st(s1&&s2,false)}"><i>3</i><span><b>Read the status</b>Each row gets one call from the six checks</span></div></div>`}
  <p class="aln">${IC.split}<span>Linked to the plan: each row's trial target and allocation come from Plan / Assumptions. Forecast estimates never appear here, only what you enter. ${s2?`${DEMO?`<b class="gp">Example data, not results</b> · `:""}<button class="nm-link" data-clear="1">Clear entered data</button>`:`<button class="nm-link" data-demo="1">Fill with example data</button> to see it work.`}</span></p>`}
-const DEMOD={US_meta:[8400,4000,840,840,340],US_asa:[3600,1200,300,300,105],DE_meta:[7000,2000,280,280,70,0,1],DE_asa:[3000,750,150,150,30],JP_meta:[5600,1400,230,120,30],JP_asa:[2400,600,30,30,4],MX_meta:[7000,5000,900,900,330],MX_asa:[1200,480,95,0,null]};
+const DEMOD={US_meta:[8400,4000,840,840,340],US_asa:[3600,1200,300,300,105],DE_meta:[7000,2000,280,280,70,0,1],DE_asa:[3000,750,150,150,30],FR_meta:[1500,450,30,30,4],FR_asa:[600,0,0,null,null],MX_meta:[7000,5000,900,900,330],MX_asa:[1200,480,95,0,null]};
 const chipRow=items=>`<div class="phf">${items.map(([ic,t])=>`<span>${IC[ic]}${t}</span>`).join("")}</div>`;
 /* campaign structure: budgets follow the same market/channel inputs as the plan */
 let CAMPAIGN_MARKET=null, AUDIENCE_GATES_OPEN=false;
