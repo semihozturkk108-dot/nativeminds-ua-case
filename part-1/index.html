@@ -1923,7 +1923,7 @@ function actGuide(){const s1=ACTT!=null,s2=anyData(),st=(on,ok)=>ok?"ok":on?"on"
  return`${s2?"":`<div class="ast"><div class="${st(true,s1)}"><i>${s1?IC.check||"✓":"1"}</i><span><b>Set the decision threshold</b>${s1?`US ${$2(ACTT)} · DE / FR ${$2(actT(MX.DE))} · MX ${$2(actT(MX.MX))} paid CAC, fixed before launch`:`<button class="nm-link" data-acttm="1">Use the model's ${$2(target(MKS[0],SC))}</button> or type your own above`}</span></div>
  <div class="${st(s1,s2)}"><i>${s2?IC.check||"✓":"2"}</i><span><b>Enter each row's numbers</b>Press <em>Enter data</em> on a row · weekly, from the MMP and subscription records</span></div>
  <div class="${st(s1&&s2,false)}"><i>3</i><span><b>Read the status</b>Each row gets one call from the six checks</span></div></div>`}
- <p class="aln">${IC.split}<span>Linked to the plan: each row's trial target and allocation come from Plan / Assumptions. Forecast estimates never appear here, only what you enter. ${s2?`${DEMO?`<b class="gp">Example data, not results</b> · `:""}<button class="nm-link" data-clear="1">Clear entered data</button>`:`<button class="nm-link" data-demo="1">Fill with example data</button> to see it work.`}</span></p>`}
+ <p class="aln">${IC.split}<span>Linked to the plan: each row's trial target and allocation come from Plan / Assumptions. Forecast estimates never appear here, only what you enter. Ctrl+Z undoes the last change. ${s2?`${DEMO?`<b class="gp">Example data, not results</b> · `:""}<button class="nm-link" data-clear="1">Clear entered data</button>`:`<button class="nm-link" data-demo="1">Fill with example data</button> to see it work.`}</span></p>`}
 const DEMOD={US_meta:[8400,4000,840,840,340],US_asa:[3600,1200,300,300,105],DE_meta:[7000,2000,280,280,70,0,1],DE_asa:[3000,750,150,150,30],FR_meta:[1500,450,30,30,4],FR_asa:[600,0,0,null,null],MX_meta:[7000,5000,900,900,330],MX_asa:[1200,480,95,0,null]};
 const chipRow=items=>`<div class="phf">${items.map(([ic,t])=>`<span>${IC[ic]}${t}</span>`).join("")}</div>`;
 /* campaign structure: budgets follow the same market/channel inputs as the plan */
@@ -2031,6 +2031,12 @@ function renderPanel(){const p=PH[PSEL],d=$("#phd");d.style.setProperty("--pc",P
  $$("#phx .vt2 [data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===VIEW));syncPhase();
  const wd=$("#pt-0 .wd");if(wd){const s=fcPhase();wd.textContent=`Days 1–${s.lastDay} · read ~day ${s.readDay}`}
  if(FLASH.size)setTimeout(()=>{FLASH.clear();$$("#phx .flash3").forEach(r=>r.classList.remove("flash3"))},1600)}
+/* undo for the Actual view: Ctrl+Z (Cmd+Z) restores the state before the last committed entry */
+const UNDOA=[];
+function snapA(){UNDOA.push(JSON.stringify({m:MEAS,a:ACTT,d:DEMO}));if(UNDOA.length>60)UNDOA.shift()}
+document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.shiftKey||e.key.toLowerCase()!=="z"||VIEW!=="actual"||!UNDOA.length)return;
+ const el=e.target;if(el&&el.matches&&el.matches("input[type=number],input[type=text],textarea")){const c=el.dataset&&el.dataset.c?MEAS[el.dataset.c][el.dataset.f]:el.id==="actt"?ACTT:undefined;const cur=el.value===""?null:parseFloat(el.value);if(c===undefined||cur!==(c==null?null:c))return}
+ e.preventDefault();const o=JSON.parse(UNDOA.pop());MEAS=Object.assign(EMPTY(),o.m);ACTT=o.a;DEMO=o.d;store.set("fluenta.p1.meas.v4",MEAS);store.set("fluenta.p1.actt",ACTT);store.set("fluenta.p1.demo",DEMO);const id=el&&el.id;renderPlanAll();refocus(id)});
 function refocus(id){if(!id)return;const el=document.getElementById(id);if(el){el.focus();if(el.type==="number"){const v=el.value;el.value="";el.value=v}}}
 $("#phx").addEventListener("toggle",e=>{if(e.target.id==="audience-gates")AUDIENCE_GATES_OPEN=e.target.open},true);
 $("#phx").addEventListener("click",e=>{
@@ -2044,14 +2050,14 @@ $("#phx").addEventListener("click",e=>{
  const r=e.target.closest("[data-row]");if(r){const id=r.dataset.row;ROWS.has(id)?ROWS.delete(id):ROWS.add(id);renderPanel();const f=$(`#phx [data-row="${id}"]`);if(f)f.focus();return}
  const s=e.target.closest("[data-sp]");if(s){const id=s.dataset.sp;SPOP=SPOP===id?null:id;renderPanel();const f=$(`#phx [data-sp="${id}"]`);if(f)f.focus();return}
  const bx=e.target.closest("[data-bx]");if(bx){const id=bx.dataset.bx;BX=BX===id?null:id;renderPanel();const f=$(`#phx [data-bx="${id}"]`);if(f)f.focus();return}
- const cl=e.target.closest("[data-clear]");if(cl){MEAS=EMPTY();DEMO=false;store.set("fluenta.p1.demo",false);store.set("fluenta.p1.meas.v4",MEAS);renderPlanAll();return}
- const am=e.target.closest("[data-acttm]");if(am){ACTT=Math.round(target(MKS[0],SC)*100)/100;store.set("fluenta.p1.actt",ACTT);renderPanel();return}
- const dm=e.target.closest("[data-demo]");if(dm){MEAS=EMPTY();Object.entries(DEMOD).forEach(([id,v])=>{if(!MEAS[id])return;["spend","inst","tr","mat","pay"].forEach((k,i)=>MEAS[id][k]=v[i]==null?null:v[i]);MEAS[id].hyp=!!v[6]});if(ACTT==null){ACTT=Math.round(target(MKS[0],SC)*100)/100;store.set("fluenta.p1.actt",ACTT)}DEMO=true;store.set("fluenta.p1.demo",true);store.set("fluenta.p1.meas.v4",MEAS);renderPlanAll()}});
+ const cl=e.target.closest("[data-clear]");if(cl){snapA();MEAS=EMPTY();DEMO=false;store.set("fluenta.p1.demo",false);store.set("fluenta.p1.meas.v4",MEAS);renderPlanAll();return}
+ const am=e.target.closest("[data-acttm]");if(am){snapA();ACTT=Math.round(target(MKS[0],SC)*100)/100;store.set("fluenta.p1.actt",ACTT);renderPanel();return}
+ const dm=e.target.closest("[data-demo]");if(dm){snapA();MEAS=EMPTY();Object.entries(DEMOD).forEach(([id,v])=>{if(!MEAS[id])return;["spend","inst","tr","mat","pay"].forEach((k,i)=>MEAS[id][k]=v[i]==null?null:v[i]);MEAS[id].hyp=!!v[6]});if(ACTT==null){ACTT=Math.round(target(MKS[0],SC)*100)/100;store.set("fluenta.p1.actt",ACTT)}DEMO=true;store.set("fluenta.p1.demo",true);store.set("fluenta.p1.meas.v4",MEAS);renderPlanAll()}});
 $("#phx").addEventListener("keydown",e=>{const c=e.target.closest("[role=tab]");if(!c||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"))return;e.preventDefault();PSEL=(PSEL+(e.key==="ArrowRight"?1:-1)+PH.length)%PH.length;SPOP=null;BX=null;renderPanel();$(`#phx [data-ph="${PSEL}"]`).focus()});
-$("#phx").addEventListener("change",e=>{if(e.target.id==="actt"){const v=parseFloat(e.target.value);ACTT=isFinite(v)&&v>0?v:null;store.set("fluenta.p1.actt",ACTT);renderPanel();const f=$("#actt");if(f)f.focus();return}
+$("#phx").addEventListener("change",e=>{if(e.target.id==="actt"){snapA();const v=parseFloat(e.target.value);ACTT=isFinite(v)&&v>0?v:null;store.set("fluenta.p1.actt",ACTT);renderPanel();const f=$("#actt");if(f)f.focus();return}
  const p2=e.target.closest("[data-p2]");if(p2){P2S[+p2.dataset.p2].src=p2.value;store.set("fluenta.p1.p2.v2",P2S);renderPanel();renderChSpend();$(`#phx [data-p2="${p2.dataset.p2}"]`).focus();return}
  const p2t=e.target.closest("[data-p2t]");if(p2t){const n=parseFloat(p2t.value);P2S[+p2t.dataset.p2t].T=isFinite(n)&&n>=0?n:P2T[+p2t.dataset.p2t];store.set("fluenta.p1.p2.v2",P2S);renderPanel();renderChSpend();$(`#phx [data-p2t="${p2t.dataset.p2t}"]`).focus();return}
- const t=e.target.closest("[data-c]");if(!t)return;const d=MEAS[t.dataset.c],f=t.dataset.f;
+ const t=e.target.closest("[data-c]");if(!t)return;snapA();const d=MEAS[t.dataset.c],f=t.dataset.f;
  if(t.type==="checkbox")d[f]=t.checked;else{const n=t.value===""?null:parseFloat(t.value);d[f]=n==null||!isFinite(n)||n<0?null:n}
  store.set("fluenta.p1.meas.v4",MEAS);const id=t.id;renderPlanAll();refocus(id)});
 /* ---- assumptions side panel: the single source for targets, allocations, durations and funnel inputs ---- */
