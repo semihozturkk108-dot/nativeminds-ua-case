@@ -538,15 +538,6 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 0;border-top:1px solid v
 <div class="divider"></div>
 <section class="chap" id="budget">
  <div class="ch-h"><span class="num">4</span><div><div class="k">Budget plan</div><h2 id="budH"></h2><p class="sw" id="budlead"></p></div></div>
- <div class="mb">
-  <div class="card">
-   <div class="bud-h"><span style="font-size:15px;font-weight:700">Monthly budget <small class="na" style="font-weight:400">· a scenario, nothing is changed in the ad accounts</small></span><span id="budWrap"><button class="bud-v" id="bval">$50,000</button></span></div>
-   <div class="bsl-w"><div class="bceil" id="bceil" hidden><span></span></div><input type="range" id="bslider" min="10000" max="150000" step="1000" value="50000" aria-label="Monthly budget" aria-describedby="bceilNote"></div>
-   <div class="ticks"><span>$10K</span><span>$50K</span><span>$100K</span><span>$150K</span></div>
-   <p class="bceil-n" id="bceilNote"></p>
-   <div class="presets" id="presets"></div>
-  </div>
- </div>
  <details class="projd mb"><summary>Historical-rate scenario · what last quarter's rates would return ▸</summary><div class="card" style="margin-top:8px"><div class="proj" id="proj"></div></div></details>
  <div id="diff"></div>
  <div class="card">
@@ -1256,21 +1247,9 @@ $("#insAll").addEventListener("click",()=>{S.insAll=!S.insAll;renderInsights()})
 $("#ins-list").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){openCamp(o.dataset.open);return}const b=e.target.closest(".hd");if(!b)return;const a=b.closest(".ins"),t=a.dataset.t,on=!a.classList.contains("open");a.classList.toggle("open",on);b.setAttribute("aria-expanded",on);on?S.openIns.add(t):S.openIns.delete(t)});
 
 /* ---------- 4 budget plan ---------- */
-const sl=$("#bslider");let raf=0,slow=0;
-function setBudget(v,src){const err=checkParam("monthlyBudget",v);if(err)return toast("Budget: "+err);v=Math.round(v);S.cfg.monthlyBudget=v;sl.value=Math.min(150000,Math.max(10000,v));$("#bval").textContent=usd(v);cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{replan();if(src!=="slide")toast(`Budget scenario set to <b>${usd(v)}</b> a month.`)})}
-sl.addEventListener("input",()=>setBudget(+sl.value,"slide"));
-$("#budWrap").addEventListener("click",e=>{if(!e.target.closest("#bval"))return;const w=$("#budWrap");w.innerHTML=`<input class="bud-in" id="bin" type="number" min="1" step="1" value="${S.cfg.monthlyBudget}" aria-label="Monthly budget in dollars">`;const i=$("#bin");i.focus();i.select();
- let fin=false;const done=ok=>{if(fin)return;fin=true;const v=parseFloat(i.value);w.innerHTML=`<button class="bud-v" id="bval">${usd(S.cfg.monthlyBudget)}</button>`;if(ok&&isFinite(v))setBudget(v);$("#bval").focus()};
- i.addEventListener("keydown",k=>{if(k.key==="Enter")done(true);if(k.key==="Escape"){k.stopPropagation();done(false)}});i.addEventListener("blur",()=>done(true))});
+const sl={value:0};let slow=0;/* budget is fixed at the brief's $50K; no slider */
 function renderBudget(){const {P,A}=S,cfg=S.cfg,past=A.all.monthly;
- $("#bval").textContent=usd(P.B);
- $("#presets").innerHTML=[[30000,"$30K"],[50000,"$50K · brief"],[75000,"$75K"],[Math.round(past/1000)*1000,`Last quarter's pace · ${usdK(past)}`]].map(p=>`<button class="fpill" data-b="${p[0]}" aria-pressed="${Math.abs(P.B-p[0])<1}">${p[1]}</button>`).join("");
  $("#budH").textContent=`${P.held>0.5?`${usdK(P.used)} of ${usdK(P.B)}`:`All ${usdK(P.B)}`} a month placed in ${P.rows.filter(r=>r.alloc>0).length} lines${P.held>0.5?`; ${usdK(P.held)} held`:""}.`;
- /* evidence ceiling: marker on the slider + one line saying why the table stops changing */
- const cl=P.ceiling,mk=$("#bceil"),cn=$("#bceilNote"),over=cl!=null&&P.B>cl+0.5;
- if(cl!=null&&cl>=10000&&cl<=150000){const f=(cl-10000)/140000;mk.hidden=false;mk.style.left=`calc(10px + ${f} * (100% - 20px))`;mk.classList.toggle("flip",f>0.7);mk.firstChild.textContent=`Evidence ceiling · ${usdK(cl)}`}else mk.hidden=true;
- cn.classList.toggle("over",over);
- cn.innerHTML=cl==null?"":over?`Above <b>${usd(cl)}</b> no line with enough evidence has room left, so the table stops changing. The extra <b>${usd(P.B-P.used)}</b> is held until a line earns more evidence.`:`Lines with enough evidence can take up to <b>${usd(cl)}</b> a month (each at its past pace); money above that is held.`;
  $("#budlead").textContent="Funded: complete, mature lines at or above the example target, best D30 ROAS first, each up to its past pace. Select a line for its evidence.";
  const fund=P.rows.filter(r=>r.alloc>0&&r.c.roas30!=null),pros=fund.filter(r=>r.cls==="prospect"),prRev=pros.reduce((s,r)=>s+r.alloc*r.c.roas30,0),prSp=pros.reduce((s,r)=>s+r.alloc,0);
  $("#proj").innerHTML=`<div><div class="l">Historical-rate scenario · prospecting</div><span class="v" style="color:var(--accent)">${usdK(prRev)}</span><div class="na" style="font-size:11.5px">attributed D30 revenue a month · downside −${Math.round(cfg.downside*100)}%: ${usdK(prRev*(1-cfg.downside))}</div></div><div class="nt">New prospecting spend × last quarter's D30 ROAS (${prSp?$2(prRev/prSp):"–"}). Reported, not added (incremental) revenue; brand &amp; retargeting left out.</div>`;
@@ -1296,7 +1275,7 @@ function renderDiff(){const b=S.base,ch=cfgDiff();if(!b||!ch.length){$("#diff").
  ${L.length?`<div class="tw" style="max-height:260px"><table><thead><tr><th class="l">Campaign</th><th>Before</th><th>Now</th><th class="l">Action</th><th class="l">Evidence</th><th class="l">Why now</th></tr></thead><tbody>${L.map(r=>{const o=b.rows[r.name]||{alloc:0,action:"–",status:"–"};return`<tr class="click" tabindex="0" data-n="${esc(r.name)}"><td class="l">${esc(nice(r.name))}</td><td>${usd(o.alloc)}</td><td><b>${usd(r.alloc)}</b></td><td class="l">${o.action===r.action?chip(r.action):`${esc(o.action)} → ${chip(r.action)}`}</td><td class="l">${o.status===r.ev.status?chip(r.ev.status):`${esc(o.status)} → ${chip(r.ev.status)}`}</td><td class="l why1">${esc(r.reason)}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="na" style="font-size:12.5px">No budget line or evidence status changed with these settings.</p>`}</div>`}
 document.addEventListener("click",e=>{if(e.target.id==="resetBase"){S.cfg=Object.assign({},S.base.cfg);S.ov=Object.assign({},S.base.ov);S.cache.clear();sl.value=Math.min(150000,Math.max(10000,S.cfg.monthlyBudget));rerun("Back to the base plan.")}});
 $("#diff").addEventListener("click",e=>{const r=e.target.closest("tr[data-n]");if(r)openCamp(r.dataset.n)});
-$("#presets").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b)setBudget(+b.dataset.b)});
+
 $("#planF").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){S.planQ=b.dataset.q;renderBudget()}});
 $("#planT").addEventListener("click",e=>{const q=e.target.closest("[data-q]");if(q){S.planQ="all";renderBudget();return}const r=e.target.closest("tr[data-n]");if(r)openCamp(r.dataset.n)});
 $("#allocBars").addEventListener("click",e=>{const r=e.target.closest("[data-n]");if(r)openCamp(r.dataset.n)});
@@ -1403,7 +1382,7 @@ $("#drawer").addEventListener("click",e=>{if(e.target.closest("[data-x]")){close
  if(e.target.id==="asofReset"){S.cfg.asOf=null;rerun("As-of date set back to the inferred value.")}});
 
 /* one place for data settings, planning parameters, classification and definitions */
-const PKEYS=["targetD30Roas","nearTarget","nearBand","minCompleteness","minMatureDays","minMatureInstalls","minMatureSpend","trendDrop","scaleStep","testBudget","demandShare","demandMaxShare","monthlyBudget"];
+const PKEYS=["targetD30Roas","nearTarget","nearBand","minCompleteness","minMatureDays","minMatureInstalls","minMatureSpend","trendDrop","scaleStep","testBudget","demandShare","demandMaxShare"];
 function openSettings(tab="data",keep){const st=$("#drawer").scrollTop,c=S.cfg,D=S.D,T=[["data","Data"],["plan","Planning parameters"],["class","Classification"],["defs","Definitions"]];
  let body="";
  if(tab==="data")body=`<p class="na" style="font-size:13px">These change how the file is read. Every section recalculates and the budget plan shows what changed.</p>
