@@ -520,7 +520,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 0;border-top:1px solid v
  <div class="ch-h"><span class="num">2</span><div><div class="k">Channel performance</div><h2 id="c2h"></h2><p class="sw" id="c2s"></p></div></div>
  <div class="card">
   <div class="card-t"><nav class="crumb" id="crumb" aria-label="Scope"></nav><span class="grow"></span>
-   <div class="mtoggle" id="view" role="group" aria-label="View"><button data-v="table" aria-pressed="true">Table</button><button data-v="rank" aria-pressed="false">Ranking</button><button data-v="map" aria-pressed="false">Cost vs return</button><button data-v="funnel" aria-pressed="false">By funnel</button></div></div>
+   <div class="mtoggle" id="view" role="group" aria-label="View"><button data-v="table" aria-pressed="true">Table</button><button data-v="rank" aria-pressed="false">Ranking</button><button data-v="funnel" aria-pressed="false">By funnel</button></div></div>
   <div class="pills mb" id="rankF"></div>
   <div id="pTable"><div class="tw" id="chWrap"><table id="chT"></table></div><div class="tw" id="campWrap" hidden><table id="campT"></table></div></div>
   <div id="pChart" class="chart" hidden><div class="mtoggle mb" id="metric" role="group" aria-label="Metric"></div><div id="rankBox"></div></div>
@@ -1187,8 +1187,8 @@ function renderPerf(){const {A}=S;
  $("#c2s").textContent=new Set(S.D.recs.map(x=>x.win)).size>1?"Each network counts with its own attribution window, so channel ranking is directional.":"";
  const camp=S.openCamp&&A.camps.find(c=>c.name===S.openCamp&&(!S.ch||c.channel===S.ch));
  $("#crumb").innerHTML=`<button data-crumb="all"${!S.ch?' class="cur" aria-current="true"':""}>All channels</button>${S.ch?`<span class="sep">›</span><button data-crumb="ch"${camp?"":' class="cur" aria-current="true"'}>${esc(S.ch)}</button>`:""}${camp?`<span class="sep">›</span><span class="cur">${esc(nice(camp.name))} · adsets</span>`:""}`;
- $("#rankF").innerHTML=S.view==="rank"||S.view==="map"?`<label class="switch"><input type="checkbox" id="showDem" ${S.showDem?"checked":""}> Show brand &amp; retargeting</label>`:"";
- $("#pTable").hidden=S.view!=="table";$("#pChart").hidden=!(S.view==="rank"||S.view==="map");$("#pFunnel").hidden=S.view!=="funnel";$("#metric").hidden=S.view!=="rank";
+ $("#rankF").innerHTML="";
+ $("#pTable").hidden=S.view!=="table";$("#pChart").hidden=!(S.view==="rank"||S.view==="map");$("#pFunnel").hidden=S.view!=="funnel";$("#metric").hidden=true;
  if(S.view==="table"){$("#chWrap").hidden=!!S.ch;$("#campWrap").hidden=!S.ch;if(!S.ch)renderChannels();else renderCamp()}
  else if(S.view==="rank")renderRank();else if(S.view==="map")renderMap();else renderFunnel();
  $("#perflead").innerHTML=`<span>${S.view==="table"?(S.ch?"Select a campaign to show its adsets; ↗ opens its full evidence.":"Select a channel to see its campaigns."):S.view==="funnel"?"Funnel stage = our reading of each campaign name within its channel (rules in Method). Bottom-funnel revenue is attributed, not incremental.":"Uses the scope above; select a campaign for its evidence."}${S.compAll?" D30 data is complete for every channel.":" D30 completeness = share of mature spend with usable D30 revenue."}</span>`}
@@ -1211,12 +1211,12 @@ $("#campT").addEventListener("click",e=>{const o=e.target.closest("[data-open]")
  const r=e.target.closest("tr[data-cn]");if(r){S.openCamp=S.openCamp===r.dataset.cn?null:r.dataset.cn;renderPerf();const f=$(`#campT tr[data-cn="${CSS.escape(r.dataset.cn)}"]`);if(f)f.focus()}});
 $("#campT").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const t=e.target;if(t.matches("th[data-k],tr[data-cn]")){e.preventDefault();t.click()}});
 const scoped=()=>S.A.camps.filter(c=>(!S.ch||c.channel===S.ch)&&(S.showDem||!c.demand));
-function renderRank(){const m=MET[S.metric],L=scoped().filter(c=>m.f(c)!=null).sort((a,b)=>m.hi?m.f(b)-m.f(a):m.f(a)-m.f(b));
+function renderRank(){const m=MET.roas30,L=S.A.camps.filter(c=>(!S.ch||c.channel===S.ch)&&!c.demand).filter(c=>m.f(c)!=null).sort((a,b)=>m.hi?m.f(b)-m.f(a):m.f(a)-m.f(b));
  if(!L.length){$("#rankBox").innerHTML='<p class="na">No campaign in this scope has this metric.</p>';return}
- const raw=Math.max(...L.map(m.f),S.metric==="roas30"?S.cfg.targetD30Roas:0)||1,st=niceStep(raw/4),mx=Math.ceil(raw/st-1e-9)*st,ticks=[];for(let v=0;v<=mx+st/2;v+=st)ticks.push(v);const tg=S.metric==="roas30"?S.cfg.targetD30Roas:null;
+ const raw=Math.max(...L.map(m.f),S.cfg.targetD30Roas)||1,st=niceStep(raw/4),mx=Math.ceil(raw/st-1e-9)*st,ticks=[];for(let v=0;v<=mx+st/2;v+=st)ticks.push(v);const tg=S.cfg.targetD30Roas;
  $("#rankBox").innerHTML=`<div class="rank" role="list">${L.map(c=>{const v=m.f(c),pr=S.PR[c.name];return`<div class="rrow" role="listitem" tabindex="0" data-n="${esc(c.name)}"><span class="lb" title="${esc(c.name)}">${cdot(c.channel)}${esc(nice(c.name))}</span><span class="rtrack"><span class="rfill" style="width:${(v/mx*100).toFixed(2)}%;background:${chCol(c.channel)}"></span>${tg!=null?`<span class="tline" style="left:${(tg/mx*100).toFixed(2)}%"></span>`:""}</span><span class="rval">${m.fmt(v)}</span><span class="ch">${chip(pr.action)}</span></div>`}).join("")}</div>
  <div class="axisrow" aria-hidden="true"><span></span><span class="ax">${ticks.map(v=>`<span style="left:${v/mx*100}%">${m.fmt(v)}</span>`).join("")}</span><span></span><span class="ch"></span></div>
- <div class="legend"><span><b>Reported-attribution scenario</b> · each network's own window</span>${Object.keys(CHC).map(ch=>`<span>${cdot(ch)}${esc(ch)}</span>`).join("")}${tg!=null?`<span><span style="display:inline-block;width:14px;border-top:2px dashed rgba(255,255,255,.6)"></span>Example target $${tg.toFixed(2)}</span>`:""}</div>`}
+ <div class="legend"><span>D30 ROAS · prospecting campaigns · each network's own attribution window</span>${Object.keys(CHC).map(ch=>`<span>${cdot(ch)}${esc(ch)}</span>`).join("")}${tg!=null?`<span><span style="display:inline-block;width:14px;border-top:2px dashed rgba(255,255,255,.6)"></span>Example target $${tg.toFixed(2)}</span>`:""}</div>`}
 $("#rankBox").addEventListener("click",e=>{const r=e.target.closest("[data-n]");if(r)openCamp(r.dataset.n)});
 $("#rankBox").addEventListener("keydown",e=>{const r=e.target.closest("[data-n]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCamp(r.dataset.n)}});
 const SHAPES=["circle","square","triangle","diamond"];
