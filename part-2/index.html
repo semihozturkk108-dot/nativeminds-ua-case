@@ -482,7 +482,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 0;border-top:1px solid v
 <body>
 <header><div class="hdr">
  <div class="brand"><span class="lg" aria-hidden="true">◆</span>UA Performance Dashboard</div>
- <nav class="secs" aria-label="Sections"><a href="#answer" data-s="answer">Overview</a><a href="#ch1" data-s="ch1">Data quality</a><a href="#perf" data-s="perf">Performance</a><a href="#ch4" data-s="ch4">Findings</a><a href="#budget" data-s="budget">Budget plan</a><a href="#ch6" data-s="ch6">Sensitivity</a><a href="#ch7" data-s="ch7">30 / 60 / 90</a><a href="#method" data-s="method" class="ax2">Method</a></nav>
+ <nav class="secs" aria-label="Sections"><a href="#answer" data-s="answer">Overview</a><a href="#ch1" data-s="ch1">Data quality</a><a href="#perf" data-s="perf">Performance</a><a href="#ch4" data-s="ch4">Findings</a><a href="#budget" data-s="budget">Budget plan</a><a href="#ch7" data-s="ch7">30 / 60 / 90</a><a href="#method" data-s="method" class="ax2">Method</a></nav>
  <div class="hdr-r">
   <button class="btn btn-s" id="setBtn" title="Data settings, planning parameters, classification and definitions">⚙ Settings</button>
   <button class="btn btn-s" id="presentBtn" title="Full-screen sections; ← → or PgUp / PgDn to move">▶ Present</button>
@@ -550,22 +550,8 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 0;border-top:1px solid v
 </section>
 
 <div class="divider"></div>
-<section class="chap" id="ch6">
- <div class="ch-h"><span class="num">5</span><div><div class="k">Sensitivity analysis</div><h2 id="c6h"></h2><p class="sw" id="c6s"></p></div></div>
- <div class="card">
-  <div id="movers" class="movers"></div>
-  <details class="sensd"><summary>All settings · which setting changes which line ▸</summary>
-  <div class="card-t" style="margin-top:12px"><span class="grow"></span><div class="mtoggle" id="sensP" role="group" aria-label="Setting to vary"></div></div>
-  <p id="sensS" style="color:var(--text2);font-size:13.5px;margin:0 0 12px;max-width:900px"></p>
-  <div class="tw"><table id="sensT" class="sens"></table></div>
-  <button class="lnk" id="sensAll" style="margin-top:8px"></button>
-  <div id="tiers" class="needs"></div></details>
- </div>
-</section>
-
-<div class="divider"></div>
 <section class="chap" id="ch7">
- <div class="ch-h"><span class="num">6</span><div><div class="k">30 / 60 / 90-day review</div><h2>Checkpoints for funded lines, retest rules for the rest</h2><p class="sw">Future reads: thresholds to watch, not results. The same rules feed the campaign detail and the budget export.</p></div></div>
+ <div class="ch-h"><span class="num">5</span><div><div class="k">30 / 60 / 90-day review</div><h2>Checkpoints for funded lines, retest rules for the rest</h2><p class="sw">Future reads: thresholds to watch, not results. The same rules feed the campaign detail and the budget export.</p></div></div>
  <div class="card"><div class="card-t"><div class="mtoggle" id="cpTabs" role="group" aria-label="Checkpoint"><button data-cp="d30" aria-pressed="true">Day 30</button><button data-cp="d60" aria-pressed="false">Day 60</button><button data-cp="d90" aria-pressed="false">Day 90</button></div></div><div id="cpRule" class="cprule"></div><div class="tw"><table id="rpT"></table></div><div class="card-t" style="margin:16px 0 8px">Lines at $0 or stopped <small>what reopens each one</small></div><p class="rzc" id="rzC"></p><div class="tw"><table id="rzT"></table></div></div>
 </section>
 
@@ -1085,7 +1071,7 @@ $("#dlAudit").addEventListener("click",()=>{if(S.failed)return toast("Load a wor
 $("#dlPlan").addEventListener("click",()=>{if(S.failed)return toast("Load a working file first.");exportText(`budget-plan_${stem()}.csv`,planCSV(S.D,S.P,S.cfg,S.name,VER))});
 
 /* ---------- nav + present mode ---------- */
-const CH=["answer","ch1","perf","ch4","budget","ch6","ch7"];let PI=0,PLOCK=0;
+const CH=["answer","ch1","perf","ch4","budget","ch7"];let PI=0,PLOCK=0;
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$$("nav.secs a").forEach(a=>a.classList.toggle("on",a.dataset.s===en.target.id));const i=CH.indexOf(en.target.id);if(i>=0&&Date.now()>PLOCK){PI=i;ptitle()}}}),{rootMargin:"-40% 0px -55% 0px"});
 [...CH,"method"].forEach(id=>io.observe(document.getElementById(id)));
 $$("nav.secs a").forEach(a=>a.addEventListener("click",e=>{const el=document.getElementById(a.dataset.s);if(!el)return;e.preventDefault();scrollTo({top:el.getBoundingClientRect().top+scrollY-64,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});a.blur()}));
@@ -1247,7 +1233,7 @@ $("#insAll").addEventListener("click",()=>{S.insAll=!S.insAll;renderInsights()})
 $("#ins-list").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){openCamp(o.dataset.open);return}const b=e.target.closest(".hd");if(!b)return;const a=b.closest(".ins"),t=a.dataset.t,on=!a.classList.contains("open");a.classList.toggle("open",on);b.setAttribute("aria-expanded",on);on?S.openIns.add(t):S.openIns.delete(t)});
 
 /* ---------- 4 budget plan ---------- */
-const sl={value:0};let slow=0;/* budget is fixed at the brief's $50K; no slider */
+const sl={value:0};/* budget is fixed at the brief's $50K; no slider */
 function renderBudget(){const {P,A}=S,cfg=S.cfg,past=A.all.monthly;
  $("#budH").textContent=`${P.held>0.5?`${usdK(P.used)} of ${usdK(P.B)}`:`All ${usdK(P.B)}`} a month placed in ${P.rows.filter(r=>r.alloc>0).length} lines${P.held>0.5?`; ${usdK(P.held)} held`:""}.`;
  $("#budlead").textContent="Funded: complete, mature lines at or above the example target, best D30 ROAS first, each up to its past pace. Select a line for its evidence.";
@@ -1263,7 +1249,7 @@ function renderBudget(){const {P,A}=S,cfg=S.cfg,past=A.all.monthly;
  $("#planT").innerHTML=PF.length?`<thead><tr><th class="l">Campaign</th><th>Past pace / mo</th><th>Proposed / mo</th><th class="l">Budget action</th><th class="l">Evidence</th><th class="l">Why</th></tr></thead><tbody>${PF.map(r=>`<tr class="click" tabindex="0" data-n="${esc(r.name)}"><td class="l"><span class="nm" title="${esc(r.name)}">${cdot(r.channel)}${esc(nice(r.name))}</span></td><td>${usd(r.hist)}</td><td><b>${usd(r.alloc)}</b><br>${dl(r)}</td><td class="l">${chip(r.action)}</td><td class="l">${chip(r.ev.status)}</td><td class="l why1"><span class="whyt" title="${esc(r.reason+(r.alloc===0?" "+r.reopen.text:""))}">${esc(whyTag(r.reason))}</span></td></tr>`).join("")}</tbody><tfoot><tr><td class="l">Total${S.planQ!=="all"?" · "+esc(Q[1]):""}</td><td>${usd(PF.reduce((s,r)=>s+r.hist,0))}</td><td>${usd(PF.reduce((s,r)=>s+r.alloc,0))}</td><td class="l" colspan="3" style="font-weight:400;color:var(--muted)">${S.planQ==="all"?`Allocated ${usd(P.used)} + held ${usd(P.held)} = ${usd(P.B)}`:""}</td></tr></tfoot>`:`<tbody><tr><td class="l na" style="padding:16px">No line matches “${esc(Q[1])}” in this plan. <button class="lnk" data-q="all">Clear filter</button></td></tr></tbody>`;
  const mx=Math.max(...P.rows.map(r=>Math.max(r.hist,r.alloc)),1);
  $("#allocBars").innerHTML=PF.map(r=>`<div class="brow" tabindex="0" data-n="${esc(r.name)}"><span class="lb" style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.name)}">${cdot(r.channel)}${esc(nice(r.name))}</span><span class="btrk"><span class="t" style="height:12px;position:relative"><span class="f ghost" style="display:block;position:absolute;inset:0 auto 0 0;width:${(r.hist/mx*100).toFixed(1)}%;background:${chCol(r.channel)}"></span><span class="f" style="display:block;position:absolute;inset:0 auto 0 0;width:${(r.alloc/mx*100).toFixed(1)}%;background:${chCol(r.channel)}"></span></span></span><span class="v"><b>${r.alloc?usdK(r.alloc):"$0"}</b><br><span style="font-size:11px">${esc(r.action)}</span></span></div>`).join("")+`<div class="legend" style="grid-column:1/-1"><span>Faint bar = past pace · solid bar = proposed</span></div>`;
- clearTimeout(slow);slow=setTimeout(()=>{renderSens()},180)}
+}
 /* plan changes vs the base plan for this file */
 const tol=r=>Math.max(S.cfg.roundTo*2,0.02*Math.max(r.alloc||0,0));
 const cfgDiff=()=>{const b=S.base;if(!b)return[];const k=Object.keys(S.cfg).filter(k=>typeof S.cfg[k]!=="object"&&S.cfg[k]!==b.cfg[k]);if(JSON.stringify(S.ov)!==JSON.stringify(b.ov))k.push("classification");return k};
@@ -1283,42 +1269,7 @@ $("#monthTabs").addEventListener("click",e=>{const b=e.target.closest("[data-mo]
 $("#bview").addEventListener("click",e=>{const b=e.target.closest("[data-bv]");if(!b)return;S.bview=b.dataset.bv;$$("#bview button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderBudget()});
 ["#planT","#allocBars","#diff"].forEach(id=>$(id).addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-n]")){e.preventDefault();e.target.click()}}));
 
-/* ---------- 5 sensitivity: which setting changes which line ---------- */
-const SENS={targetD30Roas:{l:"Example target",v:[.4,.45,.5,.55,.6],f:v=>"$"+v.toFixed(2)},minCompleteness:{l:"Completeness guard",v:[.7,.8,.9,.95],f:v=>Math.round(v*100)+"%"},trendDrop:{l:"Worsening trigger",v:[.05,.1,.15,.2,.25],f:v=>Math.round(v*100)+"%"},demandShare:{l:"Brand & retargeting kept",v:[.25,.5,.75,1],f:v=>Math.round(v*100)+"% of past"},
- signPolicy:{l:"Sign correction",v:[true,false],f:v=>v?"on":"off",load:true},suspectMode:{l:"Suspected period",v:["include","exclude"],f:v=>v==="include"?"included":"left out",load:true},asOf:{l:"As-of date",v:"shift",f:v=>v?dt(day(v)):"inferred",load:true}};
-S.sensK="targetD30Roas";
-$("#sensP").innerHTML=Object.entries(SENS).map(([k,o])=>`<button data-sk="${k}" aria-pressed="${k===S.sensK}">${o.l}</button>`).join("");
-$("#sensP").addEventListener("click",e=>{const b=e.target.closest("[data-sk]");if(!b)return;S.sensK=b.dataset.sk;$$("#sensP button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSens()});
-$("#sensAll").addEventListener("click",()=>{S.sensAll=!S.sensAll;renderSens()});
-const vals=k=>{const K=SENS[k];if(K.v==="shift"){const a=S.D.asOf;return[iso(a-14),iso(a-7),iso(a),iso(a+7)]}return K.v};
-const curVal=k=>k==="asOf"?iso(S.D.asOf):S.cfg[k];
-function planWith(k,v){const cfg=Object.assign({},S.cfg,{[k]:v});if(!SENS[k].load)return plan(S.A,cfg);
- const key=JSON.stringify([k,v,S.cfg.asOf,S.cfg.signPolicy,S.cfg.suspectMode,S.cfg.retentionDef,S.ov]);let A=S.cache.get(key);
- if(!A){const D=load(S.text,cfg);if(D.error)return null;A=analyse(D,cfg,S.ov);S.cache.set(key,A)}return plan(A,cfg)}
-const same=(a,b)=>typeof a==="number"&&typeof b==="number"?Math.abs(a-b)<1e-9:a===b;
-/* the nearest tested value of each setting that moves money, from the same plan runs the matrix uses */
-function movers(){const out=[];Object.keys(SENS).forEach(k=>{const cur=curVal(k),vs=[...new Set(vals(k))].filter(v=>!same(v,cur));
-  const d=v=>typeof v==="number"?Math.abs(v-cur):Math.abs(day(v)-day(cur));vs.sort((a,b)=>d(a)-d(b)||(String(a)<String(b)?-1:1));
-  for(const v of vs){const p=planWith(k,v);if(!p)continue;const m={};p.rows.forEach(r=>m[r.name]=r);const mv=S.P.rows.filter(r=>m[r.name]&&Math.abs(m[r.name].alloc-r.alloc)>tol(r)).map(r=>({n:r.name,a:r.alloc,b:m[r.name].alloc}));if(mv.length){out.push({k,v,mv,used:p.used,held:p.held});break}}});return out}
-function renderSens(){const k=S.sensK,K=SENS[k],cur=curVal(k),vs=[...new Set([...vals(k),cur])].sort((a,b)=>typeof a==="string"?a.localeCompare(b):a-b);
- const runs=vs.map(v=>{const p=planWith(k,v),m={};if(p)p.rows.forEach(r=>m[r.name]=r);return{v,m,p,cur:same(v,cur)}});
- const rows=S.P.rows.slice().sort((a,b)=>b.alloc-a.alloc||b.hist-a.hist);
- const st=rows.map(r=>({r,usd:runs.every(x=>x.m[r.name]&&Math.abs(x.m[r.name].alloc-r.alloc)<=tol(r)),act:runs.every(x=>x.m[r.name]&&x.m[r.name].action===r.action)}));
- const moved=st.filter(s=>!s.usd||!s.act),show=S.sensAll?st:moved,M=movers(),chg=cfgDiff().length>0;
- $("#movers").innerHTML=`<div class="mvh"><b>What moves money</b><span class="na">nearest tested value of each setting that changes an allocation</span><span class="grow"></span>${chg?`<button class="btn btn-s" id="sensReset">↺ Back to the base plan</button>`:""}</div>`+(M.length?M.map(o=>`<div class="mv${o.k===k?" on":""}"><button class="mvb" data-mk="${o.k}"><span class="mk">${esc(SENS[o.k].l)} ${esc(SENS[o.k].f(curVal(o.k)))} → <b>${esc(SENS[o.k].f(o.v))}</b></span><span class="ml">${o.mv.slice(0,3).map(x=>`${esc(nice(x.n))} ${usdK(x.a)} → <b>${usdK(x.b)}</b>`).join(" · ")}${o.mv.length>3?` · +${o.mv.length-3} more`:""}</span><span class="mt">${usd(o.used)} allocated · <b>${usd(o.held)} held</b></span></button><button class="btn btn-s" data-apply="${o.k}" data-v="${esc(String(o.v))}">Apply</button></div>`).join(""):`<p class="na" style="font-size:12.5px">No tested setting moves money in this plan.</p>`)+`<p class="na" style="font-size:12px;margin:6px 0 0">Settings that move no money in the tested range: ${Object.keys(SENS).filter(x=>!M.some(o=>o.k===x)).map(x=>esc(SENS[x].l)).join(", ")||"none"}.</p>`;
- $("#c6h").textContent=M.length?`Nearest change that moves money: ${SENS[M[0].k].l.toLowerCase()} ${SENS[M[0].k].f(M[0].v)}.`:`${S.P.rows.length-moved.length} of ${S.P.rows.length} lines keep their budget and action when the ${K.l.toLowerCase()} changes.`;
- $("#c6s").textContent="A scenario check across chosen settings, not a statistical confidence interval; the tested settings do not cover every uncertainty.";
- $("#sensS").innerHTML=`Tested: ${vs.map(v=>esc(K.f(v))).join(" · ")}. ${moved.length?`<b>${moved.length}</b> line${moved.length===1?"":"s"} change.`:"No line changes in this range."} <span class="lgd lgm">money moves</span> <span class="lgd lgl">• label only</span>`;
- $("#sensT").innerHTML=show.length?`<thead><tr><th class="l">Campaign</th>${runs.map(x=>`<th class="${x.cur?"cur":""}">${esc(K.f(x.v))}${x.cur?"<br><span style='color:var(--accent)'>now</span>":x.p?`<br><button class="lnk" data-apply="${k}" data-v="${esc(String(x.v))}">apply</button>`:""}</th>`).join("")}</tr></thead><tbody>${show.map(s=>`<tr class="click" tabindex="0" data-n="${esc(s.r.name)}"><td class="l"><span class="nm">${cdot(s.r.channel)}${esc(nice(s.r.name))}</span></td>${runs.map(x=>{const q=x.m[s.r.name];if(!q)return`<td class="${x.cur?"cur":""}">–</td>`;const money=Math.abs(q.alloc-s.r.alloc)>tol(s.r),lab=!money&&(q.action!==s.r.action||q.ev.status!==s.r.ev.status);return`<td class="${x.cur?"cur":""}"><span class="sc${money?" chg":lab?" lbl":""}">${chip(q.action)}<span class="mono">${usdK(q.alloc)}</span></span></td>`}).join("")}</tr>`).join("")}</tbody><tfoot><tr><td class="l">Allocated · held</td>${runs.map(x=>`<td class="${x.cur?"cur":""}">${x.p?`${usdK(x.p.used)} · <b>${usdK(x.p.held)}</b>`:"–"}</td>`).join("")}</tr></tfoot>`:"";
- $("#sensAll").textContent=S.sensAll?"Show only lines that change ▴":`Show all ${st.length} lines ▾`;$("#sensAll").hidden=st.length===moved.length;
- const dem=S.P.rows.some(r=>r.cls==="demand"),hold=S.P.rows.filter(r=>r.ev.key==="hold");
- $("#tiers").innerHTML=`<b>Needs a test, not a setting:</b> ${[dem?"how much revenue brand &amp; retargeting truly add (holdout)":"",hold.length?"why recent weeks worsened for "+hold.map(r=>esc(nice(r.name))).join(", "):"","the retention definition and gross / net revenue (data owner)"].filter(Boolean).join(" · ")}.`}
-document.addEventListener("click",e=>{const ap=e.target.closest("[data-apply]");if(ap){const k=ap.dataset.apply,raw=ap.dataset.v,v=typeof S.cfg[k]==="number"?+raw:raw==="true"?true:raw==="false"?false:raw;S.cfg[k]=v;S.cache.clear();if(k==="monthlyBudget")sl.value=Math.min(150000,Math.max(10000,v));rerun(`Scenario applied: <b>${esc(SENS[k]?SENS[k].l:k)} ${esc(SENS[k]?SENS[k].f(v):raw)}</b>. Back to the base plan any time.`);return}
- if(e.target.id==="sensReset"){S.cfg=Object.assign({},S.base.cfg);S.ov=Object.assign({},S.base.ov);S.cache.clear();sl.value=Math.min(150000,Math.max(10000,S.cfg.monthlyBudget));rerun("Back to the base plan.");return}
- const mb=e.target.closest("[data-mk]");if(mb&&mb.closest("#movers")){S.sensK=mb.dataset.mk;$$("#sensP button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sk===S.sensK));renderSens()}});
-$("#sensT").addEventListener("click",e=>{const r=e.target.closest("tr[data-n]");if(r)openCamp(r.dataset.n)});
-
-/* ---------- 6 30 / 60 / 90: one rule source ---------- */
+/* ---------- 5 30 / 60 / 90: one rule source ---------- */
 const NEED={d30:"Completed D7 cohorts (installed 7+ days before the read) and CPI on the same install dates; the line's volume guard met.",d60:"Month-1 cohorts with a complete 30-day window and the completeness guard met.",d90:"Months 1–2 cohorts are mature; month-3 cohorts are listed as not readable yet."};
 function renderCP(){const P=S.P,RU=rules(S.cfg),k=S.cp,x=RU[k];$$("#cpTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cp===k));
  $("#cpRule").innerHTML=`<div><div class="l">Read</div>${esc(x.measure)}</div><div><div class="l">Threshold</div>${esc(x.trigger)}</div><div><div class="l">Then</div>${esc(x.action)}</div>`;
@@ -1331,7 +1282,7 @@ function renderCP(){const P=S.P,RU=rules(S.cfg),k=S.cp,x=RU[k];$$("#cpTabs butto
  $("#rpT").innerHTML=P.cps.length?`<thead><tr><th class="l">Funded line</th><th>Proposed / mo</th>${head}</tr></thead><tbody>${P.cps.map(cp=>{const r=S.PR[cp.name];return`<tr class="click" tabindex="0" data-n="${esc(cp.name)}"><td class="l"><span class="nm">${cdot(r.channel)}${esc(nice(cp.name))}</span></td><td>${usd(r.alloc)}</td>${cell(cp)}</tr>`}).join("")}</tbody>`:`<tbody><tr><td class="na" style="padding:14px">No funded lines in this plan, so there is nothing to check.</td></tr></tbody>`}
 $("#cpTabs").addEventListener("click",e=>{const b=e.target.closest("[data-cp]");if(b){S.cp=b.dataset.cp;renderCP()}});
 ["#rpT","#rzT"].forEach(id=>$(id).addEventListener("click",e=>{const r=e.target.closest("tr[data-n]");if(r)openCamp(r.dataset.n)}));
-["#rpT","#sensT"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-n]"))e.target.click()}));
+["#rpT"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-n]"))e.target.click()}));
 
 /* ---------- drawer: campaign evidence and settings ---------- */
 let LAST=null;
