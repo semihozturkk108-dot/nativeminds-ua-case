@@ -422,6 +422,7 @@ nav.secs a.ax2{color:var(--muted);opacity:.75}
 .dk3{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 10px}.dk3>div:hover{transform:none}@media(max-width:520px){.dk3{grid-template-columns:1fr}}
 .dsay{font-size:14px;line-height:1.5;color:var(--text);margin:0 0 4px}.dsay small{display:block;margin-top:4px;font-size:12.5px;color:var(--serious,#ff9a6b)}
 .tdash{display:inline-block;width:16px;border-top:2px dashed rgba(255,255,255,.5);margin-right:6px;vertical-align:middle}
+.calls{display:grid;gap:6px}.call{display:grid;grid-template-columns:190px minmax(150px,1fr) 64px minmax(0,2fr) 96px;gap:12px;align-items:center;text-align:left;background:var(--panel2,rgba(255,255,255,.03));border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font:inherit;font-size:13px;cursor:pointer}.call:hover{border-color:var(--accent)}.call .cn{font-weight:600}.call .mono:last-child{text-align:right}@media(max-width:760px){.call{grid-template-columns:auto 1fr auto auto}.call>.pill,.call>span:first-child{justify-self:start}.call .na{display:none}}
 .dmore{margin-top:20px;border-top:1px solid var(--border);padding-top:12px}.dmore summary{cursor:pointer;font-size:12.5px;color:var(--accent)}
 .ds{margin-top:20px}
 .ds h4{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
@@ -974,7 +975,7 @@ function insights(D,A,PL,cfg=CONFIG,PLalt){const out=[],r=v=>"$"+v.toFixed(2),ad
    revisit:"If brand and retargeting volume falls after top-funnel spend stops, the top was feeding them; the day-30 and day-60 checkpoints read it, and a holdout settles it.",usd:t.spend})}
  const retN=D.log.filter(e=>e.rule==="retdef").length;if(retN)add({dec:"info",title:"Retention definition needed.",observed:`${retN} rows show D30 retention above D7.`,interpretation:"Valid under 'return on day N'; impossible under 'return on or after day N'. The file does not say which.",action:"Confirm the definition with the data owner; retention is not used for budget decisions meanwhile.",revisit:"",usd:0});
  A.camps.filter(c=>c.wins.length>1).forEach(c=>add({dec:"fix",camp:c.name,title:`${c.name}: attribution window changed within the campaign.`,observed:(c.winSeg||[]).map(s=>`${s.win} ${iso(s.from)} – ${iso(s.to)}: D30 ${s.roas30!=null?r(s.roas30):"n/a"} on ${money(s.spend)}`).join(" · "),interpretation:"The periods count conversions differently; the combined D30 is not a like-for-like read.",action:"No automatic increase until a comparable period under one window; read each period separately.",revisit:"Revisit once a full comparable period is mature.",usd:c.spend}));
- if(new Set(D.recs.map(x=>x.win)).size>1)add({dec:"info",title:"Channels use different attribution windows.",observed:D.wins.join(" · "),interpretation:"A longer window credits more conversions; revenue may also be claimed by more than one network.",action:"Cross-network rankings are a reported-attribution scenario; cross-channel moves stay conditional on checkpoints.",revisit:"",usd:0});
+ if(new Set(D.recs.map(x=>x.win)).size>1)add({dec:"info",title:"Channels use different attribution windows.",observed:D.wins.join(" · "),interpretation:"Longer and view-through windows credit more. A miss under a generous window is a safe call; a near miss under a strict one may be under-credited.",action:"Cross-network rankings are a reported-attribution scenario; cross-channel moves stay conditional on checkpoints.",revisit:"",usd:0});
  if(D.currency.assumed)add({dec:"info",title:"Revenue currency assumed USD from the column names.",observed:"No revenue_currency column; revenue columns end in _usd.",interpretation:"Reasonable but unverified.",action:"Confirm with the data owner; the assumption is written to the exports.",revisit:"",usd:0});
  return out.sort((a,b)=>b.usd-a.usd||(a.title<b.title?-1:1))}
 
@@ -1222,13 +1223,20 @@ function renderFunnel(){const F=funnel(S.ch?Object.assign({},S.A,{camps:S.A.camp
 $("#funnelBox").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b)openCamp(b.dataset.n)});
 
 /* ---------- 3 findings: one record each; data issues apart from performance ---------- */
-function renderInsights(){const I=S.I,cnt={data:I.filter(x=>x.kind==="data").length,performance:I.filter(x=>x.kind==="performance").length};
+/* per-campaign budget calls repeat the budget plan: shown as one card, one line per campaign */
+const isCall=x=>x.kind==="performance"&&x.camp&&S.PR[x.camp]&&x.title.startsWith(x.camp+": ");
+function groupCalls(all){const V=all.filter(isCall);if(V.length<2)return all;const rows=V.map(x=>S.PR[x.camp]).sort((a,b)=>b.alloc-a.alloc||(b.c.roas30||0)-(a.c.roas30||0));
+ const nS=rows.filter(r=>r.action==="Stop").length,nF=rows.filter(r=>r.alloc>0).length,nZ=rows.length-nS-nF;
+ const title=`Campaign calls: ${nF} funded, ${nS} stopped, ${nZ} without money in this plan.`;
+ const list=`<p class="na" style="margin:0 0 8px">D30 return vs the ${$2(S.cfg.targetD30Roas)} ${S.cfg.targetKind==="business rule"?"target":"example target"}. The same calls as the budget plan; select one for its evidence.</p><div class="calls">${rows.map(r=>`<button class="call" data-open="${esc(r.name)}">${chip(r.action)}<span class="cn">${esc(nice(r.name))}</span><span class="mono">${mc30(r.c.roas30)}</span><span class="na">${esc(r.reason)}</span><span class="mono">${usd(r.alloc)}/mo</span></button>`).join("")}</div>`;
+ return all.filter(x=>!isCall(x)).concat([{dec:"info",kind:"performance",title,list,usd:V.reduce((s,x)=>s+(x.usd||0),0)}]).sort((a,b)=>b.usd-a.usd)}
+function renderInsights(){const I=groupCalls(S.I),cnt={data:I.filter(x=>x.kind==="data").length,performance:I.filter(x=>x.kind==="performance").length};
  $("#c4h").textContent=`${cnt.data} data issue${cnt.data===1?"":"s"} and ${cnt.performance} performance finding${cnt.performance===1?"":"s"}.`;
  $("#ifilter").innerHTML=[["all","All",I.length],["data","Data issues",cnt.data],["performance","Performance",cnt.performance]].map(f=>`<button class="fpill" data-f="${f[0]}" aria-pressed="${S.insF===f[0]}">${f[1]} <span class="na">${f[2]}</span></button>`).join("");
- const F=I.filter(x=>S.insF==="all"||x.kind===S.insF),L=S.insAll?F:F.slice(0,6);
+ const F=I.filter(x=>S.insF==="all"||x.kind===S.insF),L=S.insAll?F:F.slice(0,8);
  $("#ins-list").innerHTML=L.length?L.map(x=>{const op=S.openIns.has(x.title);return`<article class="ins ${decCls(x.dec)}${op?" open":""}" data-t="${esc(x.title)}"><button class="hd" aria-expanded="${op}">${chip(x.dec)}<span class="tt">${esc(nice(x.title))}</span>${x.usd>=1000?`<span class="usd">${usdK(x.usd)} spend</span>`:""}<span class="ar" aria-hidden="true">▾</span></button>
-  <div class="ev"><dl class="oiar">${[["Observed",x.observed],["Interpretation",x.interpretation],["Action",x.action],["Revisit",x.revisit]].filter(p=>p[1]).map(p=>`<dt>${p[0]}</dt><dd>${esc(nice(p[1]))}</dd>`).join("")}</dl>${x.camp?`<button class="lnk" data-open="${esc(x.camp)}">Open ${esc(nice(x.camp))} evidence ↗</button>`:""}</div></article>`}).join(""):'<p class="na">No findings of this kind in this file.</p>';
- $("#insAll").hidden=F.length<=6;$("#insAll").textContent=S.insAll?"Show fewer ▴":`Show all ${F.length} ▾`}
+  <div class="ev">${x.list?x.list:`<dl class="oiar">${[["Observed",x.observed],["Interpretation",x.interpretation],["Action",x.action],["Revisit",x.revisit]].filter(p=>p[1]).map(p=>`<dt>${p[0]}</dt><dd>${esc(nice(p[1]))}</dd>`).join("")}</dl>`}${x.camp?`<button class="lnk" data-open="${esc(x.camp)}">Open ${esc(nice(x.camp))} evidence ↗</button>`:""}</div></article>`}).join(""):'<p class="na">No findings of this kind in this file.</p>';
+ $("#insAll").hidden=F.length<=8;$("#insAll").textContent=S.insAll?"Show fewer ▴":`Show all ${F.length} ▾`}
 $("#ifilter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){S.insF=b.dataset.f;renderInsights()}});
 $("#insAll").addEventListener("click",()=>{S.insAll=!S.insAll;renderInsights()});
 $("#ins-list").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){openCamp(o.dataset.open);return}const b=e.target.closest(".hd");if(!b)return;const a=b.closest(".ins"),t=a.dataset.t,on=!a.classList.contains("open");a.classList.toggle("open",on);b.setAttribute("aria-expanded",on);on?S.openIns.add(t):S.openIns.delete(t)});
