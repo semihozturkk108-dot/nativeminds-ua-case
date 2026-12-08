@@ -860,7 +860,7 @@ function signals(A,cfg){const P=A.camps.filter(c=>!c.demand&&c.roas30!=null),med
 const q=(arr,p)=>{const s=arr.filter(v=>v!=null).sort((a,b)=>a-b);if(!s.length)return null;const i=(s.length-1)*p,lo=Math.floor(i);return s[lo]+(s[Math.ceil(i)]-s[lo])*(i-lo)};
 
 /* ---------- allocation: separate from evidence ---------- */
-function plan(A,cfg=CONFIG){const B=cfg.monthlyBudget,unit=cfg.roundTo,ctx={asOfSource:A.asOfSource};
+function plan(A,cfg=CONFIG){const B=cfg.monthlyBudget,unit=cfg.roundTo,ctx={asOfSource:A.asOfSource},SW=strictWin(A);
  const C=A.camps.map(c=>{const ev=evidence(c,cfg,ctx);return{c,name:c.name,channel:c.channel,hist:c.monthly,cls:c.demand?"demand":"prospect",ev,want:0,alloc:0}});
  let pool=B;
  /* 1. brand & retargeting: temporary risk policy, only when their data passes the same safety checks */
@@ -886,7 +886,7 @@ function plan(A,cfg=CONFIG){const B=cfg.monthlyBudget,unit=cfg.roundTo,ctx={asOf
   if(x.alloc>0){x.action=x.isTest?"Limited test":x.alloc>x.hist+tol?"Increase":x.alloc>=x.hist-tol?"Maintain":"Reduce";
    x.reason=x.isTest?"Limited test with a defined question and cap.":e.key==="capture"?"Brand & retargeting capped by the risk policy until a holdout reads.":x.action==="Reduce"?(e.eligible&&x.want<x.cap-1e-6?"Budget runs out before this line's past pace; a priority call, not a quality verdict.":"Funded below past pace."):x.action==="Increase"?"Controlled scale test within its step.":"Kept at its past pace; no increase."}
   else{x.action=e.key==="stop"?"Stop":"No allocation in this plan";x.reason=(e.eligible?"Budget priority: better-returning lines use the budget first; not a quality verdict.":e.zero.charAt(0).toUpperCase()+e.zero.slice(1)+".")}
-  x.allocation=x.action;x.driver=e.why;x.reopen=reopenRule(x,cfg)})
+  x.allocation=x.action;x.driver=e.why;x.reopen=reopenRule(x,cfg,SW)})
  const cps=C.filter(x=>x.alloc>0).map(x=>checkpoint(x,cfg));
  const months=[1,2,3].slice(0,cfg.months).map(m=>({m,lines:C.map(x=>({name:x.name,alloc:x.alloc})),total:used,held,note:m===1?"Base case":"Same plan as month 1 until a day-30 or day-60 rule changes it; not a forecast of different results."}));
  /* 6. evidence ceiling: the most the funded lines can take at all (every cap filled); above it, extra money is held */
@@ -910,12 +910,16 @@ function checkpoint(x,cfg){const c=x.c;return{name:x.name,cls:x.cls,
  d30:{base7:c.roas7,roas7Min:c.roas7!=null?c.roas7*(1-cfg.cp30Drop):null,baseCpi:c.cpi,cpiMax:c.cpi!=null?c.cpi*(1+cfg.cp30Cpi):null,cut:Math.round(x.alloc*cfg.cp30Cut/cfg.roundTo)*cfg.roundTo},
  d60:{base30:c.roas30,roas30Min:x.cls==="demand"?null:Math.max(cfg.cp60Rel*(c.roas30||0),cfg.cp60Rel*cfg.targetD30Roas)},
  d90:{read:"Months 1–2 cohorts (full D30)",notYet:"Month-3 cohorts · read ~day 120"}}}
+/* window generosity: click/tap days (+0.5 when views count); the strictest window in a file with mixed windows, else null */
+const winScore=w=>{const m=/(\d+)d_(click|tap)/i.exec(w||"");return m?+m[1]+(/view/i.test(w)?0.5:0):null};
+const strictWin=A=>{const s=[...new Set(A.camps.map(c=>c.win))].map(winScore).filter(v=>v!=null);return s.length>1&&Math.max(...s)>Math.min(...s)?Math.min(...s):null};
 /* one retest / reopen rule per line: the card, the detail panel and the export all read this */
-function reopenRule(x,cfg){const e=x.ev,c=x.c,t=$f(cfg.targetD30Roas),g=`${cfg.minMatureDays}+ mature days and ${cfg.minMatureInstalls}+ installs`,fix=[];
+function reopenRule(x,cfg,strict=null){const e=x.ev,c=x.c,t=$f(cfg.targetD30Roas),g=`${cfg.minMatureDays}+ mature days and ${cfg.minMatureInstalls}+ installs`,fix=[];
  if(c.suspects&&c.suspects.length)fix.push("explain the suspected zero-install period (SDK, postback and delivery logs)");
  if(c.wins.length>1)fix.push("a comparable period under one attribution window");
  if(c.cov30.comp!=null&&c.cov30.comp<cfg.minCompleteness)fix.push(`D30 revenue reported on ${pctf(cfg.minCompleteness)}+ of mature spend`);
  if(c.inst===0&&c.spend>0)fix.push("installs recorded again (tracking fixed)");
+ if(strict!=null&&x.alloc===0&&["near","reduce"].includes(e.key)&&c.wins.length===1&&winScore(c.win)===strict)fix.push("read it under the same attribution window as the other networks (e.g. an MMP); its window is the strictest here");
  const W={stop:`a new mature cohort (${g}) returns ${t}+ D30 ROAS, or the target changes`,reduce:`a new mature cohort (${g}) returns ${t}+ D30 ROAS, or the target changes`,near:`new mature cohorts reach ${t}, the target changes, or budget frees up`,incomplete:"usable D30 revenue is reported; then it is re-read on mature cohorts",measure:"installs are recorded again; then it is re-read from scratch",wait:"its first cohorts pass 30 days",insufficient:`the volume guard is met (${g}, $${cfg.minMatureSpend}+)`,sensitive:"the suspected period is explained and both readings agree",capture:"a holdout reads"}[e.key]||(x.alloc>0?"the day-30 and day-60 checkpoints":"budget frees up or a funded line falls back");
  const test=x.alloc>0?"":cfg.testBudget>0?` Retest as a limited test (cap ${money(Math.min(cfg.testBudget,x.hist))}).`:" Retest as a limited test with its own cap; none is set now.";
  return{when:W,fix,funded:x.alloc>0,text:`${x.alloc>0?(e.key==="capture"?"Review when":"Review at"):"Retest when"} ${W}. ${fix.length?"Fix first: "+fix.join("; ")+".":x.alloc>0?"":"Measurement to fix first: none (a performance call)."}${test}`.replace(/\s+$/,"")}}
