@@ -904,7 +904,7 @@ function rules(cfg){return{
  d90:{title:"Day 90 · last matured cohorts, and what is not readable yet",measure:"Months 1–2 cohorts are readable; month 3 reads about day 120; holdout result",
   trigger:"Rank on matured cohorts only",
   action:`Re-rank; set read dates for immature cohorts. Holdout: revenue lost while off > spend saved → brand & retargeting back to past pace; otherwise they stay at ${Math.round(cfg.demandShare*100)}%. Inconclusive is not proof of no effect.`},
- moved:"held until the next checkpoint. Then lines that passed it are refilled, best D30 first, each up to its past pace; what is left funds one capped test for the unfunded line closest to target; the rest stays held.",
+ moved:"at the same checkpoint it goes to lines that passed it, best D30 first, each up to its past pace; what is left funds one capped test for the unfunded line closest to target; the rest is held.",
  zero:"Lines at $0 or stopped carry a retest rule: the evidence that would reopen them and the measurement to fix first."}}
 function checkpoint(x,cfg){const c=x.c;return{name:x.name,cls:x.cls,
  d30:{base7:c.roas7,roas7Min:c.roas7!=null?c.roas7*(1-cfg.cp30Drop):null,baseCpi:c.cpi,cpiMax:c.cpi!=null?c.cpi*(1+cfg.cp30Cpi):null,cut:Math.round(x.alloc*cfg.cp30Cut/cfg.roundTo)*cfg.roundTo},
