@@ -897,10 +897,10 @@ function plan(A,cfg=CONFIG){const B=cfg.monthlyBudget,unit=cfg.roundTo,ctx={asOf
 function rules(cfg){return{
  d30:{title:"Day 30 · early read on completed D7 cohorts",measure:"Completed D7 cohorts and CPI on the same install dates",
   trigger:`D7 return ${Math.round(cfg.cp30Drop*100)}%+ below base, or CPI ${Math.round(cfg.cp30Cpi*100)}%+ above base`,
-  action:`Investigate first; CPI alone never cuts. Reduce ${Math.round(cfg.cp30Cut*100)}% only if the D7 decline holds on ${cfg.minMatureDays}+ days and ${cfg.minMatureInstalls}+ installs. Brand demand (brand-term search volume, paid + organic) and the retargeting audience: record only; decide at day 60.`},
+  action:`Investigate first; CPI alone never cuts. Reduce ${Math.round(cfg.cp30Cut*100)}% only if the D7 decline holds ${cfg.minMatureDays}+ days and ${cfg.minMatureInstalls}+ installs. Brand demand and retargeting audience: record only, decide at day 60.`},
  d60:{title:"Day 60 · first cohorts with a full D30 window",measure:"Month-1 cohorts with a full D30 window, against the base D30",
   trigger:`D30 return below max(${Math.round(cfg.cp60Rel*100)}% × base, ${Math.round(cfg.cp60Rel*100)}% × target $${cfg.targetD30Roas.toFixed(2)})`,
-  action:`Below the floor: reduce ${Math.round(cfg.cp30Cut*100)}%. Below target but above the floor: hold, no freed money. At or above target: passed. Passing is not permission to grow. Brand demand or the retargeting audience 20%+ below base while category search fell less: freed money's one capped test opens first; demand recovering during it is the proof, the drop alone is not. Read demand from search data, not ad impressions (holdout weeks are off), and not paid installs (they fall anyway with the cut).`},
+  action:`Below the floor: reduce ${Math.round(cfg.cp30Cut*100)}%. Below target, above the floor: hold, no freed money. At target: passed, not a reason to grow. Brand demand or retargeting audience 20%+ down while category search fell less: freed money's capped test goes first; recovery during it is the proof. Read demand from search data, not ads or paid installs.`},
  d90:{title:"Day 90 · last matured cohorts, and what is not readable yet",measure:"Months 1–2 cohorts are readable; month 3 reads about day 120; holdout result",
   trigger:"Rank on matured cohorts only",
   action:`Re-rank; set read dates for immature cohorts. Holdout: revenue lost while off > spend saved → brand & retargeting back to past pace; otherwise they stay at ${Math.round(cfg.demandShare*100)}%. Inconclusive is not proof of no effect.`},
