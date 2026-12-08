@@ -897,7 +897,7 @@ function plan(A,cfg=CONFIG){const B=cfg.monthlyBudget,unit=cfg.roundTo,ctx={asOf
 function rules(cfg){return{
  d30:{title:"Day 30 · early read on completed D7 cohorts",measure:"Completed D7 cohorts and CPI on the same install dates",
   trigger:`D7 return ${Math.round(cfg.cp30Drop*100)}%+ below base, or CPI ${Math.round(cfg.cp30Cpi*100)}%+ above base`,
-  action:`Investigate first; CPI alone never cuts. Reduce ${Math.round(cfg.cp30Cut*100)}% only if the D7 decline holds on ${cfg.minMatureDays}+ days and ${cfg.minMatureInstalls}+ installs. Also: if brand & retargeting installs fall 20%+ below base, the top funnel was feeding them; open a capped top-funnel test.`},
+  action:`Investigate first; CPI alone never cuts. Reduce ${Math.round(cfg.cp30Cut*100)}% only if the D7 decline holds on ${cfg.minMatureDays}+ days and ${cfg.minMatureInstalls}+ installs. Also: if brand demand (brand-term search volume, paid + organic) or the retargeting audience falls 20%+ below base, the top funnel was feeding them; open a capped top-funnel test. Not paid installs: those fall anyway with the cut.`},
  d60:{title:"Day 60 · first cohorts with a full D30 window",measure:"Month-1 cohorts with a full D30 window, against the base D30",
   trigger:`D30 return below max(${Math.round(cfg.cp60Rel*100)}% × base, ${Math.round(cfg.cp60Rel*100)}% × target $${cfg.targetD30Roas.toFixed(2)})`,
   action:`Below the floor: reduce ${Math.round(cfg.cp30Cut*100)}%. Below target but above the floor: hold, no freed money. At or above target: passed. Passing is not permission to grow.`},
